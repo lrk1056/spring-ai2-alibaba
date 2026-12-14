@@ -10,6 +10,8 @@ import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Component;
 
+import java.util.Optional;
+
 /**
  * 真实查库工具：演示"模型填参数 -> Java 工具执行 SQL -> 结果回给模型总结"的完整链路。
  */
@@ -29,12 +31,6 @@ public class OrderTools {
 
         LambdaQueryWrapper<Order> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(Order::getOrderNo, orderNo);
-        Order order = orderMapper.selectOne(wrapper);
-
-        if (order == null) {
-            return "订单不存在";
-        }
-        // fastjson2 直接序列化实体；LocalDateTime、BigDecimal 都能正常输出
-        return JSON.toJSONString(order);
+        return Optional.ofNullable(orderMapper.selectOne(wrapper)).map(JSON::toJSONString).orElse("订单不存在");
     }
 }

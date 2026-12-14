@@ -3,10 +3,12 @@ package com.lrk.controller;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import reactor.core.publisher.Flux;
 
 /**
  * 工具调用演示接口：接口只接收自然语言问题，由模型自行决定是否调用工具、调用哪个工具。
@@ -25,10 +27,22 @@ public class ToolsController {
         return ask(question);
     }
 
+    /** /tools/weather 的流式版本 */
+    @GetMapping(value = "/weather/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public Flux<String> weatherStream(@RequestParam String question) {
+        return askStream(question);
+    }
+
     /** 日期问题，例如：现在几点了 */
     @GetMapping("/date")
     public String date(@RequestParam String question) {
         return ask(question);
+    }
+
+    /** /tools/date 的流式版本 */
+    @GetMapping(value = "/date/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public Flux<String> dateStream(@RequestParam String question) {
+        return askStream(question);
     }
 
     /** 订单问题，例如：查订单 SO001 */
@@ -37,10 +51,10 @@ public class ToolsController {
         return ask(question);
     }
 
-    /** 真实查库工具，入参与 /order 相同，单独暴露一个路径便于对照验收 */
-    @GetMapping("/db")
-    public String db(@RequestParam String question) {
-        return ask(question);
+    /** /tools/order 的流式版本 */
+    @GetMapping(value = "/order/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public Flux<String> orderStream(@RequestParam String question) {
+        return askStream(question);
     }
 
     /**
@@ -52,6 +66,15 @@ public class ToolsController {
         return chatClient.prompt()
                 .user(question)
                 .call()
+                .content();
+    }
+
+    /** 流式调用入口：工具调用循环仍由 ChatClient 自动完成，最终文本分片返回 */
+    private Flux<String> askStream(String question) {
+        log.info("收到流式问题：{}", question);
+        return chatClient.prompt()
+                .user(question)
+                .stream()
                 .content();
     }
 }

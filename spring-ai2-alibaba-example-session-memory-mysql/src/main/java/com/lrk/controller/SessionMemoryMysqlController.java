@@ -1,5 +1,6 @@
 package com.lrk.controller;
 
+import cn.hutool.core.util.StrUtil;
 import com.lrk.mapper.SessionMapper;
 import com.lrk.model.SessionVo;
 import jakarta.annotation.Resource;
@@ -54,11 +55,9 @@ public class SessionMemoryMysqlController {
         return chatClient.prompt()
                 .user(question)
                 .advisors(a -> {
-                    // 等价于 SessionAdvisors.session(sessionId)：把会话 id 放进 advisor 上下文
                     SessionAdvisors.session(sessionId).accept(a);
                     // 首次建会话时写入归属人（principalName 是内置索引键）
-                    a.param(SessionMemoryAdvisor.SESSION_METADATA_CONTEXT_KEY,
-                            Map.of(SessionAttributes.PRINCIPAL_NAME, userId));
+                    a.param(SessionMemoryAdvisor.SESSION_METADATA_CONTEXT_KEY, Map.of(SessionAttributes.PRINCIPAL_NAME, userId));
                 })
                 .stream()
                 .content();
@@ -73,7 +72,7 @@ public class SessionMemoryMysqlController {
         return messages.stream()
                 .map(m -> Map.of(
                         "role", m.getMessageType().name(),
-                        "content", String.valueOf(m.getText())))
+                        "content", StrUtil.nullToEmpty(m.getText())))
                 .toList();
     }
 

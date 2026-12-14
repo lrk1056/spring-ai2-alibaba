@@ -5,6 +5,7 @@ import com.lrk.tools.DateTimeTools;
 import com.lrk.tools.OrderTools;
 import com.lrk.tools.WeatherTools;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.ai.tool.ToolCallbackProvider;
 import org.springframework.ai.tool.method.MethodToolCallbackProvider;
 import org.springframework.context.annotation.Bean;
@@ -21,24 +22,19 @@ public class AiConfiguration {
      * 单独声明成 Bean 的好处是可复用、可测试，Controller 不需要知道工具对象的装配细节。
      */
     @Bean
-    public ToolCallbackProvider toolCallbackProvider(WeatherTools weatherTools,
-                                                     DateTimeTools dateTimeTools,
-                                                     OrderTools orderTools) {
-        return MethodToolCallbackProvider.builder()
-                .toolObjects(weatherTools, dateTimeTools, orderTools)
-                .build();
+    public ToolCallbackProvider toolCallbackProvider(WeatherTools weatherTools, DateTimeTools dateTimeTools, OrderTools orderTools) {
+        return MethodToolCallbackProvider.builder().toolObjects(weatherTools, dateTimeTools, orderTools).build();
     }
 
     /**
-     * Spring AI 2.1 中 ChatClient 侧方法名为 defaultTools / tools（旧版本叫 toolCallbacks），
-     * 但 Builder 上接收 Provider 的方法仍保留为 defaultToolCallbacks(ToolCallbackProvider...)。
-     * 这里用 Provider 形式注册一次，四个接口都共享同一批工具。
+     * Spring AI 2.1 中 ChatClient 侧方法名为 defaultTools / tools
      */
     @Bean
-    public ChatClient chatClient(DashScopeChatModel chatModel,
-                                 ToolCallbackProvider toolCallbackProvider) {
+    public ChatClient chatClient(DashScopeChatModel chatModel, ToolCallbackProvider toolCallbackProvider) {
         return ChatClient.builder(chatModel)
-                .defaultToolCallbacks(toolCallbackProvider)
+                .defaultAdvisors(new SimpleLoggerAdvisor())
+//                .defaultTools(toolCallbackProvider) // defaultTools 在旧版本叫 toolCallbacks  这里注册工具
+                .defaultTools(new WeatherTools(), new DateTimeTools(), new OrderTools())    // 可以用 ToolCallbackProvider构建，也可以直接用工具对象，或多个工具对象的一个 Bean
                 .build();
     }
 }

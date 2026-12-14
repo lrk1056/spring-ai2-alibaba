@@ -1,0 +1,25 @@
+### 课程10 Skill 技能：技能清单 / 正文 / 提示词 / 对话
+@baseUrl = http://localhost:8092
+@skill = code-review
+@question = 帮我看看这段代码：public String get(String id){ return userMapper.selectById(id).getName(); }
+
+### 1. 技能清单（只有名称、描述、目录，不返回正文）
+GET {{baseUrl}}/skill/list
+
+### 2. 技能检索（等价于模型调用 search_skills）
+GET {{baseUrl}}/skill/search?query=sql
+
+### 3. 技能正文（等价于模型调用 read_skill）
+GET {{baseUrl}}/skill/detail?name={{skill}}
+
+### 4. 注入系统提示的技能清单文本（对照模型真正看到的内容）
+GET {{baseUrl}}/skill/prompt
+
+### 5. 带技能对话（非流式）
+GET {{baseUrl}}/skill/chat?question={{question}}
+
+### 6. 带技能对话（SSE 流式）
+GET {{baseUrl}}/skill/chat/stream?question={{question}}
+
+### 7. 对照组：不挂技能，同一提问
+GET {{baseUrl}}/skill/chat/plain?question={{question}}

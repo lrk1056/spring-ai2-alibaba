@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import ChatPanel from '../components/ChatPanel.vue'
 import MessageList, { type Message } from '../components/MessageList.vue'
+import ApiModeTabs from '../components/ApiModeTabs.vue'
+import type { ApiMode } from '../components/apiMode'
 import SessionBar from '../components/SessionBar.vue'
 import ResultTable from '../components/ResultTable.vue'
 import ErrorTip from '../components/ErrorTip.vue'
@@ -13,6 +15,7 @@ const props = defineProps<{
   api: AxiosInstance
   streamUrl: string
   prefix: string
+  syncEnabled?: boolean
 }>()
 
 const sessionId = ref('demo-001')
@@ -24,15 +27,22 @@ const sessionRows = ref<Record<string, unknown>[]>([])
 const loading = ref(false)
 const streaming = ref(false)
 const error = ref('')
+const chatMode = ref('stream')
 let controller: AbortController | null = null
+
+const chatModes = computed<ApiMode[]>(() => [
+  ...(props.syncEnabled === false ? [] : [{ key: 'sync', label: `GET ${props.prefix}/chat`, desc: '同步返回完整回答；适合观察一次性的 JSON/字符串结果。' }]),
+  { key: 'stream', label: `GET ${props.prefix}/chat/stream`, desc: 'Flux 流式返回文本分片；页面默认使用该模式。' }
+])
 
 async function send(stream: boolean) {
   if (!question.value || loading.value) return
   error.value = ''
   const q = question.value
   messages.value.push({ role: 'user', content: q })
-  const assistant: Message = { role: 'assistant', content: '' }
-  messages.value.push(assistant)
+  messages.value.push({ role: 'assistant', content: '' })
+  // 必须通过数组内的响应式代理写入，直接改原始对象不会触发重渲染
+  const assistant = messages.value[messages.value.length - 1]
   loading.value = true
   const params = { sessionId: sessionId.value, userId: userId.value, question: q }
   try {
@@ -87,16 +97,18 @@ function stop() { controller?.abort() }
 
 <template>
   <div class="view">
-    <p class="tip">{{ title }}：同一 sessionId 连续对话有记忆，换 id 即隔离。支持流式/同步、查历史、清空、按用户列会话。</p>
+    <p class="tip">{{ title }}：同一 sessionId 连续对话有记忆，换 id 即隔离。{{ syncEnabled === false ? '该课程只提供流式聊天接口，另可查历史、清空、按用户列会话。' : '支持流式/同步、查历史、清空、按用户列会话。' }}</p>
     <SessionBar v-model:session-id="sessionId" v-model:user-id="userId" />
+    <ApiModeTabs v-model="chatMode" :modes="chatModes" />
     <MessageList :messages="messages" :streaming="streaming" />
-    <ChatPanel v-model="question" :loading="loading" :preset-questions="['我叫张三，请记住', '我叫什么名字？']" @send="send(true)" @stop="stop" />
+    <ChatPanel v-model="question" :loading="loading" :preset-questions="['我叫张三，请记住', '我叫什么名字？']" @send="send(chatMode === 'stream')" @stop="stop" />
     <div class="btn-row">
-      <button class="btn" :disabled="loading" @click="send(false)">同步发送</button>
-      <button class="btn" :disabled="loading" @click="history">查历史</button>
-      <button class="btn" :disabled="loading" @click="listSessions">列用户会话</button>
-      <button class="btn danger" :disabled="loading" @click="clear">清空会话</button>
+      <button v-if="syncEnabled !== false" class="btn" :disabled="loading" @click="send(false)">同步发送</button>
+      <button class="btn" :disabled="loading" @click="history">GET {{ prefix }}/history</button>
+      <button class="btn" :disabled="loading" @click="listSessions">GET {{ prefix }}/sessions</button>
+      <button class="btn danger" :disabled="loading" @click="clear">DELETE {{ prefix }}/clear</button>
     </div>
+    <p class="mode-hint">查历史：按 sessionId 读取消息；列用户会话：按 userId 列出会话；清空会话：删除该 sessionId 的记忆。</p>
     <div class="panels">
       <div><h4>历史消息</h4><ResultTable :rows="historyRows" /></div>
       <div><h4>用户会话</h4><ResultTable :rows="sessionRows" /></div>

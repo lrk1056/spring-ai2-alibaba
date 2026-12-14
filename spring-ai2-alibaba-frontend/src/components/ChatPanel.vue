@@ -34,7 +34,7 @@ function usePreset(q: string) {
         :value="modelValue"
         @input="onInput"
         :placeholder="placeholder || '输入问题，Enter 发送，Shift+Enter 换行'"
-        rows="2"
+        rows="3"
         @keydown.enter.exact.prevent="emit('send')"
       />
       <div class="actions">

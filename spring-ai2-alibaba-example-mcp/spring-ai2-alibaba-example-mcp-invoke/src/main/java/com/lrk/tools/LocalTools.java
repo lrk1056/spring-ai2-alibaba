@@ -12,4 +12,5 @@ public class LocalTools {
     public String getLocalWeather(@ToolParam(description = "城市名称，例如：北京") String city) {
         return city + " 天气晴，26℃（本地工具）";
     }
+
 }

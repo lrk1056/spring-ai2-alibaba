@@ -17,3 +17,37 @@ GET {{baseUrl}}/client/chat?question={{question}}
 GET {{baseUrl}}/client/chat/mcp-only?question={{question}}
 
 ### 4. 启动 Server（8088）后再次执行第 2、3 项，观察 activeStrategy 切换为 MCP 工具
+
+### ------------------------------------------------------------------
+### 以下为直连 MCP Server 的能力接口（不经过模型）
+### ------------------------------------------------------------------
+
+### 5. 工具清单：名称、描述与入参 schema
+GET {{baseUrl}}/client/tools
+
+### 6. 直接调用工具：body 为该工具的参数 JSON
+POST {{baseUrl}}/client/tools/add
+Content-Type: application/json
+
+{ "a": 3, "b": 4 }
+
+### 7. 直接调用订单工具
+POST {{baseUrl}}/client/tools/queryOrder
+Content-Type: application/json
+
+{ "orderNo": "ORDER-1001" }
+
+### 8. 资源清单
+GET {{baseUrl}}/client/resources
+
+### 9. 读取资源：uri 为资源清单中的取值
+GET {{baseUrl}}/client/resources/read?uri=course://app-info
+
+### 10. 提示词清单
+GET {{baseUrl}}/client/prompts
+
+### 11. 渲染提示词：body 为提示词参数 JSON
+POST {{baseUrl}}/client/prompts/weather-brief
+Content-Type: application/json
+
+{ "city": "上海" }

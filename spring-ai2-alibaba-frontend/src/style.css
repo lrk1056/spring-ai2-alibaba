@@ -34,7 +34,7 @@ body { margin: 0; }
 .content-head h2 { margin: 0; font-size: 18px; }
 .badge { font-size: 11px; color: #2563eb; background: #eff6ff; padding: 4px 10px; border-radius: 12px; }
 .content-body { flex: 1; overflow-y: auto; }
-.view { max-width: 900px; padding: 22px 28px 60px; }
+.view { width: 100%; max-width: 1400px; padding: 22px 32px 60px; }
 .tip { color: #6b7280; font-size: 13px; line-height: 1.6; margin: 0 0 16px; background:#fff; padding:12px 14px; border-radius:8px; border:1px solid #e5e7eb; }
 
 .mode-row, .btn-row, .inline-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
@@ -43,6 +43,9 @@ body { margin: 0; }
   border-radius: 16px; cursor: pointer; font-size: 12px;
 }
 .tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+.mode-hint { color: #6b7280; font-size: 12px; margin: -6px 0 12px; }
+.api-mode-label { color: #6b7280; font-size: 12px; }
+.api-mode-tabs { margin-bottom: 4px; }
 
 .btn {
   border: 1px solid #d1d5db; background: #fff; color: #374151; padding: 8px 16px;
@@ -55,15 +58,59 @@ body { margin: 0; }
 .btn.danger { color: #dc2626; border-color: #fca5a5; }
 .btn.small { padding: 4px 10px; font-size: 12px; }
 
-.message-list { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px; min-height: 120px; max-height: 480px; overflow-y: auto; }
-.empty { color: #9ca3af; text-align: center; padding: 20px; font-size: 13px; }
+.message-list { display: flex; flex-direction: column; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; height: calc(100vh - 330px); min-height: 360px; max-height: 720px; overflow-y: auto; }
+.empty { color: #9ca3af; text-align: center; padding: 20px; font-size: 13px; margin: auto; }
 .message { display: flex; gap: 10px; margin-bottom: 12px; }
 .message .role { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; color: #fff; }
 .message.user .role { background: #2563eb; }
 .message.assistant .role { background: #059669; }
 .message .bubble { background: #f3f4f6; padding: 8px 12px; border-radius: 8px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; max-width: 100%; }
+.message .content { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.trace { width: 100%; font-size: 12px; }
+.trace summary { cursor: pointer; color: #2563eb; user-select: none; }
+.trace-meta { color: #9ca3af; font-weight: 400; }
+.json-block { margin-top: 10px; }
+/* 整条消息就是接口 JSON 时：去掉气泡内边距与灰底，让 JSON 块铺满宽度 */
+.bubble.json-bubble { background: transparent; padding: 0; width: 100%; }
+.bubble.json-bubble .json-block { margin-top: 0; }
+.bubble.json-bubble .trace-json { max-height: 460px; }
+/* JSON 语法高亮（深色底） */
+.trace-json .j-key { color: #7dd3fc; }
+.trace-json .j-str { color: #86efac; }
+.trace-json .j-num { color: #fca5a5; }
+.trace-json .j-bool { color: #fcd34d; }
+.trace-json .j-null { color: #c4b5fd; }
+.json-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.json-toggle { display: flex; align-items: center; gap: 6px; border: 0; background: transparent; padding: 0; color: #4b5563; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-align: left; }
+.json-toggle:hover { color: #111827; }
+.json-chevron { display: inline-block; font-size: 10px; color: #9ca3af; transition: transform .15s ease; }
+.json-chevron.open { transform: rotate(90deg); }
+.json-copy { flex: none; border: 1px solid #d1d5db; background: #fff; color: #374151; border-radius: 4px; padding: 2px 8px; font-size: 12px; line-height: 1.5; cursor: pointer; }
+.json-copy:hover { background: #f9fafb; border-color: #9ca3af; }
+.json-block .trace-json { margin-top: 6px; }
+.trace-json { background: #0f172a; color: #a5f3fc; padding: 10px; border-radius: 6px; overflow: auto; max-height: 260px; white-space: pre; font-size: 11px; line-height: 1.5; margin: 0; }
 .cursor { color: #2563eb; animation: blink 1s step-end infinite; }
 @keyframes blink { 50% { opacity: 0; } }
+
+/* 模型输出的 Markdown：保持段落紧凑，代码块横向滚动 */
+.markdown { white-space: normal; }
+.markdown > :first-child { margin-top: 0; }
+.markdown > :last-child { margin-bottom: 0; }
+.markdown p { margin: 0 0 8px; }
+.markdown h1, .markdown h2, .markdown h3, .markdown h4 { margin: 12px 0 6px; line-height: 1.35; }
+.markdown h1 { font-size: 18px; }
+.markdown h2 { font-size: 16px; }
+.markdown h3 { font-size: 14px; }
+.markdown ul, .markdown ol { margin: 0 0 8px; padding-left: 20px; }
+.markdown li { margin: 2px 0; }
+.markdown code { background: #e5e7eb; padding: 1px 4px; border-radius: 4px; font-size: 12px; }
+.markdown pre { background: #0f172a; color: #e5e7eb; padding: 10px; border-radius: 6px; overflow: auto; margin: 0 0 8px; }
+.markdown pre code { background: none; padding: 0; color: inherit; }
+.markdown blockquote { margin: 0 0 8px; padding-left: 10px; border-left: 3px solid #d1d5db; color: #4b5563; }
+.markdown table { border-collapse: collapse; margin: 0 0 8px; font-size: 12px; }
+.markdown th, .markdown td { border: 1px solid #d1d5db; padding: 4px 8px; }
+.markdown a { color: #2563eb; }
+.markdown hr { border: none; border-top: 1px solid #e5e7eb; margin: 10px 0; }
 
 .chat-panel { margin-top: 12px; }
 .presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }

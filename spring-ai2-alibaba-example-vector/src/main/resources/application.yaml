@@ -16,7 +16,7 @@ spring:
         # 默认 false；为 true 时启动阶段按 dimensions 创建 RediSearch 向量索引
         initialize-schema: true
         index-name: spring-ai-index
-        prefix: embedding:
+        prefix: demo_
         dimensions: 1024
         # 注：2.1.0 的 RedisVectorStoreProperties 未绑定以下两个键，写在此处仅作意图说明；
         # RedisVectorStore.Builder 的默认值本身就是 HNSW + COSINE，因此行为一致。

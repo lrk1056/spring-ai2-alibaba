@@ -26,5 +26,6 @@ server:
 
 logging:
   level:
+    org.springframework.ai.chat.client.advisor: DEBUG
     org.springframework.ai.session: debug
     com.lrk: info

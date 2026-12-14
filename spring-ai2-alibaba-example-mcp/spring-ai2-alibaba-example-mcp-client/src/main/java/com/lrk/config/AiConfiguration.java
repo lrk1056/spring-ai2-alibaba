@@ -1,12 +1,11 @@
 package com.lrk.config;
 
-import com.alibaba.cloud.ai.dashscope.chat.DashScopeChatModel;
 import com.lrk.tools.LocalFallbackTools;
+import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.ai.mcp.SyncMcpToolCallbackProvider;
-import org.springframework.ai.tool.ToolCallbackProvider;
-import org.springframework.ai.tool.method.MethodToolCallbackProvider;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -14,6 +13,7 @@ import org.springframework.context.annotation.Configuration;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * 统一声明两个 ChatClient，业务侧按名称注入：
@@ -28,48 +28,39 @@ import java.util.List;
 @Configuration
 public class AiConfiguration {
 
-    /** 业务侧总开关：设为 false 时，即使 classpath 有 MCP starter 也不装 MCP 工具 */
+    /**
+     * 业务侧总开关：设为 false 时，即使 classpath 有 MCP starter 也不装 MCP 工具
+     */
     @Value("${mcp.enabled:true}")
     private boolean mcpEnabled;
 
-    /**
-     * 把 {@link LocalFallbackTools} 的 {@code @Tool} 方法转成 Spring AI 的 ToolCallbackProvider。
-     * 注意不能在方法签名里直接注入 {@code ToolCallbackProvider}，因为 MCP 自动配置也提供了一个同类型 Bean，会按类型冲突。
-     */
-    private MethodToolCallbackProvider localToolProvider(LocalFallbackTools localFallbackTools) {
-        return MethodToolCallbackProvider.builder().toolObjects(localFallbackTools).build();
-    }
+    @Resource
+    private LocalFallbackTools localFallbackTools;
 
     /**
      * MCP + 本地降级工具版 ChatClient。
      *
-     * <p>工具回调提供器在每次请求时才展开（DefaultChatClientUtils 会调用 provider.getToolCallbacks()），
-     * 所以 Server 从"在线"变为"离线"时，下一次请求会重新感知，Controller 可捕获异常并切换到 localChatClient。
+     * <p>注入 Spring AI 自动配置的 prototype {@link ChatClient.Builder}，保留观测与 spring.ai.tools.* 配置。
+     * MCP Provider 在每次请求时才展开工具，Server 从"在线"变为"离线"时下一次请求会重新感知；
+     * 本地工具是 {@code @Tool} 对象，由 defaultTools 内部转成 ToolCallback，构建时展开一次即可。
      */
     @Bean
-    public ChatClient mcpChatClient(DashScopeChatModel chatModel,
-                                    ObjectProvider<SyncMcpToolCallbackProvider> mcpToolProvider,
-                                    LocalFallbackTools localFallbackTools) {
-        List<ToolCallbackProvider> providers = new ArrayList<>();
+    public ChatClient mcpChatClient(ChatClient.Builder builder, ObjectProvider<SyncMcpToolCallbackProvider> mcpToolProvider) {
+        List<Object> tools = new ArrayList<>();
         if (mcpEnabled) {
-            SyncMcpToolCallbackProvider mcp = mcpToolProvider.getIfAvailable();
-            if (mcp != null) {
-                providers.add(mcp);
-            }
-            else {
-                log.warn("未找到 SyncMcpToolCallbackProvider Bean，mcpChatClient 仅注册本地降级工具");
-            }
-        }
-        else {
+            // 添加 MCP-server 工具
+            Optional.ofNullable(mcpToolProvider.getIfAvailable()).ifPresentOrElse(tools::add, () -> log.warn("未找到 SyncMcpToolCallbackProvider Bean，mcpChatClient 仅注册本地降级工具"));
+        } else {
             log.info("mcp.enabled=false，mcpChatClient 不注册 MCP 工具");
         }
-        providers.add(localToolProvider(localFallbackTools));
+        tools.add(localFallbackTools);
 
-        return ChatClient.builder(chatModel)
+        return builder
+                .defaultAdvisors(new SimpleLoggerAdvisor())
                 .defaultSystem("你是天气查询助手。优先使用 MCP 工具 getWeatherForecast；"
                         + "仅当 MCP 工具不可用或回答失败时，才使用本地工具 getWeatherLocal。"
                         + "回答保持简短中文。")
-                .defaultToolCallbacks(providers.toArray(new ToolCallbackProvider[0]))
+                .defaultTools(tools.toArray())
                 .build();
     }
 
@@ -77,11 +68,11 @@ public class AiConfiguration {
      * 纯本地工具版 ChatClient：Server 未启动时的稳定路径，不依赖任何 MCP Bean。
      */
     @Bean
-    public ChatClient localChatClient(DashScopeChatModel chatModel,
-                                      LocalFallbackTools localFallbackTools) {
-        return ChatClient.builder(chatModel)
+    public ChatClient localChatClient(ChatClient.Builder builder) {
+        return builder
+                .defaultAdvisors(new SimpleLoggerAdvisor())
                 .defaultSystem("你是天气查询助手。请调用本地工具 getWeatherLocal 查询，并用简短中文回答。")
-                .defaultToolCallbacks(localToolProvider(localFallbackTools))
+                .defaultTools(localFallbackTools)
                 .build();
     }
 }

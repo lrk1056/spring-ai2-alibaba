@@ -1,22 +1,29 @@
-### 课程8工程1 API 请求示例：本地工具 + 外部 MCP（SSE / Streamable HTTP）
-### 运行前先设置环境变量 AI_DASHSCOPE_API_KEY，并启动本应用（端口 8090）
+### 课程8工程1：本地工具 / stdio / SSE / StreamHTTP 的流式调用
+### 启动：AI_DASHSCOPE_API_KEY=xxx ./mvnw spring-boot:run（端口 8090）
 
 @baseUrl = http://localhost:8090
-@question = 北京天气怎么样
+@question = 查询北京到上海的高铁车次
 
-### 1. 本地 @Tool 工具调用（无需任何外部 MCP 服务，始终可用）
-GET {{baseUrl}}/mcp/local?question={{question}}
+### 1. 本地 @Tool（流式）
+GET {{baseUrl}}/mcp/local/stream?question=北京天气怎么样&sessionId=demo-session&userId=demo-user
 
-### 2. 外部 SSE MCP 服务的工具调用
-### 预期：先在 9000 端口启动 SSE 版 MCP 服务并返回 /sse 事件端点，
-###       模型可调用该服务的工具；服务未启动时接口返回【SSE MCP 服务不可用】提示（HTTP 200，不是 500）。
-GET {{baseUrl}}/mcp/sse?question={{question}}
+### 2. stdio MCP：npx -y 12306-mcp（12306 火车票/车站）
+GET {{baseUrl}}/mcp/stdio/stream?question={{question}}&sessionId=demo-session&userId=demo-user
 
-### 3. 外部 StreamHTTP MCP 服务的工具调用
-### 预期：先在 9001 端口启动 Streamable HTTP 版 MCP 服务并暴露 /mcp 端点，
-###       模型可调用该服务的工具；服务未启动时返回【StreamHTTP MCP 服务不可用】提示。
-GET {{baseUrl}}/mcp/streamable?question={{question}}
+### 3. 外部 SSE MCP：ModelScope 12306
+GET {{baseUrl}}/mcp/sse/stream?question={{question}}&sessionId=demo-session&userId=demo-user
 
-### 4. 查看当前已连接的 MCP 工具（按连接分组，含连接数、工具名或错误说明）
-### 若 9000/9001 均未启动，listTools() 会触发惰性握手，接口最多等待 5 秒后返回超时说明，不会一直卡住。
+### 4. 外部 StreamHTTP MCP：ModelScope 必应中文搜索
+GET {{baseUrl}}/mcp/streamable/stream?question=用必应搜索今天国内的重要科技新闻&sessionId=demo-session&userId=demo-user
+
+### 5. 查看全部 MCP 连接及其工具（30 秒超时保护）
 GET {{baseUrl}}/mcp/tools
+
+### 6. 会话列表：按 userId 查询 MySQL 中的会话（principalName 索引）
+GET {{baseUrl}}/mcp/memory/sessions?userId=demo-user
+
+### 7. 活动视图：读取 MySQL 中该会话的活动消息
+GET {{baseUrl}}/mcp/memory/history?sessionId=demo-session
+
+### 8. 清空会话：级联删除 AI_SESSION / AI_SESSION_EVENT / AI_SESSION_INDEX
+DELETE {{baseUrl}}/mcp/memory/clear?sessionId=demo-session

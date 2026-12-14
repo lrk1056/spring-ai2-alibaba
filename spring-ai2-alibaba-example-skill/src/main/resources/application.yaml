@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: spring-ai2-alibaba-example-skill
+  ai:
+    dashscope:
+      api-key: ${AI_DASHSCOPE_API_KEY}
+      chat:
+        model: qwen-plus
+
+server:
+  port: 8092
+
+# 技能目录：相对路径按「模块根目录」解析（与启动时的工作目录无关），
+# 改完 SKILL.md 无需重启（Advisor 每次请求都会 reload）
+skill:
+  project-dir: ${SKILL_PROJECT_DIR:./skills}
+
+logging:
+  level:
+    com.lrk: INFO
+    com.alibaba.cloud.ai.graph.skills: DEBUG  # 控制台看到 Advisor 注入系统提示后的完整内容

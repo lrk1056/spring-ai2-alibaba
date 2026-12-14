@@ -1,39 +1,54 @@
 spring:
   application:
     name: spring-ai2-alibaba-example-mcp-invoke
+  datasource:
+    url: jdbc:mysql://localhost:3306/mydb?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: "12345678"
+    driver-class-name: com.mysql.cj.jdbc.Driver
   ai:
     dashscope:
-      # 密钥只从环境变量读取，禁止写入真实 key
       api-key: ${AI_DASHSCOPE_API_KEY}
       chat:
         model: qwen-plus
+    session:
+      allow-system-messages: false  # 系统提示是“配置”不是“对话”，默认拒绝 SystemMessage 入库
+      repository:
+        jdbc:
+          initialize-schema: always
     mcp:
       client:
         enabled: true
-        # 全部连接统一为同步客户端，不能与 ASYNC 混用
         type: sync
-        # 惰性连接：外部 MCP 服务不在线也能正常启动，首次调用工具时才握手
-        initialized: false
-        # 握手/工具调用的超时时间，服务不可达时按此时间失败
+        initialized: false    # 惰性连接：外部 MCP 服务不在线也能正常启动，首次调用工具时才握手
         request-timeout: 30s
-        # SSE 传输：url 是服务根地址，SSE 事件端点单独用 sse-endpoint 声明
-        # SSE 自 MCP 2.0 起已被 Streamable HTTP 取代，此处保留用于教学对照
+        # stdio 传输：应用拉起 12306 MCP（npx -y 12306-mcp）
+        # 对应 mcpServers 配置：{"command":"npx","args":["-y","12306-mcp"]}
+        stdio:
+          connections:
+            external-stdio:
+              command: npx
+              args:
+                - "-y"
+                - "12306-mcp"
+        # SSE 传输
         sse:
           connections:
             external-sse:
-              url: http://localhost:9000
-              sse-endpoint: /sse
-        # Streamable HTTP 传输：url 是服务根地址，MCP 消息端点用 endpoint 声明
+              url: ${MCP_SSE_URL:https://mcp.api-inference.modelscope.net/04651d5b16da4f/}   # 失效后在环境变量 MCP_SSE_URL 里换新地址
+              sse-endpoint: sse
+        # Streamable HTTP 传输
         streamable-http:
           connections:
             external-http:
-              url: http://localhost:9001
-              endpoint: /mcp
+              url: ${MCP_STREAMABLE_URL:https://mcp.api-inference.modelscope.net/e82ed6b8d01d4c/}   # 失效后在环境变量 MCP_STREAMABLE_URL 里换新地址
+              endpoint: mcp
 
 server:
   port: 8090
 
 logging:
   level:
+    org.springframework.ai.chat.client.advisor: DEBUG
     com.lrk: INFO
     org.springframework.ai.mcp: INFO

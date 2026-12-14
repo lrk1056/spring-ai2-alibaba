@@ -52,3 +52,57 @@ export async function streamGet(
     }
   }
 }
+
+/** 命名事件回调：chunk 走 onChunk，其余事件（如 trace）走 onEvent */
+export interface SseHandlers {
+  onChunk?: (text: string) => void
+  onEvent?: (event: string, data: string) => void
+}
+
+/**
+ * 读取带 event 名的 SSE（Spring SseEmitter）。
+ * 与 streamGet 的区别：后者只认 data 行，适合纯 Flux<String>；这里能区分 event: chunk / event: trace。
+ */
+export async function streamSse(
+  url: string,
+  params: Record<string, string>,
+  handlers: SseHandlers,
+  signal?: AbortSignal
+): Promise<void> {
+  const query = new URLSearchParams(params).toString()
+  const response = await fetch(`${url}?${query}`, {
+    signal,
+    headers: { Accept: 'text/event-stream' }
+  })
+  if (!response.ok || !response.body) {
+    throw new Error(`流式请求失败：HTTP ${response.status}`)
+  }
+
+  const reader = response.body.getReader()
+  const decoder = new TextDecoder('utf-8')
+  let buffer = ''
+
+  const dispatch = (block: string) => {
+    let event = 'message'
+    const data: string[] = []
+    for (const raw of block.split('\n')) {
+      const line = raw.endsWith('\r') ? raw.slice(0, -1) : raw
+      if (line.startsWith('event:')) event = line.slice(6).trim()
+      else if (line.startsWith('data:')) data.push(line.slice(5).trimStart())
+    }
+    if (data.length === 0) return
+    const payload = data.join('\n')
+    if (event === 'message' || event === 'chunk') handlers.onChunk?.(payload)
+    else handlers.onEvent?.(event, payload)
+  }
+
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) break
+    buffer += decoder.decode(value, { stream: true })
+    const events = buffer.split('\n\n')
+    buffer = events.pop() || ''
+    for (const block of events) dispatch(block)
+  }
+  if (buffer.trim()) dispatch(buffer)
+}

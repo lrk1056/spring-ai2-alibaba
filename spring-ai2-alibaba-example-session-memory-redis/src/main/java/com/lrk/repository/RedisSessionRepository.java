@@ -1,6 +1,8 @@
 package com.lrk.repository;
 
 import com.alibaba.fastjson2.JSON;
+import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.util.StrUtil;
 import jakarta.annotation.Resource;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
@@ -28,6 +30,8 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 
 /**
@@ -88,15 +92,19 @@ public class RedisSessionRepository implements SessionRepository {
             return 1
             """, Long.class);
 
-    @Resource
-    private StringRedisTemplate redisTemplate;
+    /**
+     * 必须显式指定 Bean 名：@Resource 默认先按字段名匹配，若字段名叫 redisTemplate
+     * 会命中 Boot 自动配置的 RedisTemplate&lt;Object, Object&gt;，从而抛 BeanNotOfRequiredTypeException。
+     */
+    @Resource(name = "stringRedisTemplate")
+    private StringRedisTemplate stringRedisTemplate;
 
     // ------------------------------------------------------------------ Sessions
 
     @Override
     public Session save(Session session) {
         Assert.notNull(session, "session must not be null");
-        var hash = redisTemplate.opsForHash();
+        var hash = stringRedisTemplate.opsForHash();
         String key = sessionKey(session.id());
 
         // 已存在则保留原始 createdAt；这是 save 与 saveIfAbsent 的差别
@@ -123,7 +131,7 @@ public class RedisSessionRepository implements SessionRepository {
     @Override
     public boolean saveIfAbsent(Session session) {
         Assert.notNull(session, "session must not be null");
-        var hash = redisTemplate.opsForHash();
+        var hash = stringRedisTemplate.opsForHash();
         String key = sessionKey(session.id());
 
         // putIfAbsent = Hash 版 setIfAbsent：原子抢占 id，并发创建只有一个能成功
@@ -147,20 +155,18 @@ public class RedisSessionRepository implements SessionRepository {
     @Override
     public Session findById(String sessionId) {
         Assert.hasText(sessionId, "sessionId must not be null or empty");
-        var hash = redisTemplate.opsForHash();
+        var hash = stringRedisTemplate.opsForHash();
         String key = sessionKey(sessionId);
-        Object created = hash.get(key, FIELD_CREATED_AT);
-        if (created == null) {
-            return null;
-        }
-        Object expires = hash.get(key, FIELD_EXPIRES_AT);
-        Object metadata = hash.get(key, FIELD_METADATA);
-        return Session.builder()
-                .id(sessionId)
-                .createdAt(Instant.parse(created.toString()))
-                .expiresAt(expires == null ? null : Instant.parse(expires.toString()))
-                .metadata(parseMap(metadata == null ? null : metadata.toString()))
-                .build();
+        // 会话以 createdAt 是否存在作为存在性标记；其余字段可能为空，交给 Optional 处理
+        return Optional.ofNullable(hash.get(key, FIELD_CREATED_AT))
+                .map(Object::toString)
+                .map(created -> Session.builder()
+                        .id(sessionId)
+                        .createdAt(Instant.parse(created))
+                        .expiresAt(readExpiresAt(sessionId))
+                        .metadata(parseMap(hash.get(key, FIELD_METADATA)))
+                        .build())
+                .orElse(null);
     }
 
     @Override
@@ -171,17 +177,18 @@ public class RedisSessionRepository implements SessionRepository {
         // principalName 走专用 Set 索引；其他 key 扫描全量会话（教学实现，数据量小够用）
         Set<String> candidateIds;
         if (SessionAttributes.PRINCIPAL_NAME.equals(name)) {
-            candidateIds = redisTemplate.opsForSet().members(userKey(value));
+            candidateIds = stringRedisTemplate.opsForSet().members(userKey(value));
         }
         else {
-            candidateIds = redisTemplate.opsForSet().members(ALL_SESSIONS_KEY);
+            candidateIds = stringRedisTemplate.opsForSet().members(ALL_SESSIONS_KEY);
         }
-        if (candidateIds == null || candidateIds.isEmpty()) {
+        if (CollUtil.isEmpty(candidateIds)) {
             return List.of();
         }
         return candidateIds.stream()
                 .map(this::findById)
-                .filter(session -> session != null && session.metadata().containsKey(name)
+                .filter(Objects::nonNull)
+                .filter(session -> session.metadata().containsKey(name)
                         && value.equals(String.valueOf(session.metadata().get(name))))
                 .sorted(Comparator.comparing(Session::createdAt).thenComparing(Session::id))
                 .toList();
@@ -190,29 +197,32 @@ public class RedisSessionRepository implements SessionRepository {
     @Override
     public void delete(String sessionId) {
         Assert.hasText(sessionId, "sessionId must not be null or empty");
-        Session session = findById(sessionId);
-        if (session != null) {
-            // 删除前先摘掉用户索引和全量索引，避免留下指向已删会话的脏 id
-            Object principal = session.metadata().get(SessionAttributes.PRINCIPAL_NAME);
-            if (principal != null) {
-                redisTemplate.opsForSet().remove(userKey(String.valueOf(principal)), sessionId);
-            }
-        }
-        redisTemplate.opsForSet().remove(ALL_SESSIONS_KEY, sessionId);
-        redisTemplate.delete(List.of(sessionKey(sessionId), eventsKey(sessionId), eventIdsKey(sessionId)));
+        // 删除前先摘掉用户索引和全量索引，避免留下指向已删会话的脏 id
+        Optional.ofNullable(findById(sessionId))
+                .map(Session::metadata)
+                .map(metadata -> metadata.get(SessionAttributes.PRINCIPAL_NAME))
+                .ifPresent(principal -> stringRedisTemplate.opsForSet()
+                        .remove(userKey(String.valueOf(principal)), sessionId));
+        stringRedisTemplate.opsForSet().remove(ALL_SESSIONS_KEY, sessionId);
+        stringRedisTemplate.delete(List.of(sessionKey(sessionId), eventsKey(sessionId), eventIdsKey(sessionId)));
     }
 
     @Override
     public int deleteExpiredSessions(Instant before) {
         Assert.notNull(before, "before must not be null");
-        Set<String> allIds = redisTemplate.opsForSet().members(ALL_SESSIONS_KEY);
-        if (allIds == null || allIds.isEmpty()) {
+        Set<String> allIds = stringRedisTemplate.opsForSet().members(ALL_SESSIONS_KEY);
+        if (CollUtil.isEmpty(allIds)) {
             return 0;
         }
         int deleted = 0;
         for (String sessionId : allIds) {
-            Object expires = redisTemplate.opsForHash().get(sessionKey(sessionId), FIELD_EXPIRES_AT);
-            if (expires != null && Instant.parse(expires.toString()).isBefore(before)) {
+            boolean expired = Optional.ofNullable(stringRedisTemplate.opsForHash()
+                            .get(sessionKey(sessionId), FIELD_EXPIRES_AT))
+                    .map(Object::toString)
+                    .map(Instant::parse)
+                    .filter(time -> time.isBefore(before))
+                    .isPresent();
+            if (expired) {
                 delete(sessionId);
                 deleted++;
             }
@@ -226,13 +236,14 @@ public class RedisSessionRepository implements SessionRepository {
     public void appendEvent(SessionEvent event) {
         Assert.notNull(event, "event must not be null");
         String sessionId = event.getSessionId();
-        Long result = redisTemplate.execute(APPEND_EVENT_SCRIPT,
+        Long result = stringRedisTemplate.execute(APPEND_EVENT_SCRIPT,
                 List.of(sessionKey(sessionId), eventsKey(sessionId), eventIdsKey(sessionId)),
                 event.getId(), serialize(event));
-        if (result == null || result == -1L) {
+        long code = Optional.ofNullable(result).orElse(-1L);
+        if (code == -1L) {
             throw new IllegalArgumentException("Session not found: " + sessionId);
         }
-        if (result == 0L) {
+        if (code == 0L) {
             // 同 id 重试：幂等 no-op，不推进版本
             log.debug("事件 {} 已存在，跳过重复追加", event.getId());
             return;
@@ -258,16 +269,17 @@ public class RedisSessionRepository implements SessionRepository {
             args.add(serialize(event));
         }
 
-        Long result = redisTemplate.execute(APPEND_EVENTS_SCRIPT,
+        Long result = stringRedisTemplate.execute(APPEND_EVENTS_SCRIPT,
                 List.of(sessionKey(sessionId), eventsKey(sessionId), eventIdsKey(sessionId)),
                 args.toArray());
-        if (result == null || result == -1L) {
+        long code = Optional.ofNullable(result).orElse(-1L);
+        if (code == -1L) {
             throw new IllegalArgumentException("Session not found: " + sessionId);
         }
-        if (result == -2L) {
+        if (code == -2L) {
             throw new IllegalArgumentException("Duplicate event id in session " + sessionId);
         }
-        if (result == 1L) {
+        if (code == 1L) {
             refreshTtl(sessionId, readExpiresAt(sessionId));
             return true;
         }
@@ -277,25 +289,22 @@ public class RedisSessionRepository implements SessionRepository {
     @Override
     public long getEventVersion(String sessionId) {
         Assert.hasText(sessionId, "sessionId must not be null or empty");
-        Object version = redisTemplate.opsForHash().get(sessionKey(sessionId), FIELD_VERSION);
-        return version == null ? 0L : Long.parseLong(version.toString());
+        Object version = stringRedisTemplate.opsForHash().get(sessionKey(sessionId), FIELD_VERSION);
+        return Optional.ofNullable(version).map(Object::toString).map(Long::parseLong).orElse(0L);
     }
 
     @Override
     public List<SessionEvent> findEvents(String sessionId, EventFilter filter) {
         Assert.hasText(sessionId, "sessionId must not be null or empty");
         Assert.notNull(filter, "filter must not be null");
-        List<String> jsons = redisTemplate.opsForList().range(eventsKey(sessionId), 0, -1);
-        if (jsons == null || jsons.isEmpty()) {
+        List<String> jsons = stringRedisTemplate.opsForList().range(eventsKey(sessionId), 0, -1);
+        if (CollUtil.isEmpty(jsons)) {
             return List.of();
         }
         // 先按 Log 顺序全部反序列化，再交给框架标准过滤器处理窗口/激活视图
         List<SessionEvent> all = new ArrayList<>(jsons.size());
         for (String json : jsons) {
-            SessionEvent event = deserialize(json);
-            if (event != null) {
-                all.add(event);
-            }
+            Optional.ofNullable(deserialize(json)).ifPresent(all::add);
         }
         return filter.apply(all);
     }
@@ -320,16 +329,16 @@ public class RedisSessionRepository implements SessionRepository {
 
     /** 新会话登记到全量集合，并按 principalName 建用户索引。 */
     private void indexSession(Session session) {
-        redisTemplate.opsForSet().add(ALL_SESSIONS_KEY, session.id());
+        stringRedisTemplate.opsForSet().add(ALL_SESSIONS_KEY, session.id());
         Object principal = session.metadata().get(SessionAttributes.PRINCIPAL_NAME);
-        if (principal != null) {
-            redisTemplate.opsForSet().add(userKey(String.valueOf(principal)), session.id());
-        }
+        Optional.ofNullable(principal)
+                .map(String::valueOf)
+                .ifPresent(userId -> stringRedisTemplate.opsForSet().add(userKey(userId), session.id()));
     }
 
     private Instant readExpiresAt(String sessionId) {
-        Object expires = redisTemplate.opsForHash().get(sessionKey(sessionId), FIELD_EXPIRES_AT);
-        return expires == null ? null : Instant.parse(expires.toString());
+        Object expires = stringRedisTemplate.opsForHash().get(sessionKey(sessionId), FIELD_EXPIRES_AT);
+        return Optional.ofNullable(expires).map(Object::toString).map(Instant::parse).orElse(null);
     }
 
     /** 三个相关 key 一起续期：会话元数据、事件日志、事件 id 去重集合。 */
@@ -342,20 +351,21 @@ public class RedisSessionRepository implements SessionRepository {
             ttl = Duration.ofSeconds(1);
         }
         try {
-            redisTemplate.expire(sessionKey(sessionId), ttl);
-            redisTemplate.expire(eventsKey(sessionId), ttl);
-            redisTemplate.expire(eventIdsKey(sessionId), ttl);
+            stringRedisTemplate.expire(sessionKey(sessionId), ttl);
+            stringRedisTemplate.expire(eventsKey(sessionId), ttl);
+            stringRedisTemplate.expire(eventIdsKey(sessionId), ttl);
         }
         catch (DataAccessException ex) {
             log.warn("刷新会话 {} 的 TTL 失败：{}", sessionId, ex.getMessage());
         }
     }
 
-    private Map<String, Object> parseMap(String json) {
-        if (json == null || json.isBlank()) {
-            return Map.of();
-        }
-        return JSON.parseObject(json);
+    private Map<String, Object> parseMap(Object json) {
+        return Optional.ofNullable(json)
+                .map(Object::toString)
+                .filter(StrUtil::isNotBlank)
+                .<Map<String, Object>>map(JSON::parseObject)
+                .orElseGet(Map::of);
     }
 
     private String serialize(SessionEvent event) {
@@ -377,23 +387,23 @@ public class RedisSessionRepository implements SessionRepository {
 
     private SessionEvent deserialize(String json) {
         try {
-            EventDto dto = JSON.parseObject(json, EventDto.class);
-            if (dto == null) {
-                return null;
-            }
-            SessionEvent.Builder builder = SessionEvent.builder()
-                    .id(dto.getId())
-                    .sessionId(dto.getSessionId())
-                    .timestamp(dto.getTimestamp() == null ? Instant.now() : Instant.parse(dto.getTimestamp()))
-                    .type(EventType.of(dto.getType()))
-                    .payload(dto.getPayload() == null ? Map.of() : dto.getPayload())
-                    .metadata(dto.getMetadata() == null ? Map.of() : dto.getMetadata());
-            if (dto.getMessageType() != null) {
-                Map<String, Object> messageMetadata = dto.getMessageMetadata() == null
-                        ? Map.of() : dto.getMessageMetadata();
-                builder.message(toMessage(MessageType.valueOf(dto.getMessageType()), dto.getText(), messageMetadata));
-            }
-            return builder.build();
+            return Optional.ofNullable(JSON.parseObject(json, EventDto.class))
+                    .map(dto -> {
+                        SessionEvent.Builder builder = SessionEvent.builder()
+                                .id(dto.getId())
+                                .sessionId(dto.getSessionId())
+                                .timestamp(Optional.ofNullable(dto.getTimestamp())
+                                        .map(Instant::parse).orElseGet(Instant::now))
+                                .type(EventType.of(dto.getType()))
+                                .payload(Optional.ofNullable(dto.getPayload()).orElseGet(Map::of))
+                                .metadata(Optional.ofNullable(dto.getMetadata()).orElseGet(Map::of));
+                        Optional.ofNullable(dto.getMessageType())
+                                .map(MessageType::valueOf)
+                                .ifPresent(type -> builder.message(toMessage(type, dto.getText(),
+                                        Optional.ofNullable(dto.getMessageMetadata()).orElseGet(Map::of))));
+                        return builder.build();
+                    })
+                    .orElse(null);
         }
         catch (RuntimeException ex) {
             // 坏数据只跳过当前事件，不让整条历史读不出来
@@ -404,7 +414,7 @@ public class RedisSessionRepository implements SessionRepository {
 
     /** 按 MessageType 重建消息；工具调用/多模态仅保留文本，教学示例够用。 */
     private Message toMessage(MessageType type, String text, Map<String, Object> metadata) {
-        String safeText = text == null ? "" : text;
+        String safeText = StrUtil.nullToEmpty(text);
         return switch (type) {
             case USER -> UserMessage.builder().text(safeText).metadata(metadata).build();
             case ASSISTANT -> AssistantMessage.builder().content(safeText).properties(metadata).build();

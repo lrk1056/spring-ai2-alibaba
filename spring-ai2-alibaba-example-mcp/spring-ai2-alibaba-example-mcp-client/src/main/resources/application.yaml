@@ -19,7 +19,6 @@ spring:
         toolcallback:
           enabled: true
         # MODERN 协议（2026-07-28）的不可达冷却：30 秒内不再联系不可达 Server，其工具被排除且不影响其它工具。
-        # 本工程连接的是课程8工程2的 LEGACY STREAMABLE Server，此项仅作为知识点保留；
         # 若 Server 改为 protocol: MODERN，则把下面的 connection 加上 protocol: MODERN 即可生效。
         modern:
           unreachable-cool-down: 30s
@@ -38,5 +37,6 @@ mcp:
 
 logging:
   level:
+    org.springframework.ai.chat.client.advisor: DEBUG
     com.lrk: INFO
     org.springframework.ai.mcp: INFO

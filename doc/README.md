@@ -1,0 +1,31 @@
+# Spring AI Alibaba 2.1 课程笔记索引
+
+| 课程 | 工程模块 | 端口 | 文档 |
+|---|---|---|---|
+| 1 | spring-ai2-alibaba-example-chat | 8081 | 课程1-基础聊天与Advisor-学习笔记.md |
+| 2 | spring-ai2-alibaba-example-prompt | 8082 | 课程2-提示词与模板-学习笔记.md |
+| 3 | spring-ai2-alibaba-example-structured-output | 8083 | 课程3-结构化输出-学习笔记.md |
+| 4 | spring-ai2-alibaba-example-session-memory | 8084 | 课程4-内存会话记忆-学习笔记.md |
+| 5 | spring-ai2-alibaba-example-session-memory-redis | 8085 | 课程5-Redis会话记忆-学习笔记.md |
+| 6 | spring-ai2-alibaba-example-session-memory-mysql | 8086 | 课程6-MySQL会话记忆-学习笔记.md |
+| 7 | spring-ai2-alibaba-example-tools | 8087 | 课程7-工具调用-学习笔记.md |
+| 8 工程2 | spring-ai2-alibaba-example-mcp-server | 8088 | 课程8工程2-MCPServer-学习笔记.md |
+| 8 工程3 | spring-ai2-alibaba-example-mcp-client | 8089 | 课程8工程3-MCPClient与降级-学习笔记.md |
+| 8 工程1 | spring-ai2-alibaba-example-mcp-invoke | 8090 | 课程8工程1-MCP调用-学习笔记.md |
+| 9 | spring-ai2-alibaba-example-vector | 8091 | 课程9-向量与相似度-学习笔记.md |
+| 10 | spring-ai2-alibaba-example-skill | 8092 | 课程10-Skill技能-学习笔记.md |
+
+## 构建与运行
+
+```bash
+# 全量构建（仓库根目录）
+mvn -DskipTests clean package
+
+# 单模块运行
+mvn -pl spring-ai2-alibaba-example-chat spring-boot:run
+```
+
+- 端口按课程编号递增分配，课程8三个工程共用 8088～8090。
+- 课程10 的技能放在模块根目录 `skills/`（文件系统注册中心），启动时需在模块目录下执行，或用 `--skill.project-dir` 指定绝对路径。
+- MCP 联调顺序：mcp-server（8088）→ mcp-invoke（8090）/ mcp-client（8089）。
+- 前端工程 `spring-ai2-alibaba-frontend` 使用 npm/Vite，不参与 Maven 构建。

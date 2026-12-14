@@ -1,5 +1,6 @@
 package com.lrk.controller;
 
+import cn.hutool.core.util.StrUtil;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
@@ -24,7 +25,7 @@ import java.util.Map;
 @RequestMapping("/memory/redis")
 public class RedisSessionMemoryController {
 
-    @Resource(name = "sessionChatClient")
+    @Resource
     private ChatClient sessionChatClient;
 
     @Resource
@@ -45,8 +46,7 @@ public class RedisSessionMemoryController {
                 .user(question)
                 .advisors(advisors -> advisors
                         .param(SessionMemoryAdvisor.SESSION_ID_CONTEXT_KEY, sessionId)
-                        .param(SessionMemoryAdvisor.SESSION_METADATA_CONTEXT_KEY,
-                                Map.of(SessionAttributes.PRINCIPAL_NAME, userId)))
+                        .param(SessionMemoryAdvisor.SESSION_METADATA_CONTEXT_KEY, Map.of(SessionAttributes.PRINCIPAL_NAME, userId)))
                 .stream()
                 .content();
     }
@@ -77,7 +77,7 @@ public class RedisSessionMemoryController {
 
     private Map<String, String> toView(Message message) {
         return Map.of("role", message.getMessageType().name(),
-                "content", message.getText() == null ? "" : message.getText());
+                "content", StrUtil.nullToEmpty(message.getText()));
     }
 
     private Map<String, String> toView(Session session) {

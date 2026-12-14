@@ -2,6 +2,8 @@ package com.lrk.config;
 
 import com.alibaba.cloud.ai.dashscope.chat.DashScopeChatModel;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
+import org.springframework.ai.chat.client.advisor.api.Advisor;
 import org.springframework.ai.session.SessionService;
 import org.springframework.ai.session.advisor.SessionAdvisors;
 import org.springframework.context.annotation.Bean;
@@ -27,7 +29,8 @@ public class AiConfiguration {
     @Bean
     public ChatClient chatClient(DashScopeChatModel chatModel, SessionService sessionService) {
         return ChatClient.builder(chatModel)
-                .defaultAdvisors(SessionAdvisors.builder(sessionService).build())
+                .defaultAdvisors(SessionAdvisors.builder(sessionService).build().toArray(Advisor[]::new))   // 内部一次性实例化装好 SessionTurnAdvisor 和 SessionMemoryAdvisor 两个组件
+                .defaultAdvisors(new SimpleLoggerAdvisor())
                 .build();
     }
 }

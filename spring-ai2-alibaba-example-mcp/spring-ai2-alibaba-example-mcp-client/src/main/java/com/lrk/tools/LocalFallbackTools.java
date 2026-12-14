@@ -19,8 +19,7 @@ public class LocalFallbackTools {
     /**
      * 本地模拟天气查询。真实项目中这里可以是内置缓存、兜底规则引擎或只读的本地数据。
      */
-    @Tool(name = "getWeatherLocal",
-            description = "根据城市名称查询本地内置的模拟天气（MCP 服务不可达时的降级方案，非实时数据）")
+    @Tool(name = "getWeatherLocal", description = "根据城市名称查询本地内置的模拟天气（MCP 服务不可达时的降级方案，非实时数据）")
     public String getWeatherLocal(@ToolParam(description = "城市名称，例如：北京、上海") String city) {
         log.info("本地降级工具 getWeatherLocal 被调用，city={}", city);
         return city + " 天气多云，22℃（本地内置演示数据，非实时气象来源）。";

@@ -1,16 +1,36 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
+/**
+ * 路由按课程编号命名：/class1 ~ /class10，一眼能对应课程顺序。
+ * 旧的语义化地址保留为 301 式重定向，避免书签和文档里的链接失效。
+ */
 const routes = [
-  { path: '/', redirect: '/chat' },
-  { path: '/chat', name: 'chat', component: () => import('../views/ChatView.vue'), meta: { title: '课程1 · 基础聊天' } },
-  { path: '/prompt', name: 'prompt', component: () => import('../views/PromptView.vue'), meta: { title: '课程2 · 提示词与模板' } },
-  { path: '/structured', name: 'structured', component: () => import('../views/StructuredView.vue'), meta: { title: '课程3 · 结构化输出' } },
-  { path: '/memory', name: 'memory', component: () => import('../views/MemoryView.vue'), meta: { title: '课程4 · 内存会话' } },
-  { path: '/memory-redis', name: 'memoryRedis', component: () => import('../views/MemoryRedisView.vue'), meta: { title: '课程5 · Redis 会话' } },
-  { path: '/memory-mysql', name: 'memoryMysql', component: () => import('../views/MemoryMysqlView.vue'), meta: { title: '课程6 · MySQL 会话' } },
-  { path: '/tools', name: 'tools', component: () => import('../views/ToolsView.vue'), meta: { title: '课程7 · 工具调用' } },
-  { path: '/mcp', name: 'mcp', component: () => import('../views/McpView.vue'), meta: { title: '课程8 · MCP' } },
-  { path: '/vector', name: 'vector', component: () => import('../views/VectorView.vue'), meta: { title: '课程9 · 向量检索' } }
+  { path: '/', redirect: '/class1' },
+
+  { path: '/class1', name: 'class1', component: () => import('../views/ChatView.vue'), meta: { title: '课程1 · 基础聊天' } },
+  { path: '/class2', name: 'class2', component: () => import('../views/PromptView.vue'), meta: { title: '课程2 · 提示词与模板' } },
+  { path: '/class3', name: 'class3', component: () => import('../views/StructuredView.vue'), meta: { title: '课程3 · 结构化输出' } },
+  { path: '/class4', name: 'class4', component: () => import('../views/MemoryView.vue'), meta: { title: '课程4 · 内存会话' } },
+  { path: '/class5', name: 'class5', component: () => import('../views/MemoryRedisView.vue'), meta: { title: '课程5 · Redis 会话' } },
+  { path: '/class6', name: 'class6', component: () => import('../views/MemoryMysqlView.vue'), meta: { title: '课程6 · MySQL 会话' } },
+  { path: '/class7', name: 'class7', component: () => import('../views/ToolsView.vue'), meta: { title: '课程7 · 工具调用' } },
+  { path: '/class8', name: 'class8', component: () => import('../views/McpView.vue'), meta: { title: '课程8 · MCP' } },
+  { path: '/class9', name: 'class9', component: () => import('../views/VectorView.vue'), meta: { title: '课程9 · 向量检索' } },
+  { path: '/class10', name: 'class10', component: () => import('../views/SkillView.vue'), meta: { title: '课程10 · 技能 Skill' } },
+
+  // 兼容旧地址
+  { path: '/chat', redirect: '/class1' },
+  { path: '/prompt', redirect: '/class2' },
+  { path: '/structured', redirect: '/class3' },
+  { path: '/memory', redirect: '/class4' },
+  { path: '/memory-redis', redirect: '/class5' },
+  { path: '/memory-mysql', redirect: '/class6' },
+  { path: '/tools', redirect: '/class7' },
+  { path: '/mcp', redirect: '/class8' },
+  { path: '/vector', redirect: '/class9' },
+  { path: '/skill', redirect: '/class10' },
+
+  { path: '/:pathMatch(.*)*', redirect: '/class1' }
 ]
 
 export default createRouter({

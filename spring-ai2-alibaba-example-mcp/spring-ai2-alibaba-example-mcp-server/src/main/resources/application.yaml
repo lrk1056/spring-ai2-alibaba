@@ -8,7 +8,7 @@ spring:
         name: mcp-server
         version: 1.0.0
         type: SYNC  # SYNC | ASYNC，同步工具调用
-        instructions: "提供模拟天气查询与订单查询工具（演示数据）"
+        instructions: "提供天气/订单/计算器/时间工具，以及 app-info 资源与 weather-brief 提示词（演示数据）"
         annotation-scanner: # 开启 @McpTool 注解扫描
           enabled: true
         protocol: STREAMABLE  # STREAMABLE | STDIO；SSE 自 Spring AI 2.0 起已废弃

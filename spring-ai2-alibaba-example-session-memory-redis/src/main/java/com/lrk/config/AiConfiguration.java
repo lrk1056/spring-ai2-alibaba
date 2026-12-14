@@ -3,10 +3,14 @@ package com.lrk.config;
 import com.alibaba.cloud.ai.dashscope.chat.DashScopeChatModel;
 import com.lrk.repository.RedisSessionRepository;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
+import org.springframework.ai.chat.client.advisor.api.Advisor;
 import org.springframework.ai.session.DefaultSessionService;
 import org.springframework.ai.session.SessionRepository;
 import org.springframework.ai.session.SessionService;
 import org.springframework.ai.session.advisor.SessionAdvisors;
+import org.springframework.ai.session.compaction.TurnCountTrigger;
+import org.springframework.ai.session.compaction.WindowCompactionStrategy;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -37,8 +41,7 @@ public class AiConfiguration {
      * SessionService 是业务侧统一入口。默认 TTL 30 天；系统提示词按框架默认不入库。
      */
     @Bean
-    public SessionService sessionService(SessionRepository sessionRepository,
-                                         @Value("${app.session.ttl-days:30}") long ttlDays) {
+    public SessionService sessionService(SessionRepository sessionRepository, @Value("${app.session.ttl-days:30}") long ttlDays) {
         return DefaultSessionService.builder()
                 .sessionRepository(sessionRepository)
                 .defaultTimeToLive(Duration.ofDays(ttlDays))
@@ -47,13 +50,16 @@ public class AiConfiguration {
     }
 
     /**
-     * 带会话记忆的 ChatClient。SessionAdvisors 一次装好两个 advisor：
-     * SessionTurnAdvisor（建会话/收尾）与 SessionMemoryAdvisor（装历史/写消息）。
+     * 带会话记忆的 ChatClient
      */
     @Bean
     public ChatClient sessionChatClient(DashScopeChatModel chatModel, SessionService sessionService) {
         return ChatClient.builder(chatModel)
-                .defaultAdvisors(SessionAdvisors.builder(sessionService).build())
+                .defaultAdvisors(SessionAdvisors.builder(sessionService)
+                        .compaction(new TurnCountTrigger(20), WindowCompactionStrategy.builder().lastTurns(10).build())     // 压缩策略
+                        .asyncCompaction(true)  // 异步压缩
+                        .build().toArray(Advisor[]::new))
+                .defaultAdvisors(new SimpleLoggerAdvisor())
                 .build();
     }
 }

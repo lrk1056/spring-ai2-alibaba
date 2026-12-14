@@ -31,8 +31,7 @@ public class MyTimingAdvisor implements CallAdvisor, StreamAdvisor {
     public Flux<ChatClientResponse> adviseStream(ChatClientRequest request, StreamAdvisorChain chain) {
         long start = System.currentTimeMillis();
         log.info("[MyTimingAdvisor] 流式请求进入");
-        return chain.nextStream(request)
-                .doOnComplete(() -> log.info("[MyTimingAdvisor] 流式响应完成，耗时={}ms", System.currentTimeMillis() - start));
+        return chain.nextStream(request).doOnComplete(() -> log.info("[MyTimingAdvisor] 流式响应完成，耗时={}ms", System.currentTimeMillis() - start));
     }
 
     @Override

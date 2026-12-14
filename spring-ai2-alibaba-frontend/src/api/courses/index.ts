@@ -13,13 +13,32 @@ export const api = {
   tools: createApi(env.VITE_API_TOOLS),
   mcpInvoke: createApi(env.VITE_API_MCP_INVOKE),
   mcpClient: createApi(env.VITE_API_MCP_CLIENT),
-  vector: createApi(env.VITE_API_VECTOR)
+  mcpServer: createApi(env.VITE_API_MCP_SERVER),
+  vector: createApi(env.VITE_API_VECTOR),
+  skill: createApi(env.VITE_API_SKILL)
 }
 
 /** 各课程流式接口的完整地址，供 streamGet 使用 */
 export const streamUrls = {
   chat: `${env.VITE_API_CHAT}/chat/stream`,
+  chatStreamResponse: `${env.VITE_API_CHAT}/chat/stream-response`,
+  chatRaw: `${env.VITE_API_CHAT}/chat/stream-chat-response`,
+  chatTraceStream: `${env.VITE_API_CHAT}/chat/trace/stream`,
+  promptSystem: `${env.VITE_API_PROMPT}/prompt/system/stream`,
+  promptUser: `${env.VITE_API_PROMPT}/prompt/user/stream`,
+  promptTemplate: `${env.VITE_API_PROMPT}/prompt/template/stream`,
+  promptCompare: `${env.VITE_API_PROMPT}/prompt/compare/stream`,
+  toolsWeather: `${env.VITE_API_TOOLS}/tools/weather/stream`,
+  toolsDate: `${env.VITE_API_TOOLS}/tools/date/stream`,
+  toolsOrder: `${env.VITE_API_TOOLS}/tools/order/stream`,
+  mcpChat: `${env.VITE_API_MCP_CLIENT}/client/chat/stream`,
+  mcpChatOnly: `${env.VITE_API_MCP_CLIENT}/client/chat/mcp-only/stream`,
+  mcpLocal: `${env.VITE_API_MCP_INVOKE}/mcp/local/stream`,
+  mcpSse: `${env.VITE_API_MCP_INVOKE}/mcp/sse/stream`,
+  mcpStreamable: `${env.VITE_API_MCP_INVOKE}/mcp/streamable/stream`,
+  mcpStdio: `${env.VITE_API_MCP_INVOKE}/mcp/stdio/stream`,
   session: `${env.VITE_API_SESSION}/memory/chat/stream`,
   sessionRedis: `${env.VITE_API_SESSION_REDIS}/memory/redis/chat/stream`,
-  sessionMysql: `${env.VITE_API_SESSION_MYSQL}/memory/mysql/chat/stream`
+  sessionMysql: `${env.VITE_API_SESSION_MYSQL}/memory/mysql/chat/stream`,
+  skillChat: `${env.VITE_API_SKILL}/skill/chat/stream`
 }

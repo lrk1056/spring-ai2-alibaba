@@ -4,15 +4,16 @@ import { RouterLink, useRoute } from 'vue-router'
 const route = useRoute()
 
 const courses = [
-  { path: '/chat', label: '课程1 基础聊天', desc: '同步 / 流式 / Advisor' },
-  { path: '/prompt', label: '课程2 提示词', desc: '系统 / 用户 / 模板' },
-  { path: '/structured', label: '课程3 结构化输出', desc: 'Bean / List / Map' },
-  { path: '/memory', label: '课程4 内存会话', desc: 'Session API' },
-  { path: '/memory-redis', label: '课程5 Redis 会话', desc: '持久化 + 降级' },
-  { path: '/memory-mysql', label: '课程6 MySQL 会话', desc: 'MyBatis-Plus' },
-  { path: '/tools', label: '课程7 工具调用', desc: '@Tool / 查库' },
-  { path: '/mcp', label: '课程8 MCP', desc: 'Server / Client / 降级' },
-  { path: '/vector', label: '课程9 向量检索', desc: '内存 / Redis' }
+  { path: '/class1', label: '课程1 基础聊天', desc: '同步 / 流式 / Advisor' },
+  { path: '/class2', label: '课程2 提示词', desc: '系统 / 用户 / 模板' },
+  { path: '/class3', label: '课程3 结构化输出', desc: 'Bean / List / Map' },
+  { path: '/class4', label: '课程4 内存会话', desc: 'Session API' },
+  { path: '/class5', label: '课程5 Redis 会话', desc: '持久化 + 降级' },
+  { path: '/class6', label: '课程6 MySQL 会话', desc: 'MyBatis-Plus' },
+  { path: '/class7', label: '课程7 工具调用', desc: '@Tool / 查库' },
+  { path: '/class8', label: '课程8 MCP', desc: 'Server / Client / 降级' },
+  { path: '/class9', label: '课程9 向量检索', desc: '内存 / Redis' },
+  { path: '/class10', label: '课程10 技能 Skill', desc: 'SKILL.md / 渐进披露' }
 ]
 </script>
 

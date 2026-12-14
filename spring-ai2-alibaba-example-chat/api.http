@@ -15,5 +15,17 @@ Accept: text/event-stream
 GET {{baseUrl}}/chat/stream-response?question={{question}}
 Accept: text/event-stream
 
-### 4. 自定义 Advisor 演示（查看控制台日志）
+### 4. 原始 ChatResponse 流（每个 data 是完整 ChatResponse JSON）
+GET {{baseUrl}}/chat/stream-chat-response?question={{question}}
+Accept: text/event-stream
+
+### 5. 自定义 Advisor 演示（查看控制台日志）
 GET {{baseUrl}}/chat/advisor?question={{question}}
+
+### 6. 同步请求 / 响应快照（返回 ChatTrace JSON）
+GET {{baseUrl}}/chat/trace?question={{question}}
+Accept: application/json
+
+### 7. 流式请求 / 响应快照（event: chunk + event: trace）
+GET {{baseUrl}}/chat/trace/stream?question={{question}}
+Accept: text/event-stream

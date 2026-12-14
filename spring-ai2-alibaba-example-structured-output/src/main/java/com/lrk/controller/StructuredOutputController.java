@@ -58,7 +58,7 @@ public class StructuredOutputController {
         return chatClient.prompt()
                 .user("生成2位演员及其代表作")
                 .call()
-                .entity(new ParameterizedTypeReference<List<ActorFilms>>() {
+                .entity(new ParameterizedTypeReference<>() {
                 });
     }
 
@@ -71,14 +71,13 @@ public class StructuredOutputController {
         return chatClient.prompt()
                 .user("用 JSON 返回中国的首都和人口，键分别为 capital 和 population，人口用数字")
                 .call()
-                .entity(new ParameterizedTypeReference<Map<String, Object>>() {
+                .entity(new ParameterizedTypeReference<>() {
                 });
     }
 
     /**
      * 4. 手动流程：StructuredOutputConverter + PromptTemplate。
-     * 步骤：converter.getFormat() 生成格式说明 → 作为 {format} 占位符塞进模板 →
-     * 模型输出文本 → converter.convert(text) 转对象。
+     * 步骤：converter.getFormat() 生成格式说明 → 作为 {format} 占位符塞进模板 → 模型输出文本 → converter.convert(text) 转对象。
      * 相比 entity() 的优势是可完全自定义提示词，且能复用同一个 converter 实例。
      */
     @GetMapping("/converter")
@@ -94,8 +93,7 @@ public class StructuredOutputController {
                 """;
 
         // render 会把 {text} 与 {format} 一次性替换；format 内容中的花括号不会被二次解析
-        String prompt = new PromptTemplate(template)
-                .render(Map.of("text", text, "format", format));
+        String prompt = new PromptTemplate(template).render(Map.of("text", text, "format", format));
 
         String content = chatClient.prompt()
                 .user(prompt)
@@ -117,7 +115,6 @@ public class StructuredOutputController {
         return chatClient.prompt()
                 .user(text)
                 .call()
-                .entity(ActorFilms.class,
-                        spec -> spec.useProviderStructuredOutput().validateSchema());
+                .entity(ActorFilms.class, spec -> spec.useProviderStructuredOutput().validateSchema());
     }
 }

@@ -2,6 +2,7 @@ package com.lrk.config;
 
 import com.alibaba.cloud.ai.dashscope.chat.DashScopeChatModel;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -20,6 +21,7 @@ public class AiConfiguration {
     @Bean
     public ChatClient chatClient(DashScopeChatModel chatModel) {
         return ChatClient.builder(chatModel)
+                .defaultAdvisors(new SimpleLoggerAdvisor())
                 .defaultSystem("你是一个以{voice}风格回答的助手")
                 .build();
     }
@@ -27,6 +29,8 @@ public class AiConfiguration {
     /** 纯用户提示词对照用：不设置任何系统提示词 */
     @Bean
     public ChatClient plainChatClient(DashScopeChatModel chatModel) {
-        return ChatClient.builder(chatModel).build();
+        return ChatClient.builder(chatModel)
+                .defaultAdvisors(new SimpleLoggerAdvisor())
+                .build();
     }
 }

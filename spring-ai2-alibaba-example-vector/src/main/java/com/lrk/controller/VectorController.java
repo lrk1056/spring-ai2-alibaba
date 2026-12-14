@@ -1,12 +1,14 @@
 package com.lrk.controller;
 
 import com.alibaba.fastjson2.JSONObject;
+import cn.hutool.core.collection.CollUtil;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
+import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -70,8 +72,7 @@ public class VectorController {
      * @return 文档文本、相关度得分与元数据
      */
     @GetMapping("/search")
-    public List<JSONObject> searchMemory(@RequestParam String query,
-                                         @RequestParam(defaultValue = "5") int topK) {
+    public List<JSONObject> searchMemory(@RequestParam String query, @RequestParam(defaultValue = "5") int topK) {
         List<Document> documents = simpleVectorStore.similaritySearch(
                 SearchRequest.builder().query(query).topK(topK).build());
         log.info("内存向量库检索 query={}, topK={}, 命中={} 条", query, topK, documents.size());
@@ -115,20 +116,18 @@ public class VectorController {
      * @return 文档文本、相关度得分与元数据
      */
     @GetMapping("/redis/search")
-    public List<JSONObject> searchRedis(@RequestParam String query,
-                                        @RequestParam(defaultValue = "5") int topK) {
-        List<Document> documents = redisVectorStore.similaritySearch(
-                SearchRequest.builder().query(query).topK(topK).build());
-        log.info("Redis 向量库检索 query={}, topK={}, 命中={} 条", query, topK, documents.size());
+    public List<JSONObject> searchRedis(@RequestParam String query, @RequestParam(defaultValue = "5") int topK) {
+        List<Document> documents = redisVectorStore.similaritySearch(SearchRequest.builder().query(query).topK(topK).build());
+        log.info("Redis 向量库检索 query={}, topK={}, 命中={} 条", query, topK, CollUtil.size(documents));
         return toResults(documents);
     }
 
     /** 把 Document 转成前端友好的 JSON 对象；getScore() 为 2.1.0 中可空字段 */
     private List<JSONObject> toResults(List<Document> documents) {
-        List<JSONObject> results = new ArrayList<>();
-        if (documents == null) {
-            return results;
+        if (CollUtil.isEmpty(documents)) {
+            return List.of();
         }
+        List<JSONObject> results = new ArrayList<>(documents.size());
         for (Document document : documents) {
             JSONObject item = new JSONObject();
             item.put("text", document.getText());
@@ -141,9 +140,8 @@ public class VectorController {
 
     /** 余弦相似度 = 点积 / (向量1模长 * 向量2模长)，用 double 累加降低 float 精度损失 */
     private static double cosineSimilarity(float[] a, float[] b) {
-        if (a == null || b == null) {
-            throw new IllegalArgumentException("向量不能为 null");
-        }
+        Assert.notNull(a, "向量不能为 null");
+        Assert.notNull(b, "向量不能为 null");
         if (a.length != b.length) {
             throw new IllegalArgumentException("向量维度不一致：" + a.length + " vs " + b.length);
         }

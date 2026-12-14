@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.2.0</version>
+        <relativePath/> <!-- lookup parent from repository -->
+    </parent>
+
+    <groupId>com.lrk</groupId>
+    <artifactId>spring-ai2-alibaba</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>spring-ai2-alibaba</name>
+    <description>Spring AI Alibaba 2.1 课程示例（多模块聚合）</description>
+
+    <modules>
+        <module>spring-ai2-alibaba-example-chat</module>
+        <module>spring-ai2-alibaba-example-prompt</module>
+        <module>spring-ai2-alibaba-example-structured-output</module>
+        <module>spring-ai2-alibaba-example-session-memory</module>
+        <module>spring-ai2-alibaba-example-session-memory-redis</module>
+        <module>spring-ai2-alibaba-example-session-memory-mysql</module>
+        <module>spring-ai2-alibaba-example-tools</module>
+        <module>spring-ai2-alibaba-example-vector</module>
+        <module>spring-ai2-alibaba-example-skill</module>
+        <module>spring-ai2-alibaba-example-mcp/spring-ai2-alibaba-example-mcp-invoke</module>
+        <module>spring-ai2-alibaba-example-mcp/spring-ai2-alibaba-example-mcp-server</module>
+        <module>spring-ai2-alibaba-example-mcp/spring-ai2-alibaba-example-mcp-client</module>
+    </modules>
+
+    <properties>
+        <java.version>21</java.version>
+        <spring-ai.version>2.1.0</spring-ai.version>
+        <spring-ai-alibaba.version>2.1.0.1</spring-ai-alibaba.version>
+        <fastjson2.version>2.0.58</fastjson2.version>
+        <guava.version>33.4.8-jre</guava.version>
+        <hutool.version>5.8.40</hutool.version>
+        <mybatis-plus.version>3.5.19</mybatis-plus.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.ai</groupId>
+                <artifactId>spring-ai-bom</artifactId>
+                <version>${spring-ai.version}</version>
+                <type>pom</type><scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.alibaba.cloud.ai</groupId>
+                <artifactId>spring-ai-alibaba-bom</artifactId>
+                <version>${spring-ai-alibaba.version}</version>
+                <type>pom</type><scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.alibaba.cloud.ai</groupId>
+                <artifactId>spring-ai-alibaba-extensions-bom</artifactId>
+                <version>${spring-ai-alibaba.version}</version>
+                <type>pom</type><scope>import</scope>
+            </dependency>
+            <!-- 仅 session-memory-mysql / tools 使用，集中版本管理 -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-spring-boot4-starter</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-jsqlparser</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <!-- 全模块公共依赖：webmvc / Lombok / JSON / 工具库。
+         注意：spring-ai-alibaba-starter-dashscope 不在此处，mcp-server 不依赖模型能力。 -->
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+        <!-- DashScope starter 把这两个核心包标成了 optional，不显式声明时能编译、但打出的 fat jar 缺类，java -jar 会 NoClassDefFoundError -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-model</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-client-chat</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba.cloud.ai</groupId>
+            <artifactId>spring-ai-alibaba-dashscope</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <!-- 工具库：JSON / 集合 / 日期与 Bean 拷贝 -->
+        <dependency>
+            <groupId>com.alibaba.fastjson2</groupId>
+            <artifactId>fastjson2</artifactId>
+            <version>${fastjson2.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>${guava.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>cn.hutool</groupId>
+            <artifactId>hutool-all</artifactId>
+            <version>${hutool.version}</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <!-- 取代子模块中重复的 Lombok 注解处理器配置；<parameters>true</parameters> 由 spring-boot-starter-parent 合并保留 -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <configuration>
+                        <annotationProcessorPaths>
+                            <path>
+                                <groupId>org.projectlombok</groupId>
+                                <artifactId>lombok</artifactId>
+                                <version>${lombok.version}</version>
+                            </path>
+                        </annotationProcessorPaths>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>
