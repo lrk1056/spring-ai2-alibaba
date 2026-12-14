@@ -1,0 +1,24 @@
+### 课程6：集成 MySQL 的会话记忆 API 请求示例
+### 运行前：1) 本机 MySQL 需有 mydb 库  2) export AI_DASHSCOPE_API_KEY=xxx  3) 启动应用（端口 8086）
+### 建议按顺序执行：1 → 2 → 3 → 4 → 5
+
+@baseUrl = http://localhost:8086
+@sessionId = demo-session-mysql-001
+@userId = alice
+
+### 1. 流式带记忆对话（首轮：写入会话并把 principalName 写入索引表）
+GET {{baseUrl}}/memory/mysql/chat/stream?sessionId={{sessionId}}&userId={{userId}}&question=我叫小明，我最喜欢的数字是42，请记住。
+Accept: text/event-stream
+
+### 2. 同一 sessionId 再问一次，验证模型记得上一轮（换 sessionId 则是全新对话）
+GET {{baseUrl}}/memory/mysql/chat/stream?sessionId={{sessionId}}&userId={{userId}}&question=我叫什么？最喜欢的数字是多少？
+Accept: text/event-stream
+
+### 3. 查看会话历史（getActiveMessages，模型实际看到的活动视图）
+GET {{baseUrl}}/memory/mysql/history?sessionId={{sessionId}}
+
+### 4. 按归属人查会话列表（MyBatis-Plus @Select 注解查询，不走 findByMetadata）
+GET {{baseUrl}}/memory/mysql/sessions?userId={{userId}}
+
+### 5. 清空会话（级联删除事件与索引记录）
+DELETE {{baseUrl}}/memory/mysql/clear?sessionId={{sessionId}}

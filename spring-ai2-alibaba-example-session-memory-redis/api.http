@@ -1,0 +1,32 @@
+### 课程5 API 请求示例：Redis 会话记忆
+### 运行前：1) 启动本地 Redis（redis://localhost:6379）
+###        2) 设置环境变量 AI_DASHSCOPE_API_KEY
+###        3) 启动应用（端口 8085）
+
+@baseUrl = http://localhost:8085
+@sessionId = redis-demo-s1
+@userId = alice
+
+### 1. 第一轮：带记忆的流式对话（SSE，逐字返回）
+GET {{baseUrl}}/memory/redis/chat/stream?sessionId={{sessionId}}&userId={{userId}}&question=我叫小明，请记住我最喜欢的数字是42
+Accept: text/event-stream
+
+### 2. 第二轮：同一个 sessionId，验证模型能记住上一轮
+GET {{baseUrl}}/memory/redis/chat/stream?sessionId={{sessionId}}&userId={{userId}}&question=我叫什么？最喜欢的数字是多少？
+Accept: text/event-stream
+
+### 3. 查看活动视图消息（Redis 里按事件日志还原的 USER/ASSISTANT 消息）
+GET {{baseUrl}}/memory/redis/history?sessionId={{sessionId}}
+
+### 4. 按用户列出会话（走 user:{userId}:sessions 索引）
+GET {{baseUrl}}/memory/redis/sessions?userId={{userId}}
+
+### 5. 换一个 sessionId：全新对话，模型不记得之前的内容
+GET {{baseUrl}}/memory/redis/chat/stream?sessionId=redis-demo-s2&userId={{userId}}&question=我叫什么？
+Accept: text/event-stream
+
+### 6. 清空指定会话（元数据 + 事件 + 用户索引一起删除）
+DELETE {{baseUrl}}/memory/redis/clear?sessionId={{sessionId}}
+
+### 7. 再次查看历史：应为空数组
+GET {{baseUrl}}/memory/redis/history?sessionId={{sessionId}}

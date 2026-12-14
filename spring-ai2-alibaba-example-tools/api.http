@@ -1,0 +1,24 @@
+### 课程7 API 请求示例
+### 运行前先设置环境变量 AI_DASHSCOPE_API_KEY，并启动应用（端口 8087）
+### 数据库使用本地 MySQL 的 mydb 库；启动时会自动执行 db/schema.sql
+
+@baseUrl = http://localhost:8087
+@weatherQuestion = 北京天气怎么样
+@dateQuestion = 现在几点了
+@orderQuestion = 查订单 SO001
+@dbQuestion = 帮我查一下订单 SO002 的详情
+
+### 1. 天气工具（模型自动选择 getWeather）
+GET {{baseUrl}}/tools/weather?question={{weatherQuestion}}
+
+### 2. 日期时间工具（模型自动选择 currentDate）
+GET {{baseUrl}}/tools/date?question={{dateQuestion}}
+
+### 3. 订单工具（模型自动选择 getOrderByNo）
+GET {{baseUrl}}/tools/order?question={{orderQuestion}}
+
+### 4. 真实查库工具（与 /tools/order 共用同一工具，单独暴露便于验收）
+GET {{baseUrl}}/tools/db?question={{dbQuestion}}
+
+### 5. 查一个不存在的订单（工具返回"订单不存在"，模型据此组织回答）
+GET {{baseUrl}}/tools/db?question=查订单 SO999

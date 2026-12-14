@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: spring-ai2-alibaba-example-vector
+  ai:
+    dashscope:
+      # 密钥只从环境变量读取，禁止写入真实 key
+      api-key: ${AI_DASHSCOPE_API_KEY}
+      embedding:
+        # 配置前缀来自源码 DashScopeEmbeddingProperties.CONFIG_PREFIX
+        model: text-embedding-v3
+        dimensions: 1024       # 必须与 Redis 索引维度一致，否则写入成功但检索不到
+        text-type: document    # 文档端嵌入类型；查询端理想值应为 query，演示统一用 document
+
+    vectorstore:
+      redis:
+        # 默认 false；为 true 时启动阶段按 dimensions 创建 RediSearch 向量索引
+        initialize-schema: true
+        index-name: spring-ai-index
+        prefix: embedding:
+        dimensions: 1024
+        # 注：2.1.0 的 RedisVectorStoreProperties 未绑定以下两个键，写在此处仅作意图说明；
+        # RedisVectorStore.Builder 的默认值本身就是 HNSW + COSINE，因此行为一致。
+        distance-metric: COSINE
+        vector-algorithm: HNSW
+        # HNSW 参数才是由自动配置真正绑定的键（源码 RedisVectorStoreProperties.HnswProperties）
+        hnsw:
+          m: 16
+          ef-construction: 200
+          ef-runtime: 10
+
+  data:
+    redis:
+      url: redis://localhost:6379
+      # RedisVectorStoreAutoConfiguration 依赖 JedisConnectionFactory，必须选 jedis
+      client-type: jedis
+
+server:
+  port: 8091
+
+logging:
+  level:
+    com.lrk: INFO

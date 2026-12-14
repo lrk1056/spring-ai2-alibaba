@@ -1,0 +1,18 @@
+### 课程8工程2：本地 MCP Server 请求示例
+### 启动应用（端口 8088）后在 IDE HTTP Client 中执行
+
+@baseUrl = http://localhost:8088
+
+### 1. 存活探针：判断 MCP Server 是否就绪
+GET {{baseUrl}}/mcp/health
+
+### 2. MCP 工具端点：POST /mcp
+### 该端点是 MCP 协议端点（Streamable HTTP），由 MCP 客户端按 JSON-RPC 协议调用，
+### 不能像普通 REST 接口那样手工发一个简单 JSON 就得到工具结果。
+### 可用 MCP Inspector 连接验证（会完成 initialize/tools/list/tools/call 握手）：
+###   npx @modelcontextprotocol/inspector
+### 在 Inspector 界面选择 Streamable HTTP，Transport URL 填 http://localhost:8088/mcp，
+### 连接后可看到 getWeatherForecast、queryOrder 两个工具并发起调用。
+# POST {{baseUrl}}/mcp
+# Content-Type: application/json
+# Accept: application/json, text/event-stream

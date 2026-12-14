@@ -1,0 +1,23 @@
+### 课程9 API 请求示例：向量与文本相似度
+### 运行前先设置环境变量 AI_DASHSCOPE_API_KEY，并启动 Redis Stack（localhost:6379），再启动应用（端口 8091）
+### 重要：同一类存储必须先 add 再 search；Redis 索引维度需与 embedding dimensions（1024）一致
+
+@baseUrl = http://localhost:8091
+@query = Java 集成 AI
+@text1 = Spring AI 让 Java 应用集成 AI 更容易
+@text2 = 通义千问是大模型，可以聊天也可以生成文本
+
+### 1. 写入 5 条中文演示文档到内存向量库（先执行）
+POST {{baseUrl}}/vector/add
+
+### 2. 内存向量库相似度检索（第 1 步之后执行）
+GET {{baseUrl}}/vector/search?query={{query}}&topK=5
+
+### 3. 手动计算两段文本的余弦相似度（不依赖向量库，直观验证 embedding）
+GET {{baseUrl}}/vector/similarity?text1={{text1}}&text2={{text2}}
+
+### 4. 写入 5 条中文演示文档到 Redis 向量库（先执行，需 Redis Stack）
+POST {{baseUrl}}/vector/redis/add
+
+### 5. Redis 向量库相似度检索（第 4 步之后执行）
+GET {{baseUrl}}/vector/redis/search?query={{query}}&topK=5

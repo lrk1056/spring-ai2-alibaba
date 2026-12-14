@@ -1,0 +1,20 @@
+### 课程3 API 请求示例
+### 运行前先设置环境变量 AI_DASHSCOPE_API_KEY，并启动应用（端口 8083）
+
+@baseUrl = http://localhost:8083
+@text = 列出一位知名演员及其代表作，用中文回答
+
+### 1. 单 Bean 结构化输出：call().entity(ActorFilms.class)
+GET {{baseUrl}}/structured/bean?text={{text}}
+
+### 2. 泛型列表：ParameterizedTypeReference<List<ActorFilms>>（固定提示词：生成2位演员及其代表作）
+GET {{baseUrl}}/structured/list
+
+### 3. Map 结构化输出：不定义 DTO
+GET {{baseUrl}}/structured/map
+
+### 4. 手动流程：BeanOutputConverter + PromptTemplate，返回 JSON 字符串
+GET {{baseUrl}}/structured/converter?text={{text}}
+
+### 5. 厂商原生 schema：useProviderStructuredOutput().validateSchema()
+GET {{baseUrl}}/structured/native?text={{text}}

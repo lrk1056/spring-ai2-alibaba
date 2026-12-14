@@ -1,0 +1,19 @@
+### 课程2 API 请求示例
+### 运行前先设置环境变量 AI_DASHSCOPE_API_KEY，并启动应用（端口 8082）
+
+@baseUrl = http://localhost:8082
+@question = 用一句话介绍 Spring AI Alibaba
+@topic = Spring AI 的 PromptTemplate
+@voice = 幽默
+
+### 1. 请求级系统提示词占位符替换（voice 填入 {voice}）
+GET {{baseUrl}}/prompt/system?question={{question}}&voice={{voice}}
+
+### 2. 纯用户提示词对照（无系统提示词）
+GET {{baseUrl}}/prompt/user?question={{question}}
+
+### 3. 模板文件占位符替换（classpath:/prompts/topic.st 中的 {topic}）
+GET {{baseUrl}}/prompt/template?topic={{topic}}
+
+### 4. 简洁 vs 啰嗦两种系统提示词，同问题结果对比
+GET {{baseUrl}}/prompt/compare?question={{question}}

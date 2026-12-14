@@ -1,0 +1,50 @@
+<script setup lang="ts">
+import { RouterLink, useRoute } from 'vue-router'
+
+const route = useRoute()
+
+const courses = [
+  { path: '/chat', label: '课程1 基础聊天', desc: '同步 / 流式 / Advisor' },
+  { path: '/prompt', label: '课程2 提示词', desc: '系统 / 用户 / 模板' },
+  { path: '/structured', label: '课程3 结构化输出', desc: 'Bean / List / Map' },
+  { path: '/memory', label: '课程4 内存会话', desc: 'Session API' },
+  { path: '/memory-redis', label: '课程5 Redis 会话', desc: '持久化 + 降级' },
+  { path: '/memory-mysql', label: '课程6 MySQL 会话', desc: 'MyBatis-Plus' },
+  { path: '/tools', label: '课程7 工具调用', desc: '@Tool / 查库' },
+  { path: '/mcp', label: '课程8 MCP', desc: 'Server / Client / 降级' },
+  { path: '/vector', label: '课程9 向量检索', desc: '内存 / Redis' }
+]
+</script>
+
+<template>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>Spring AI Alibaba</h1>
+        <p>分阶段学习演示台</p>
+      </div>
+      <nav>
+        <RouterLink
+          v-for="c in courses"
+          :key="c.path"
+          :to="c.path"
+          class="nav-item"
+          :class="{ active: route.path === c.path }"
+        >
+          <span class="nav-label">{{ c.label }}</span>
+          <span class="nav-desc">{{ c.desc }}</span>
+        </RouterLink>
+      </nav>
+      <div class="sidebar-foot">JDK 21 · Spring Boot 4.2.0 · v2.1.0.1</div>
+    </aside>
+    <main class="content">
+      <div class="content-head">
+        <h2>{{ route.meta.title }}</h2>
+        <span class="badge">Vue3 + TypeScript</span>
+      </div>
+      <div class="content-body">
+        <slot />
+      </div>
+    </main>
+  </div>
+</template>

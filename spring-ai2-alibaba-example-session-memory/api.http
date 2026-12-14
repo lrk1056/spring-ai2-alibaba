@@ -1,0 +1,29 @@
+### 课程4 API 请求示例：基于内存的会话记忆
+### 运行前先设置环境变量 AI_DASHSCOPE_API_KEY，并启动应用（端口 8084）
+
+@baseUrl = http://localhost:8084
+@sessionId = demo-001
+@userId = user-1
+@question = 我叫小明，我最喜欢的数字是 42，请记住
+
+### 1. 同步带记忆对话（Advisor 自动读写会话历史，userId 写入 metadata）
+GET {{baseUrl}}/memory/chat?sessionId={{sessionId}}&userId={{userId}}&question={{question}}
+
+### 2. 再问一次：同一个 sessionId 能记住上一轮内容
+GET {{baseUrl}}/memory/chat?sessionId={{sessionId}}&userId={{userId}}&question=我叫什么？最喜欢的数字是多少？
+
+### 3. 流式带记忆对话（SSE，逐字返回）
+GET {{baseUrl}}/memory/chat/stream?sessionId={{sessionId}}&userId={{userId}}&question=请用流式输出讲一下会话记忆
+Accept: text/event-stream
+
+### 4. 查看会话活动消息视图
+GET {{baseUrl}}/memory/history?sessionId={{sessionId}}
+
+### 5. 按用户查会话列表（按 PRINCIPAL_NAME 元数据索引查询）
+GET {{baseUrl}}/memory/sessions?userId={{userId}}
+
+### 6. 清空会话（删除会话及其全部事件）
+DELETE {{baseUrl}}/memory/clear?sessionId={{sessionId}}
+
+### 7. 清空后再查历史：exists=false
+GET {{baseUrl}}/memory/history?sessionId={{sessionId}}

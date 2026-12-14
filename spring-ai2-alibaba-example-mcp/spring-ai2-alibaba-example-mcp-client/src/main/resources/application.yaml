@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: spring-ai2-alibaba-example-mcp-client
+  ai:
+    dashscope:
+      # 密钥只从环境变量读取，禁止写入真实 key
+      api-key: ${AI_DASHSCOPE_API_KEY}
+      chat:
+        model: qwen-plus
+    mcp:
+      client:
+        enabled: true
+        type: SYNC
+        # MCP 请求超时；Server 未启动时首次探测最多等待这么久
+        request-timeout: 30s
+        # 第一层降级：惰性连接。false = 启动时不做 initialize 握手，Server 不在线也能启动；
+        # 连接推迟到第一次真正列出工具（probeMcp / ChatClient 调 provider.getToolCallbacks）时。
+        initialized: false
+        toolcallback:
+          enabled: true
+        # MODERN 协议（2026-07-28）的不可达冷却：30 秒内不再联系不可达 Server，其工具被排除且不影响其它工具。
+        # 本工程连接的是课程8工程2的 LEGACY STREAMABLE Server，此项仅作为知识点保留；
+        # 若 Server 改为 protocol: MODERN，则把下面的 connection 加上 protocol: MODERN 即可生效。
+        modern:
+          unreachable-cool-down: 30s
+        streamable-http:
+          connections:
+            # 连接名 local-server，对应课程8工程2的 MCP Server（端口 8088）
+            local-server:
+              url: http://localhost:8088
+
+server:
+  port: 8089
+
+# 业务侧总开关：false 时 Controller / AiConfiguration 完全不装配 MCP 工具，仍可用本地工具聊天
+mcp:
+  enabled: true
+
+logging:
+  level:
+    com.lrk: INFO
+    org.springframework.ai.mcp: INFO

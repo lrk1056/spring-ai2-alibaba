@@ -1,0 +1,19 @@
+### 课程8工程3：本地 MCP Client + Server 未启动时降级
+### 运行前设置 AI_DASHSCOPE_API_KEY，单独启动 Client（端口 8089）即可验收降级路径；
+### 再启动课程8工程2的 MCP Server（端口 8088）验收 MCP 路径。
+### 重点：Server 未启动时 /client/chat 应走本地工具 getWeatherLocal，仍返回正常答案。
+
+@baseUrl = http://localhost:8089
+@question = 北京天气怎么样？
+
+### 1. 状态探测：查看 mcpEnabled / mcpClientCount / initializedClientCount / mcpAvailable / activeStrategy
+### 首次调用会触发惰性连接，Server 未启动时最多等待 request-timeout（30s）
+GET {{baseUrl}}/client/status
+
+### 2. 自动选择（推荐）：Server 未启动 -> 本地工具；Server 启动 -> MCP 工具
+GET {{baseUrl}}/client/chat?question={{question}}
+
+### 3. 强制 MCP：Server 未启动时返回不可达说明，不做本地降级，便于对比观察
+GET {{baseUrl}}/client/chat/mcp-only?question={{question}}
+
+### 4. 启动 Server（8088）后再次执行第 2、3 项，观察 activeStrategy 切换为 MCP 工具
