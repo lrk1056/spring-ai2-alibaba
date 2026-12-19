@@ -51,7 +51,7 @@ POST https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/syste
 
 ### 3.1 Maven 依赖
 
-本课程模块只新增一个关键依赖：
+本课程模块为了展示底层装配过程，只引入 `spring-ai-systemone`：
 
 ```xml
 <dependency>
@@ -61,6 +61,9 @@ POST https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/syste
 ```
 
 版本由根项目的 Spring AI BOM 统一管理（2.1.0）。
+
+> 如果希望使用 Spring Boot 自动装配，可以改用
+> `spring-ai-starter-model-systemone`，具体见 4.2 节。
 
 ### 3.2 配置
 
@@ -92,7 +95,12 @@ export AI_DASHSCOPE_DECISION_BASE_URL=https://你的WorkspaceId.cn-beijing.maas.
 
 ---
 
-## 4. 创建 DecisionModel Bean
+## 4. DecisionModel 的两种装配方式
+
+DecisionModel 可以手动创建，也可以交给 Spring Boot 自动配置。本示例采用手动方式，
+便于把 Workspace 地址、超时和“无 Key 启动”讲清楚；标准生产项目通常更适合自动装配。
+
+### 4.1 手动装配（本示例）
 
 ```java
 @Configuration
@@ -115,6 +123,99 @@ public class DecisionConfig {
 
 这里没有使用 `ChatClient`，因为 DecisionModel 是独立接口；它的底层仍然是 HTTP 模型调用，
 但请求体和响应体都围绕“问题 / 答案”设计。
+
+`apiKey(properties::getApiKey)` 传入的是 `Supplier`，不是固定字符串。这样即使没有配置 Key，
+应用也能启动；只有调用 `/decision/triage` 时才会返回 503 和配置提示。
+
+### 4.2 自动装配（可选）
+
+可以。Spring AI 2.1 已经提供了 SystemOne 的 Starter 和自动配置：
+
+```xml
+<dependency>
+    <groupId>org.springframework.ai</groupId>
+    <artifactId>spring-ai-starter-model-systemone</artifactId>
+</dependency>
+```
+
+它包含 `spring-ai-autoconfigure-model-systemone` 和 `spring-ai-systemone`，
+自动配置类为：
+
+```text
+org.springframework.ai.model.systemone.autoconfigure.SystemOneDecisionAutoConfiguration
+```
+
+对应配置：
+
+```yaml
+spring:
+  ai:
+    # 显式指定决策模型使用 systemone，避免同时引入其他 DecisionModel 时冲突
+    model:
+      decision: systemone
+    systemone:
+      api-key: ${AI_DASHSCOPE_API_KEY}
+      base-url: ${AI_DASHSCOPE_DECISION_BASE_URL}
+      timeout: 30s
+      decision:
+        model: decision-model
+```
+
+配置项说明：
+
+| 配置项 | 说明 |
+|---|---|
+| `spring.ai.model.decision` | 选择 DecisionModel 提供商；`systemone` 对应本课实现，默认 `matchIfMissing=true` |
+| `spring.ai.systemone.api-key` | 百炼 API Key；自动配置创建客户端时要求非空 |
+| `spring.ai.systemone.base-url` | 只配到 `/compatible-mode`，客户端自动拼接 `/v1/systemone` |
+| `spring.ai.systemone.timeout` | 单次请求读取超时 |
+| `spring.ai.systemone.decision.model` | 决策模型名，本课为 `decision-model` |
+
+自动配置会创建两个 Bean：
+
+1. `SystemOneClient`：读取连接配置、超时和重试策略；
+2. `SystemOneDecisionModel`：实现 `DecisionModel`，读取 `decision.model`。
+
+两者都带有 `@ConditionalOnMissingBean`：应用自己提供同类型 Bean 时，自动配置会回退。
+应用提供 `SystemOneClient` 时，即使没有 Key，也可以由这个自定义客户端完成鉴权。
+
+#### 自动装配的关键边界
+
+自动装配默认要求**启动时就能拿到 API Key**：
+
+- `SystemOneClient` 上有 `@ConditionalOnProperty(prefix = "spring.ai.systemone", name = "api-key")`；
+- 属性存在但为空时，创建客户端会执行 `Assert.state(StringUtils.hasText(apiKey), ...)`，启动失败；
+- 属性不存在且应用没有自定义 `SystemOneClient` 时，`SystemOneDecisionModel` 也会在启动阶段报错。
+
+因此，自动装配更适合“配置齐全再启动”的生产环境；本课程为了让前端在未配置 Key 时也能先打开页面，
+保留了 4.1 的手动装配。
+
+#### 不要同时保留两套装配
+
+如果保留本示例的 `DecisionConfig`，再引入 Starter，容器里会同时出现：
+
+- 手写的 `DecisionModel` Bean；
+- 自动配置的 `SystemOneDecisionModel` Bean。
+
+两者都实现 `DecisionModel`，注入时会产生歧义。正确做法是二选一：
+
+1. 删除 `DecisionConfig` 和 `DecisionProperties`，完全使用 Starter；或
+2. 保留手动配置，不引入 Starter，或排除 `SystemOneDecisionAutoConfiguration`。
+
+> 注意：只定义一个 `DecisionModel` 类型的 Bean 并不会让自动配置回退，因为它的
+> `@ConditionalOnMissingBean` 检查的是 `SystemOneDecisionModel` 类型本身。
+
+#### 两种方式对比
+
+| 维度 | 手动装配 | 自动装配 |
+|---|---|---|
+| 无 Key 启动 | 可以 | 默认不可以 |
+| 配置量 | 较多 | 较少 |
+| 自定义 RestClient / 重试 | 自己控制 | 自动继承应用配置 |
+| 适合场景 | 教学、特殊网关、需要延迟校验 | 标准生产项目 |
+
+> 本节依据 Spring AI 2.1 的 `SystemOneDecisionAutoConfiguration` 源码整理；当前示例未启用 Starter，
+> 因此没有对自动装配路径做启动验证。
 
 ---
 
@@ -275,12 +376,13 @@ curl -X POST http://localhost:8094/decision/triage \
 - `/decision/sample` 可返回示例工单；
 - 未配置 Key 时 `/decision/triage` 返回 503 和明确提示；
 - 用本地 System One 桩服务验证 `/decision/triage` 的请求/响应映射，HTTP 200，choice / noul / score 三类答案均正确解析；
+- 课程截图展示了配置完成后的实际页面调用：`ready=true`，返回模型为 `decision-model`，三类答案和概率均正常渲染；
 - 前端 `vue-tsc` 与 `vite build` 通过。
 
-### 尚未验证
+### 复测说明
 
-本机没有可用的 `AI_DASHSCOPE_API_KEY` 和决策模型 Workspace，因此**真实模型调用尚未验证**。
-配置好这两个变量后，按上面的 curl 或 `api.http` 执行一次即可确认返回值。
+课程截图来自已配置 API Key 与 Workspace 的开发环境；当前自动化运行环境未保存这两个值，
+因此命令行与 CI 暂时不能重复真实调用。按上面的 curl 或 `api.http` 配置后即可复测。
 
 ---
 

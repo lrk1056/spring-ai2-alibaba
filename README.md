@@ -63,7 +63,7 @@
 | **5. Redis 会话记忆** | [![课程 5](doc/assets/课程%205.jpeg)](doc/assets/课程%205.jpeg) | **6. MySQL 会话记忆** | [![课程 6](doc/assets/课程%206.jpeg)](doc/assets/课程%206.jpeg) |
 | **7. 工具调用** | [![课程 7](doc/assets/课程%207.jpeg)](doc/assets/课程%207.jpeg) | **8. MCP Server / Client / 降级** | [![课程 8](doc/assets/课程%208.jpeg)](doc/assets/课程%208.jpeg) |
 | **9. 向量与相似度** | [![课程 9](doc/assets/课程%209.jpeg)](doc/assets/课程%209.jpeg) | **10. Skill 技能** | [![课程 10](doc/assets/课程%2010.jpeg)](doc/assets/课程%2010.jpeg) |
-| **11. Milvus 向量库与 RAG** | [![课程 11](doc/assets/课程%2011.jpeg)](doc/assets/课程%2011.jpeg) | | |
+| **11. Milvus 向量库与 RAG** | [![课程 11](doc/assets/课程%2011.jpeg)](doc/assets/课程%2011.jpeg) | **12. DecisionModel 抉择模型** | [![课程 12](doc/assets/课程%2012.jpeg)](doc/assets/课程%2012.jpeg) |
 
 ---
 
