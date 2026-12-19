@@ -6,7 +6,7 @@
 [![Vue](https://img.shields.io/badge/Vue-3.5-42B883?logo=vuedotjs&logoColor=white)](https://vuejs.org/)
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
-一套面向 Spring AI Alibaba 2.1 的**多模块课程示例仓库**，覆盖聊天、提示词、结构化输出、会话记忆、工具调用、MCP、向量检索、Skill、Milvus RAG 与 DecisionModel 等主题。每个课程模块都可以独立启动，并配套 `api.http` 与中文学习笔记；前端提供一个统一的 Vue 3 控制台，按课程页面联调后端接口。
+一套面向 Spring AI Alibaba 2.1 的**多模块课程示例仓库**，覆盖聊天、提示词、结构化输出、会话记忆、工具调用、MCP、向量检索、Skill、Milvus RAG、DecisionModel 与 Redis Simple RAG 等主题。每个课程模块都可以独立启动，并配套 `api.http` 与中文学习笔记；前端提供一个统一的 Vue 3 控制台，按课程页面联调后端接口。
 
 > 本项目用于学习与演示，不是生产级框架。接口默认无鉴权，请勿直接暴露到公网。
 
@@ -24,7 +24,8 @@
 - **Skill**：基于文件系统的技能注册与调用
 - **Milvus RAG**：Collection 管理、文档 CRUD、相似度召回、`QuestionAnswerAdvisor` 同步/SSE 问答
 - **DecisionModel**：选择、是非、评分三类结构化决策，一次调用完成工单分诊
-- **统一前端**：Vue 3 + TypeScript + Vite，覆盖 `/class1` ～ `/class12` 页面
+- **Redis Simple RAG**：多格式文档解析、Token 分块、批量 Embedding、Redis 向量检索与 `QuestionAnswerAdvisor` 问答
+- **统一前端**：Vue 3 + TypeScript + Vite，覆盖 `/class1` ～ `/class13` 页面
 
 ---
 
@@ -46,6 +47,7 @@
 | 10 | `spring-ai2-alibaba-example-skill` | 8092 | [Skill 技能](doc/课程10-Skill技能-学习笔记.md) |
 | 11 | `spring-ai2-alibaba-example-milvus` | 8093 | [Milvus 向量库与 RAG](doc/课程11-Milvus向量库与RAG-学习笔记.md) |
 | 12 | `spring-ai2-alibaba-example-decision` | 8094 | [DecisionModel 抉择模型](doc/课程12-DecisionModel抉择模型-学习笔记.md) |
+| 13 | `spring-ai2-alibaba-example-simple-rag` | 8095 | [Redis Simple RAG](doc/课程13-Redis-SimpleRAG-学习笔记.md) |
 | 前端 | `spring-ai2-alibaba-frontend` | 5173 | [前端说明](spring-ai2-alibaba-frontend/README.md) |
 
 完整课程索引见 [doc/README.md](doc/README.md)。
@@ -65,6 +67,12 @@
 | **9. 向量与相似度** | [![课程 9](doc/assets/课程%209.jpeg)](doc/assets/课程%209.jpeg) | **10. Skill 技能** | [![课程 10](doc/assets/课程%2010.jpeg)](doc/assets/课程%2010.jpeg) |
 | **11. Milvus 向量库与 RAG** | [![课程 11](doc/assets/课程%2011.jpeg)](doc/assets/课程%2011.jpeg) | **12. DecisionModel 抉择模型** | [![课程 12](doc/assets/课程%2012.jpeg)](doc/assets/课程%2012.jpeg) |
 
+### 课程 13：Redis Simple RAG
+
+| 知识库加载与向量检索 | RAG 问答：当前结果 / 命中片段 | 系统提示词 |
+|---|---|---|
+| [![课程 13-1：知识库加载与向量检索](doc/assets/课程%2013-1.jpeg)](doc/assets/课程%2013-1.jpeg) | [![课程 13-2：RAG 问答左右分屏](doc/assets/课程%2013-2.jpeg)](doc/assets/课程%2013-2.jpeg) | [![课程 13-3：系统提示词](doc/assets/课程%2013-3.jpeg)](doc/assets/课程%2013-3.jpeg) |
+
 ---
 
 ## 技术栈
@@ -77,7 +85,7 @@
 | 模型服务 | 阿里云百炼 DashScope（`qwen-plus`、`text-embedding-v3`、`decision-model`） |
 | 数据访问 | MyBatis-Plus 3.5.19、Spring JDBC |
 | 工具库 | Hutool 5.8.40、Fastjson2、Guava |
-| 向量库 | Milvus Standalone 2.x / 3.x（19530） |
+| 向量库 | Milvus Standalone 2.x / 3.x（19530）、Redis Stack / RediSearch（6379） |
 | 前端 | Vue 3.5、TypeScript 5.7、Vite 6、Axios、marked、DOMPurify |
 | 构建 | Maven 3.9+、npm |
 
@@ -87,8 +95,8 @@
 
 ```mermaid
 flowchart LR
-    FE["Vue 3 前端 :5173"] -->|"/api/class1 .. /api/class12"| VITE["Vite 代理"]
-    VITE --> BE["Spring Boot 模块 :8081 - :8094"]
+    FE["Vue 3 前端 :5173"] -->|"/api/class1 .. /api/class13"| VITE["Vite 代理"]
+    VITE --> BE["Spring Boot 模块 :8081 - :8095"]
     BE --> DS["DashScope / Qwen / decision-model"]
     BE --> MYSQL["MySQL :3306"]
     BE --> REDIS["Redis :6379"]
@@ -124,6 +132,7 @@ spring-ai2-alibaba/
 ├── spring-ai2-alibaba-example-skill/                # 8092 Skill
 ├── spring-ai2-alibaba-example-milvus/               # 8093 Milvus RAG
 ├── spring-ai2-alibaba-example-decision/             # 8094 DecisionModel
+├── spring-ai2-alibaba-example-simple-rag/           # 8095 Redis Simple RAG
 └── spring-ai2-alibaba-frontend/                     # 5173 统一前端
 ```
 
@@ -145,7 +154,7 @@ spring-ai2-alibaba/
 | Maven | 3.9+（仓库未内置 `mvnw`） |
 | Node.js | 18+，推荐 20+ |
 | MySQL | 8.x，课程 6/7/8-1 使用，默认 `localhost:3306/mydb` |
-| Redis | 6+，课程 5 使用，默认 `localhost:6379` |
+| Redis | Redis Stack（含 RediSearch），课程 5 使用普通 Redis，课程 13 必须使用 Redis Stack，默认 `localhost:6379` |
 | Milvus | Standalone，课程 11 使用，默认 `localhost:19530` |
 | DashScope | 需要 `AI_DASHSCOPE_API_KEY`；课程 12 另需工作空间网关地址 |
 
@@ -194,6 +203,9 @@ docker run -d --name mysql8 -p 3306:3306 \
 # Redis（课程 5）
 docker run -d --name redis -p 6379:6379 redis:7
 
+# Redis Stack（课程 13，必须带 RediSearch；与课程 5 二选一，端口冲突）
+docker run -d --name redis-stack -p 6379:6379 -p 8001:8001 redis/redis-stack:latest
+
 # Milvus（课程 11，建议使用官方 standalone compose）
 # 启动后确认 19530 端口可用
 ```
@@ -223,6 +235,7 @@ npm run preview
 |---|---|---|
 | `AI_DASHSCOPE_API_KEY` | 是 | DashScope 模型调用密钥 |
 | `AI_DASHSCOPE_DECISION_BASE_URL` | 课程 12 | 百炼决策模型工作空间地址：`https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode` |
+| `REDIS_URL` | 课程 13 | Redis 连接地址，默认 `redis://localhost:6379` |
 | `MILVUS_DATABASE` | 否 | Milvus 数据库名，默认 `default`；自定义库需提前创建 |
 | `MCP_SSE_URL` | 否 | 覆盖 MCP SSE 端点 |
 | `MCP_STREAMABLE_URL` | 否 | 覆盖 MCP Streamable HTTP 端点 |
@@ -233,6 +246,7 @@ npm run preview
 
 - 课程 11 的集合、索引由 `spring.ai.vectorstore.milvus.initialize-schema: true` 自动创建；`database` 不会自动创建。
 - 课程 12 的 `decision-model` 走 System One 协议，必须配置工作空间网关；接口为 `POST /compatible-mode/v1/systemone`。
+- 课程 13 必须使用 Redis Stack（RediSearch），启动后会自动创建 `course13-simple-rag-index`；修改 Embedding 维度后需删除旧索引重建。
 - 课程 10 的技能目录默认按模块根目录解析；从仓库根目录启动时可用 `--skill.project-dir` 指定绝对路径。
 - MCP 联调顺序：先启动 `mcp-server`（8088），再启动 `mcp-client`（8089）或 `mcp-invoke`（8090）。
 - 多个模块默认打开 `org.springframework.ai.chat.client.advisor: DEBUG`，会打印完整提示词；生产环境请改为 `INFO`。

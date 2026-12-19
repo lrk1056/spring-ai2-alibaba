@@ -39,6 +39,7 @@ npm run preview   # 预览构建产物
 | `VITE_API_SKILL` | spring-ai2-alibaba-example-skill | 8092 | `/api/class10` |
 | `VITE_API_MILVUS` | spring-ai2-alibaba-example-milvus | 8093 | `/api/class11` |
 | `VITE_API_DECISION` | spring-ai2-alibaba-example-decision | 8094 | `/api/class12`（未配置时默认使用此前缀） |
+| `VITE_API_SIMPLE_RAG` | spring-ai2-alibaba-example-simple-rag | 8095 | `/api/class13`（未配置时默认使用此前缀） |
 
 接口前缀与页面路由一一对应：页面 `/class1` 调用 `/api/class1/...`，代理转发时会去掉 `/api/classN`，后端收到的仍是 `/chat/sync` 这类原始路径。课程 8 的三个工程共用 `class8` 前缀，用 `server` / `client` / `invoke` 区分。
 
@@ -46,7 +47,7 @@ npm run preview   # 预览构建产物
 
 ## 前后端模块对应关系
 
-| 前端路由 | 页面 | 后端接口（共 75 个） |
+| 前端路由 | 页面 | 后端接口（共 80 个） |
 |---|---|---|
 | `/class1` | 基础聊天 | 7 个：`/chat/sync`、`/chat/stream`、`/chat/stream-response`、`/chat/stream-chat-response`、`/chat/advisor`、`/chat/trace`、`/chat/trace/stream` |
 | `/class2` | 提示词与模板 | 8 个：`/prompt/{system,user,template,compare}` 及其 `/stream` 版本 |
@@ -60,8 +61,9 @@ npm run preview   # 预览构建产物
 | `/class10` | 技能 Skill | 7 个：`/skill/list`、`/skill/detail`、`/skill/search`、`/skill/prompt`、`/skill/chat`、`/skill/chat/stream`、`/skill/chat/plain` |
 | `/class11` | Milvus 向量库与 RAG | 13 个：`/milvus/stats`、`/milvus/collection`（GET Schema/POST/DELETE）、`/milvus/documents`（GET/POST/DELETE）、`/milvus/documents/{id}`（GET/PUT/DELETE）、`/milvus/documents/seed`、`/milvus/search`、`/milvus/rag/prompt`、`/milvus/rag/chat`、`/milvus/rag/chat/stream` |
 | `/class12` | DecisionModel 抉择模型 | 3 个：`/decision/meta`、`/decision/sample`、`/decision/triage` |
+| `/class13` | Redis Simple RAG | 5 个：`/simple-rag/{meta,prompt}`、`/simple-rag/documents/ingest`、`/simple-rag/retrieve`、`/simple-rag/ask` |
 
-旧地址 `/chat`、`/prompt`、`/structured`、`/memory*`、`/tools`、`/mcp`、`/vector`、`/skill` 保留为重定向，访问后自动跳到对应 `/classN`。
+旧地址 `/chat`、`/prompt`、`/structured`、`/memory*`、`/tools`、`/mcp`、`/vector`、`/skill`、`/simple-rag` 保留为重定向，访问后自动跳到对应 `/classN`。
 
 ## 页面设计与交互
 

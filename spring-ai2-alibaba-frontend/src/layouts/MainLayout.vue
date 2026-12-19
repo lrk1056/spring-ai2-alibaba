@@ -15,7 +15,8 @@ const courses = [
   { path: '/class9', label: '课程9 向量检索', desc: '内存 / Redis' },
   { path: '/class10', label: '课程10 技能 Skill', desc: 'SKILL.md / 渐进披露' },
   { path: '/class11', label: '课程11 Milvus RAG', desc: '文档 CRUD / 向量问答' },
-  { path: '/class12', label: '课程12 DecisionModel', desc: '选择 / 是非 / 评分' }
+  { path: '/class12', label: '课程12 DecisionModel', desc: '选择 / 是非 / 评分' },
+  { path: '/class13', label: '课程13 Simple RAG', desc: 'Redis / 多格式文档 / 问答' }
 ]
 </script>
 
@@ -41,7 +42,7 @@ const courses = [
       <div class="sidebar-foot">JDK 21 · Spring Boot 4.2.0 · v2.1.0.1</div>
     </aside>
     <main class="content">
-      <div class="content-head">
+      <div v-if="!route.meta.hideHeader" class="content-head">
         <h2>{{ route.meta.title }}</h2>
         <span class="badge">Vue3 + TypeScript</span>
       </div>

@@ -1,0 +1,39 @@
+### 课程13 Redis Simple RAG：多格式文档 / 分块入库 / 检索 / RAG 问答
+@baseUrl = http://localhost:8095
+@query = RAG 的完整流程是什么？
+@question = Java 21 有哪些主要新特性？
+
+### 0. 运行前置
+# 1) 启动 Redis Stack（localhost:6379，带 RediSearch 模块）
+# 2) 设置 AI_DASHSCOPE_API_KEY
+# 3) 启动本模块（端口 8095）
+
+### 1. 运行状态（模型 / 索引 / 最近一次入库）
+GET {{baseUrl}}/simple-rag/meta
+
+### 2. 加载 classpath:docs 示例文档（MD / PDF / DOCX / TXT）
+# 重复调用会按稳定 ID 覆盖，不会反复追加重复片段
+POST {{baseUrl}}/simple-rag/documents/ingest
+
+### 3. 纯向量检索（不调用聊天模型）
+POST {{baseUrl}}/simple-rag/retrieve
+Content-Type: application/json
+
+{
+  "query": "{{query}}",
+  "topK": 4,
+  "threshold": 0.35
+}
+
+### 4. RAG 问答（QuestionAnswerAdvisor 检索 + qwen-plus 回答）
+POST {{baseUrl}}/simple-rag/ask
+Content-Type: application/json
+
+{
+  "question": "{{question}}",
+  "topK": 4,
+  "threshold": 0.35
+}
+
+### 5. 查看 RAG 系统提示词
+GET {{baseUrl}}/simple-rag/prompt

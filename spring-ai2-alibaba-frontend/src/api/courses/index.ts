@@ -17,7 +17,8 @@ export const api = {
   vector: createApi(env.VITE_API_VECTOR),
   skill: createApi(env.VITE_API_SKILL),
   milvus: createApi(env.VITE_API_MILVUS),
-  decision: createApi(env.VITE_API_DECISION || '/api/class12')
+  decision: createApi(env.VITE_API_DECISION || '/api/class12'),
+  simpleRag: createApi(env.VITE_API_SIMPLE_RAG || '/api/class13')
 }
 
 /** 各课程流式接口的完整地址，供 streamGet 使用 */
