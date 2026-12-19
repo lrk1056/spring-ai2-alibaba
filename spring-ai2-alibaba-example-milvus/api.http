@@ -1,0 +1,81 @@
+### 课程11 Milvus 向量库：文档 CRUD / 相似度检索 / RAG 问答
+@baseUrl = http://localhost:8093
+@docId = seed-rag
+@question = RAG 的完整流程是什么？它有什么局限？
+
+### 0. 运行前置
+# 1) 启动 Milvus（默认 localhost:19530）
+# 2) 设置 AI_DASHSCOPE_API_KEY
+# 3) 启动本模块（端口 8093）
+
+### 1. 集合信息（collection / 维度 / 索引 / 文档数）
+GET {{baseUrl}}/milvus/stats
+
+### 1.1 查看集合 Schema（字段定义 / 索引 / 是否已 load）
+GET {{baseUrl}}/milvus/collection/schema
+
+### 1.2 创建集合（显式建表：Schema + 索引 + load；已存在时返回 409）
+POST {{baseUrl}}/milvus/collection
+Content-Type: application/json
+
+{
+  "dimension": 1024,
+  "indexType": "IVF_FLAT",
+  "metricType": "COSINE",
+  "nlist": 128
+}
+
+### 1.3 删除集合（删表：数据、索引、Schema 一并删除，不可恢复）
+DELETE {{baseUrl}}/milvus/collection
+
+### 2. 预置 4 条课程演示文档（可重复调用，只补缺失）
+POST {{baseUrl}}/milvus/documents/seed
+
+### 3. 新增文档（不传 id 时生成 UUID）
+POST {{baseUrl}}/milvus/documents
+Content-Type: application/json
+
+{
+  "content": "Milvus 的向量字段需要与 Embedding 模型维度一致；本课程使用 text-embedding-v3 的 1024 维。",
+  "metadata": {
+    "category": "向量库",
+    "source": "手动录入",
+    "tags": ["milvus", "dimension"]
+  }
+}
+
+### 4. 文档列表（按 createdAt 倒序分页）
+GET {{baseUrl}}/milvus/documents?limit=10&offset=0
+
+### 5. 按 ID 查询
+GET {{baseUrl}}/milvus/documents/{{docId}}
+
+### 6. 修改文档（Milvus 原生 upsert，重新生成向量）
+PUT {{baseUrl}}/milvus/documents/{{docId}}
+Content-Type: application/json
+
+{
+  "content": "RAG 先检索、再生成：检索阶段从 Milvus 召回相关片段，生成阶段把片段作为上下文交给大模型。",
+  "metadata": {
+    "category": "RAG",
+    "source": "课程讲义（修订版）"
+  }
+}
+
+### 7. 相似度检索（只做向量召回，不调用大模型）
+GET {{baseUrl}}/milvus/search?query=Milvus 集合字段&topK=4&threshold=0.3
+
+### 8. RAG 问答（同步，返回答案 + Advisor 命中的参考资料）
+GET {{baseUrl}}/milvus/rag/chat?question={{question}}
+
+### 9. RAG 问答（SSE 流式）
+GET {{baseUrl}}/milvus/rag/chat/stream?question={{question}}
+
+### 10. 查看系统提示词
+GET {{baseUrl}}/milvus/rag/prompt
+
+### 11. 删除单条文档
+DELETE {{baseUrl}}/milvus/documents/{{docId}}
+
+### 12. 清空集合内所有文档（保留集合结构）
+DELETE {{baseUrl}}/milvus/documents

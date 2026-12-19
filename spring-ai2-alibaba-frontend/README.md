@@ -37,6 +37,7 @@ npm run preview   # 预览构建产物
 | `VITE_API_MCP_INVOKE` | mcp-invoke | 8090 | `/api/class8/invoke` |
 | `VITE_API_VECTOR` | spring-ai2-alibaba-example-vector | 8091 | `/api/class9` |
 | `VITE_API_SKILL` | spring-ai2-alibaba-example-skill | 8092 | `/api/class10` |
+| `VITE_API_MILVUS` | spring-ai2-alibaba-example-milvus | 8093 | `/api/class11` |
 
 接口前缀与页面路由一一对应：页面 `/class1` 调用 `/api/class1/...`，代理转发时会去掉 `/api/classN`，后端收到的仍是 `/chat/sync` 这类原始路径。课程 8 的三个工程共用 `class8` 前缀，用 `server` / `client` / `invoke` 区分。
 
@@ -56,6 +57,7 @@ npm run preview   # 预览构建产物
 | `/class8` | MCP | 26 个：Server 工程 7 个（工具/资源/提示词 6 个 + 存活探针 1 个）、Client 11 个（对话与降级 5 个 + 协议层工具/资源/提示词 6 个）、Invoke 8 个（本地/stdio/SSE/StreamHTTP 流式 + 工具清单 + 会话列表/活动视图/清空） |
 | `/class9` | 向量检索 | 5 个：`/vector/add`、`/vector/search`、`/vector/similarity`、`/vector/redis/add`、`/vector/redis/search` |
 | `/class10` | 技能 Skill | 7 个：`/skill/list`、`/skill/detail`、`/skill/search`、`/skill/prompt`、`/skill/chat`、`/skill/chat/stream`、`/skill/chat/plain` |
+| `/class11` | Milvus 向量库与 RAG | 13 个：`/milvus/stats`、`/milvus/collection`（GET Schema/POST/DELETE）、`/milvus/documents`（GET/POST/DELETE）、`/milvus/documents/{id}`（GET/PUT/DELETE）、`/milvus/documents/seed`、`/milvus/search`、`/milvus/rag/prompt`、`/milvus/rag/chat`、`/milvus/rag/chat/stream` |
 
 旧地址 `/chat`、`/prompt`、`/structured`、`/memory*`、`/tools`、`/mcp`、`/vector`、`/skill` 保留为重定向，访问后自动跳到对应 `/classN`。
 

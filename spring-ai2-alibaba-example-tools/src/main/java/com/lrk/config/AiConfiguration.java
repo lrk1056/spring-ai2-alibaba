@@ -33,8 +33,8 @@ public class AiConfiguration {
     public ChatClient chatClient(DashScopeChatModel chatModel, ToolCallbackProvider toolCallbackProvider) {
         return ChatClient.builder(chatModel)
                 .defaultAdvisors(new SimpleLoggerAdvisor())
-//                .defaultTools(toolCallbackProvider) // defaultTools 在旧版本叫 toolCallbacks  这里注册工具
-                .defaultTools(new WeatherTools(), new DateTimeTools(), new OrderTools())    // 可以用 ToolCallbackProvider构建，也可以直接用工具对象，或多个工具对象的一个 Bean
+                // 使用 Spring 管理的工具 Bean，确保 @Resource / 构造器依赖已完成注入
+                .defaultTools(toolCallbackProvider)
                 .build();
     }
 }

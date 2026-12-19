@@ -23,10 +23,15 @@ const current = computed(() => props.modes.find((mode) => mode.key === props.mod
         :key="mode.key"
         type="button"
         class="tab"
-        :class="{ active: mode.key === modelValue }"
+        :class="{ active: mode.key === modelValue, 'has-name': mode.name }"
+        :title="mode.desc"
         @click="emit('update:modelValue', mode.key)"
       >
-        {{ mode.label }}
+        <template v-if="mode.name">
+          <span class="tab-name">{{ mode.name }}</span>
+          <span class="tab-path">{{ mode.label }}</span>
+        </template>
+        <template v-else>{{ mode.label }}</template>
       </button>
     </div>
     <p class="mode-hint">{{ current?.desc }}</p>

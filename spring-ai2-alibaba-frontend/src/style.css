@@ -43,6 +43,13 @@ body { margin: 0; }
   border-radius: 16px; cursor: pointer; font-size: 12px;
 }
 .tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+.tab.has-name {
+  display: inline-flex; flex-direction: column; align-items: flex-start;
+  gap: 1px; padding: 6px 12px; line-height: 1.3;
+}
+.tab-name { font-size: 12px; font-weight: 600; }
+.tab-path { font-size: 10px; opacity: .7; }
+.tab.active .tab-path { opacity: .85; }
 .mode-hint { color: #6b7280; font-size: 12px; margin: -6px 0 12px; }
 .api-mode-label { color: #6b7280; font-size: 12px; }
 .api-mode-tabs { margin-bottom: 4px; }
@@ -58,7 +65,7 @@ body { margin: 0; }
 .btn.danger { color: #dc2626; border-color: #fca5a5; }
 .btn.small { padding: 4px 10px; font-size: 12px; }
 
-.message-list { display: flex; flex-direction: column; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; height: calc(100vh - 330px); min-height: 360px; max-height: 720px; overflow-y: auto; }
+.message-list { display: flex; flex-direction: column; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; height: calc(100vh - 420px); min-height: 320px; max-height: 600px; overflow-y: auto; }
 .empty { color: #9ca3af; text-align: center; padding: 20px; font-size: 13px; margin: auto; }
 .message { display: flex; gap: 10px; margin-bottom: 12px; }
 .message .role { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; color: #fff; }

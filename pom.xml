@@ -16,6 +16,13 @@
     <packaging>pom</packaging>
     <name>spring-ai2-alibaba</name>
     <description>Spring AI Alibaba 2.1 课程示例（多模块聚合）</description>
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
 
     <modules>
         <module>spring-ai2-alibaba-example-chat</module>
@@ -27,6 +34,7 @@
         <module>spring-ai2-alibaba-example-tools</module>
         <module>spring-ai2-alibaba-example-vector</module>
         <module>spring-ai2-alibaba-example-skill</module>
+        <module>spring-ai2-alibaba-example-milvus</module>
         <module>spring-ai2-alibaba-example-mcp/spring-ai2-alibaba-example-mcp-invoke</module>
         <module>spring-ai2-alibaba-example-mcp/spring-ai2-alibaba-example-mcp-server</module>
         <module>spring-ai2-alibaba-example-mcp/spring-ai2-alibaba-example-mcp-client</module>

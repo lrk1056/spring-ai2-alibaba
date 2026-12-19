@@ -22,7 +22,7 @@ target/
 ### NetBeans ###
 /nbproject/private/
 /nbbuild/
-/dist/
+**/dist/
 /nbdist/
 /.nb-gradle/
 build/
@@ -33,6 +33,14 @@ build/
 .vscode/
 .omc
 **/.omc
+
+### macOS ###
+.DS_Store
+
+### 日志与本地环境 ###
+*.log
+.env.local
+.env.*.local
 
 ### 本地工具配置 ###
 .mcp.json

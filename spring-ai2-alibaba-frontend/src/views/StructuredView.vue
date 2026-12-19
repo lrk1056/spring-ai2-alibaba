@@ -15,11 +15,11 @@ const mode = ref('bean')
 type StructuredMode = ApiMode & { path: string; needsText: boolean }
 
 const modes: StructuredMode[] = [
-  { key: 'bean', label: 'GET /structured/bean', desc: '把模型结果绑定到单个 Bean；需要 text 参数。', path: '/structured/bean', needsText: true },
-  { key: 'list', label: 'GET /structured/list', desc: '把模型结果绑定到 List<Bean>，由接口内置提示词生成数据。', path: '/structured/list', needsText: false },
-  { key: 'map', label: 'GET /structured/map', desc: '把模型结果绑定到 Map，由接口内置提示词生成数据。', path: '/structured/map', needsText: false },
-  { key: 'native', label: 'GET /structured/native', desc: '演示模型原生 JSON 输出模式；需要 text 参数。', path: '/structured/native', needsText: true },
-  { key: 'converter', label: 'GET /structured/converter', desc: '使用 Converter 把模型文本转换为目标对象；需要 text 参数。', path: '/structured/converter', needsText: true }
+  { key: 'bean', name: 'Bean 映射', label: 'GET /structured/bean', desc: '把模型结果绑定到单个 Bean；需要 text 参数。', path: '/structured/bean', needsText: true },
+  { key: 'list', name: 'List 映射', label: 'GET /structured/list', desc: '把模型结果绑定到 List<Bean>，由接口内置提示词生成数据。', path: '/structured/list', needsText: false },
+  { key: 'map', name: 'Map 映射', label: 'GET /structured/map', desc: '把模型结果绑定到 Map，由接口内置提示词生成数据。', path: '/structured/map', needsText: false },
+  { key: 'native', name: '原生 JSON', label: 'GET /structured/native', desc: '演示模型原生 JSON 输出模式；需要 text 参数。', path: '/structured/native', needsText: true },
+  { key: 'converter', name: 'Converter 转换', label: 'GET /structured/converter', desc: '使用 Converter 把模型文本转换为目标对象；需要 text 参数。', path: '/structured/converter', needsText: true }
 ]
 
 const current = () => modes.find((item) => item.key === mode.value)!

@@ -1,0 +1,263 @@
+# Spring AI Alibaba 2.1 课程示例
+
+[![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)](https://openjdk.org/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.0-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![Spring AI](https://img.shields.io/badge/Spring%20AI-2.1.0-6DB33F)](https://spring.io/projects/spring-ai)
+[![Vue](https://img.shields.io/badge/Vue-3.5-42B883?logo=vuedotjs&logoColor=white)](https://vuejs.org/)
+[![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+
+一套面向 Spring AI Alibaba 2.1 的**多模块课程示例仓库**，覆盖聊天、提示词、结构化输出、会话记忆、工具调用、MCP、向量检索、Skill 与 Milvus RAG 等主题。每个课程模块都可以独立启动，并配套 `api.http` 与中文学习笔记；前端提供一个统一的 Vue 3 控制台，按课程页面联调后端接口。
+
+> 本项目用于学习与演示，不是生产级框架。接口默认无鉴权，请勿直接暴露到公网。
+
+---
+
+## 功能覆盖
+
+- **基础对话**：`ChatClient`、Advisor、同步/流式响应
+- **提示词工程**：`PromptTemplate`、系统提示词、参数化模板
+- **结构化输出**：Java Record / Bean 映射、JSON 输出约束
+- **会话记忆**：内存、Redis、MySQL 三种 `ChatMemory` 存储
+- **工具调用**：`@Tool` 方法、函数回调、多轮工具编排
+- **MCP**：MCP Server、MCP Client、MCP 调用与降级
+- **向量检索**：`VectorStore`、相似度搜索、元数据过滤
+- **Skill**：基于文件系统的技能注册与调用
+- **Milvus RAG**：Collection 管理、文档 CRUD、相似度召回、`QuestionAnswerAdvisor` 同步/SSE 问答
+- **统一前端**：Vue 3 + TypeScript + Vite，覆盖 `/class1` ～ `/class11` 页面
+
+---
+
+## 课程与端口
+
+| 课程 | 工程模块 | 端口 | 学习笔记 |
+|---|---|---|---|
+| 1 | `spring-ai2-alibaba-example-chat` | 8081 | [基础聊天与 Advisor](doc/课程1-基础聊天与Advisor-学习笔记.md) |
+| 2 | `spring-ai2-alibaba-example-prompt` | 8082 | [提示词与模板](doc/课程2-提示词与模板-学习笔记.md) |
+| 3 | `spring-ai2-alibaba-example-structured-output` | 8083 | [结构化输出](doc/课程3-结构化输出-学习笔记.md) |
+| 4 | `spring-ai2-alibaba-example-session-memory` | 8084 | [内存会话记忆](doc/课程4-内存会话记忆-学习笔记.md) |
+| 5 | `spring-ai2-alibaba-example-session-memory-redis` | 8085 | [Redis 会话记忆](doc/课程5-Redis会话记忆-学习笔记.md) |
+| 6 | `spring-ai2-alibaba-example-session-memory-mysql` | 8086 | [MySQL 会话记忆](doc/课程6-MySQL会话记忆-学习笔记.md) |
+| 7 | `spring-ai2-alibaba-example-tools` | 8087 | [工具调用](doc/课程7-工具调用-学习笔记.md) |
+| 8-2 | `spring-ai2-alibaba-example-mcp-server` | 8088 | [MCP Server](doc/课程8工程2-MCPServer-学习笔记.md) |
+| 8-3 | `spring-ai2-alibaba-example-mcp-client` | 8089 | [MCP Client 与降级](doc/课程8工程3-MCPClient与降级-学习笔记.md) |
+| 8-1 | `spring-ai2-alibaba-example-mcp-invoke` | 8090 | [MCP 调用](doc/课程8工程1-MCP调用-学习笔记.md) |
+| 9 | `spring-ai2-alibaba-example-vector` | 8091 | [向量与相似度](doc/课程9-向量与相似度-学习笔记.md) |
+| 10 | `spring-ai2-alibaba-example-skill` | 8092 | [Skill 技能](doc/课程10-Skill技能-学习笔记.md) |
+| 11 | `spring-ai2-alibaba-example-milvus` | 8093 | [Milvus 向量库与 RAG](doc/课程11-Milvus向量库与RAG-学习笔记.md) |
+| 前端 | `spring-ai2-alibaba-frontend` | 5173 | [前端说明](spring-ai2-alibaba-frontend/README.md) |
+
+完整课程索引见 [doc/README.md](doc/README.md)。
+
+---
+
+## 界面预览
+
+> 截图为本地开发环境（Vite `5173`）的实际页面，点击图片可查看原图。
+
+| 课程 | 预览 | 课程 | 预览 |
+|---|---|---|---|
+| **1. 基础聊天与 Advisor** | [![课程 1](doc/assets/课程%201.jpeg)](doc/assets/课程%201.jpeg) | **2. 提示词与模板** | [![课程 2](doc/assets/课程%202.jpeg)](doc/assets/课程%202.jpeg) |
+| **3. 结构化输出** | [![课程 3](doc/assets/课程%203.jpeg)](doc/assets/课程%203.jpeg) | **4. 内存会话记忆** | [![课程 4](doc/assets/课程%204.jpeg)](doc/assets/课程%204.jpeg) |
+| **5. Redis 会话记忆** | [![课程 5](doc/assets/课程%205.jpeg)](doc/assets/课程%205.jpeg) | **6. MySQL 会话记忆** | [![课程 6](doc/assets/课程%206.jpeg)](doc/assets/课程%206.jpeg) |
+| **7. 工具调用** | [![课程 7](doc/assets/课程%207.jpeg)](doc/assets/课程%207.jpeg) | **8. MCP Server / Client / 降级** | [![课程 8](doc/assets/课程%208.jpeg)](doc/assets/课程%208.jpeg) |
+| **9. 向量与相似度** | [![课程 9](doc/assets/课程%209.jpeg)](doc/assets/课程%209.jpeg) | **10. Skill 技能** | [![课程 10](doc/assets/课程%2010.jpeg)](doc/assets/课程%2010.jpeg) |
+| **11. Milvus 向量库与 RAG** | [![课程 11](doc/assets/课程%2011.jpeg)](doc/assets/课程%2011.jpeg) | | |
+
+---
+
+## 技术栈
+
+| 层次 | 技术 |
+|---|---|
+| 语言与运行时 | Java 21 |
+| 后端框架 | Spring Boot 4.2.0 |
+| AI 能力 | Spring AI 2.1.0、Spring AI Alibaba 2.1.0.1 |
+| 模型服务 | 阿里云百炼 DashScope（`qwen-plus`、`text-embedding-v3`） |
+| 数据访问 | MyBatis-Plus 3.5.19、Spring JDBC |
+| 工具库 | Hutool 5.8.40、Fastjson2、Guava |
+| 向量库 | Milvus Standalone 2.x / 3.x（19530） |
+| 前端 | Vue 3.5、TypeScript 5.7、Vite 6、Axios、marked、DOMPurify |
+| 构建 | Maven 3.9+、npm |
+
+---
+
+## 架构示意
+
+```mermaid
+flowchart LR
+    FE["Vue 3 前端 :5173"] -->|"/api/class1 .. /api/class11"| VITE["Vite 代理"]
+    VITE --> BE["Spring Boot 模块 :8081 - :8093"]
+    BE --> DS["DashScope / Qwen"]
+    BE --> MYSQL["MySQL :3306"]
+    BE --> REDIS["Redis :6379"]
+    BE --> MILVUS["Milvus :19530"]
+    BE --> MCP["外部 MCP Server"]
+```
+
+前端通过 Vite 代理把 `/api/classN` 转发到对应后端端口，浏览器侧保持同源，避免跨域配置。
+
+---
+
+## 项目结构
+
+```text
+spring-ai2-alibaba/
+├── pom.xml                         # Maven 聚合与依赖版本管理
+├── README.md                       # 项目总览（本文件）
+├── LICENSE                         # Apache License 2.0
+├── AGENTS.md                       # 仓库协作规范
+├── doc/                            # 课程学习笔记与索引
+├── spring-ai2-alibaba-example-chat/                 # 8081 基础聊天
+├── spring-ai2-alibaba-example-prompt/               # 8082 提示词
+├── spring-ai2-alibaba-example-structured-output/    # 8083 结构化输出
+├── spring-ai2-alibaba-example-session-memory/       # 8084 内存记忆
+├── spring-ai2-alibaba-example-session-memory-redis/ # 8085 Redis 记忆
+├── spring-ai2-alibaba-example-session-memory-mysql/ # 8086 MySQL 记忆
+├── spring-ai2-alibaba-example-tools/                # 8087 工具调用
+├── spring-ai2-alibaba-example-mcp/
+│   ├── spring-ai2-alibaba-example-mcp-server/       # 8088 MCP Server
+│   ├── spring-ai2-alibaba-example-mcp-client/       # 8089 MCP Client
+│   └── spring-ai2-alibaba-example-mcp-invoke/       # 8090 MCP 调用
+├── spring-ai2-alibaba-example-vector/               # 8091 向量检索
+├── spring-ai2-alibaba-example-skill/                # 8092 Skill
+├── spring-ai2-alibaba-example-milvus/               # 8093 Milvus RAG
+└── spring-ai2-alibaba-frontend/                     # 5173 统一前端
+```
+
+每个后端模块的约定：
+
+- 包名统一为 `com.lrk`
+- 启动类为 `*Application`
+- 配置在 `src/main/resources/application.yaml`
+- 接口调试文件为模块根目录下的 `api.http`
+- 学习笔记统一放在 `doc/`，并在 `doc/README.md` 建立索引
+
+---
+
+## 环境要求
+
+| 依赖 | 版本/说明 |
+|---|---|
+| JDK | 21 |
+| Maven | 3.9+（仓库未内置 `mvnw`） |
+| Node.js | 18+，推荐 20+ |
+| MySQL | 8.x，课程 6/7/8-1 使用，默认 `localhost:3306/mydb` |
+| Redis | 6+，课程 5 使用，默认 `localhost:6379` |
+| Milvus | Standalone，课程 11 使用，默认 `localhost:19530` |
+| DashScope | 需要 `AI_DASHSCOPE_API_KEY` |
+
+> MySQL、Redis、Milvus 的连接信息在各模块 `application.yaml` 中，默认值只适用于本地 Docker/开发环境。
+
+---
+
+## 快速开始
+
+### 1. 配置模型密钥
+
+```bash
+export AI_DASHSCOPE_API_KEY=sk-你的百炼APIKey
+```
+
+Windows PowerShell：
+
+```powershell
+$env:AI_DASHSCOPE_API_KEY = "sk-你的百炼APIKey"
+```
+
+### 2. 构建后端
+
+```bash
+# 仓库根目录
+mvn -DskipTests clean package
+```
+
+### 3. 启动单个课程模块
+
+```bash
+# 以课程 1 为例
+mvn -pl spring-ai2-alibaba-example-chat spring-boot:run
+```
+
+其他模块替换 `-pl` 后的模块名即可；端口见上方课程表。
+
+### 4. 启动依赖服务（按课程需要）
+
+```bash
+# MySQL（课程 6/7/8-1）
+docker run -d --name mysql8 -p 3306:3306 \
+  -e MYSQL_ROOT_PASSWORD=12345678 \
+  -e MYSQL_DATABASE=mydb mysql:8
+
+# Redis（课程 5）
+docker run -d --name redis -p 6379:6379 redis:7
+
+# Milvus（课程 11，建议使用官方 standalone compose）
+# 启动后确认 19530 端口可用
+```
+
+### 5. 启动前端
+
+```bash
+cd spring-ai2-alibaba-frontend
+npm install
+npm run dev
+```
+
+浏览器打开 <http://localhost:5173>，左侧导航进入对应课程页面。
+
+生产构建：
+
+```bash
+npm run build
+npm run preview
+```
+
+---
+
+## 配置说明
+
+| 配置项 | 是否必填 | 说明 |
+|---|---|---|
+| `AI_DASHSCOPE_API_KEY` | 是 | DashScope 模型调用密钥 |
+| `MILVUS_DATABASE` | 否 | Milvus 数据库名，默认 `default`；自定义库需提前创建 |
+| `MCP_SSE_URL` | 否 | 覆盖 MCP SSE 端点 |
+| `MCP_STREAMABLE_URL` | 否 | 覆盖 MCP Streamable HTTP 端点 |
+| `SKILL_PROJECT_DIR` | 否 | 覆盖课程 10 的技能扫描目录 |
+| MySQL / Redis 连接 | 按模块 | 见各模块 `application.yaml` |
+
+注意事项：
+
+- 课程 11 的集合、索引由 `spring.ai.vectorstore.milvus.initialize-schema: true` 自动创建；`database` 不会自动创建。
+- 课程 10 的技能目录默认按模块根目录解析；从仓库根目录启动时可用 `--skill.project-dir` 指定绝对路径。
+- MCP 联调顺序：先启动 `mcp-server`（8088），再启动 `mcp-client`（8089）或 `mcp-invoke`（8090）。
+- 多个模块默认打开 `org.springframework.ai.chat.client.advisor: DEBUG`，会打印完整提示词；生产环境请改为 `INFO`。
+
+---
+
+## 接口验证
+
+每个后端模块根目录都提供 `api.http`，可直接在 IntelliJ IDEA HTTP Client 或 VS Code REST Client 中执行。
+
+推荐验证顺序：
+
+1. **基础能力**：课程 1 → 2 → 3
+2. **会话与工具**：课程 4 → 5 → 6 → 7
+3. **MCP**：课程 8-2 → 8-3 / 8-1
+4. **向量与技能**：课程 9 → 10
+5. **Milvus RAG**：课程 11 的 `stats` → `collection/schema` → `documents/seed` → `search` → `rag/chat`
+
+课程 11 额外提供 Collection 管理接口：
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/milvus/collection/schema` | 查看字段、索引、load 状态 |
+| POST | `/milvus/collection` | 显式建表（Schema + 索引 + load） |
+| DELETE | `/milvus/collection` | 删除集合（不可恢复） |
+
+---
+
+## License
+
+本项目采用 [Apache License 2.0](LICENSE) 授权。
+
+Spring、Spring Boot、Spring AI、Spring AI Alibaba、Alibaba Cloud、Milvus、Vue 等名称和商标归各自所有者所有。本项目为个人学习示例，与上述公司/项目无官方隶属关系。

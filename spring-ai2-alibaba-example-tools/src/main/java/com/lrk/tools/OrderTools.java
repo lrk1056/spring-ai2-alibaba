@@ -31,6 +31,8 @@ public class OrderTools {
 
         LambdaQueryWrapper<Order> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(Order::getOrderNo, orderNo);
-        return Optional.ofNullable(orderMapper.selectOne(wrapper)).map(JSON::toJSONString).orElse("订单不存在");
+        Order selectedOne = orderMapper.selectOne(wrapper);
+        String result = Optional.ofNullable(selectedOne).map(JSON::toJSONString).orElse("订单不存在");
+        return result;
     }
 }

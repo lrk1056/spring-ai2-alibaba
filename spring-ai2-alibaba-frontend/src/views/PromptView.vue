@@ -23,14 +23,14 @@ type PromptMode = ApiMode & {
 }
 
 const modes: PromptMode[] = [
-  { key: 'system', label: 'GET /prompt/system', desc: '请求级 system 提示词；同步返回完整字符串。', path: '/prompt/system', params: (q) => ({ question: q, voice: voice.value }) },
-  { key: 'systemStream', label: 'GET /prompt/system/stream', desc: '请求级 system 提示词；Flux 流式返回文本分片。', path: '/prompt/system/stream', stream: true, url: streamUrls.promptSystem, params: (q) => ({ question: q, voice: voice.value }) },
-  { key: 'user', label: 'GET /prompt/user', desc: '只有 user 提示词，不设置 system；同步返回。', path: '/prompt/user', params: (q) => ({ question: q }) },
-  { key: 'userStream', label: 'GET /prompt/user/stream', desc: '只有 user 提示词；Flux 流式返回。', path: '/prompt/user/stream', stream: true, url: streamUrls.promptUser, params: (q) => ({ question: q }) },
-  { key: 'template', label: 'GET /prompt/template', desc: '读取 classpath 模板并渲染 topic；同步返回。', path: '/prompt/template', params: (q) => ({ topic: q }) },
-  { key: 'templateStream', label: 'GET /prompt/template/stream', desc: '模板渲染后以 Flux 流式返回。', path: '/prompt/template/stream', stream: true, url: streamUrls.promptTemplate, params: (q) => ({ topic: q }) },
-  { key: 'compare', label: 'GET /prompt/compare', desc: '同一问题分别用简洁/啰嗦 system 提示词；返回两个结果的 JSON。', path: '/prompt/compare', params: (q) => ({ question: q }) },
-  { key: 'compareStream', label: 'GET /prompt/compare/stream', desc: '依次流式输出简洁版与啰嗦版，两段之间用标题分隔。', path: '/prompt/compare/stream', stream: true, url: streamUrls.promptCompare, params: (q) => ({ question: q }) }
+  { key: 'system', name: '系统提示词（同步）', label: 'GET /prompt/system', desc: '请求级 system 提示词；同步返回完整字符串。', path: '/prompt/system', params: (q) => ({ question: q, voice: voice.value }) },
+  { key: 'systemStream', name: '系统提示词（流式）', label: 'GET /prompt/system/stream', desc: '请求级 system 提示词；Flux 流式返回文本分片。', path: '/prompt/system/stream', stream: true, url: streamUrls.promptSystem, params: (q) => ({ question: q, voice: voice.value }) },
+  { key: 'user', name: '用户提示词（同步）', label: 'GET /prompt/user', desc: '只有 user 提示词，不设置 system；同步返回。', path: '/prompt/user', params: (q) => ({ question: q }) },
+  { key: 'userStream', name: '用户提示词（流式）', label: 'GET /prompt/user/stream', desc: '只有 user 提示词；Flux 流式返回。', path: '/prompt/user/stream', stream: true, url: streamUrls.promptUser, params: (q) => ({ question: q }) },
+  { key: 'template', name: '模板渲染（同步）', label: 'GET /prompt/template', desc: '读取 classpath 模板并渲染 topic；同步返回。', path: '/prompt/template', params: (q) => ({ topic: q }) },
+  { key: 'templateStream', name: '模板渲染（流式）', label: 'GET /prompt/template/stream', desc: '模板渲染后以 Flux 流式返回。', path: '/prompt/template/stream', stream: true, url: streamUrls.promptTemplate, params: (q) => ({ topic: q }) },
+  { key: 'compare', name: '提示词对比（同步）', label: 'GET /prompt/compare', desc: '同一问题分别用简洁/啰嗦 system 提示词；返回两个结果的 JSON。', path: '/prompt/compare', params: (q) => ({ question: q }) },
+  { key: 'compareStream', name: '提示词对比（流式）', label: 'GET /prompt/compare/stream', desc: '依次流式输出简洁版与啰嗦版，两段之间用标题分隔。', path: '/prompt/compare/stream', stream: true, url: streamUrls.promptCompare, params: (q) => ({ question: q }) }
 ]
 
 const current = () => modes.find((item) => item.key === mode.value)!

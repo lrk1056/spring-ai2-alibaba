@@ -13,7 +13,8 @@ const courses = [
   { path: '/class7', label: '课程7 工具调用', desc: '@Tool / 查库' },
   { path: '/class8', label: '课程8 MCP', desc: 'Server / Client / 降级' },
   { path: '/class9', label: '课程9 向量检索', desc: '内存 / Redis' },
-  { path: '/class10', label: '课程10 技能 Skill', desc: 'SKILL.md / 渐进披露' }
+  { path: '/class10', label: '课程10 技能 Skill', desc: 'SKILL.md / 渐进披露' },
+  { path: '/class11', label: '课程11 Milvus RAG', desc: '文档 CRUD / 向量问答' }
 ]
 </script>
 

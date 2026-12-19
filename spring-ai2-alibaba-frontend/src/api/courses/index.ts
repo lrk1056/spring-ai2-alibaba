@@ -15,7 +15,8 @@ export const api = {
   mcpClient: createApi(env.VITE_API_MCP_CLIENT),
   mcpServer: createApi(env.VITE_API_MCP_SERVER),
   vector: createApi(env.VITE_API_VECTOR),
-  skill: createApi(env.VITE_API_SKILL)
+  skill: createApi(env.VITE_API_SKILL),
+  milvus: createApi(env.VITE_API_MILVUS)
 }
 
 /** 各课程流式接口的完整地址，供 streamGet 使用 */
@@ -40,5 +41,6 @@ export const streamUrls = {
   session: `${env.VITE_API_SESSION}/memory/chat/stream`,
   sessionRedis: `${env.VITE_API_SESSION_REDIS}/memory/redis/chat/stream`,
   sessionMysql: `${env.VITE_API_SESSION_MYSQL}/memory/mysql/chat/stream`,
-  skillChat: `${env.VITE_API_SKILL}/skill/chat/stream`
+  skillChat: `${env.VITE_API_SKILL}/skill/chat/stream`,
+  milvusRagChat: `${env.VITE_API_MILVUS}/milvus/rag/chat/stream`
 }
