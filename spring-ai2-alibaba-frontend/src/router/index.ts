@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 /**
- * 路由按课程编号命名：/class1 ~ /class11，一眼能对应课程顺序。
+ * 路由按课程编号命名：/class1 ~ /class12，一眼能对应课程顺序。
  * 旧的语义化地址保留为 301 式重定向，避免书签和文档里的链接失效。
  */
 const routes = [
@@ -18,6 +18,7 @@ const routes = [
   { path: '/class9', name: 'class9', component: () => import('../views/VectorView.vue'), meta: { title: '课程9 · 向量检索' } },
   { path: '/class10', name: 'class10', component: () => import('../views/SkillView.vue'), meta: { title: '课程10 · 技能 Skill' } },
   { path: '/class11', name: 'class11', component: () => import('../views/MilvusView.vue'), meta: { title: '课程11 · Milvus 向量库与 RAG' } },
+  { path: '/class12', name: 'class12', component: () => import('../views/DecisionView.vue'), meta: { title: '课程12 · DecisionModel 抉择模型' } },
 
   // 兼容旧地址
   { path: '/chat', redirect: '/class1' },
@@ -31,6 +32,7 @@ const routes = [
   { path: '/vector', redirect: '/class9' },
   { path: '/skill', redirect: '/class10' },
   { path: '/milvus', redirect: '/class11' },
+  { path: '/decision', redirect: '/class12' },
 
   { path: '/:pathMatch(.*)*', redirect: '/class1' }
 ]

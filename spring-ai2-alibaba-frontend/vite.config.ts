@@ -3,7 +3,7 @@ import vue from '@vitejs/plugin-vue'
 
 /**
  * 开发环境接口代理：/api/classN 对应第 N 课的后端项目，端口与课程编号一致。
- * 这样接口地址与页面路由（/class1 ~ /class11）能一一对上，排查时不用再记 /api/chat 这种别名。
+ * 这样接口地址与页面路由（/class1 ~ /class12）能一一对上，排查时不用再记 /api/chat 这种别名。
  *
  * 课程 8 有三个后端工程，用 /api/class8/{server|client|invoke} 区分。
  * 键必须与 .env.development 中的 VITE_API_* 保持一致。
@@ -23,7 +23,8 @@ const backends: Record<string, number> = {
   '/api/class7': 8087,
   '/api/class9': 8091,
   '/api/class10': 8092,
-  '/api/class11': 8093
+  '/api/class11': 8093,
+  '/api/class12': 8094
 }
 
 export default defineConfig({

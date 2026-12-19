@@ -35,6 +35,7 @@
         <module>spring-ai2-alibaba-example-vector</module>
         <module>spring-ai2-alibaba-example-skill</module>
         <module>spring-ai2-alibaba-example-milvus</module>
+        <module>spring-ai2-alibaba-example-decision</module>
         <module>spring-ai2-alibaba-example-mcp/spring-ai2-alibaba-example-mcp-invoke</module>
         <module>spring-ai2-alibaba-example-mcp/spring-ai2-alibaba-example-mcp-server</module>
         <module>spring-ai2-alibaba-example-mcp/spring-ai2-alibaba-example-mcp-client</module>

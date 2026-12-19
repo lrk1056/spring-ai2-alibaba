@@ -6,7 +6,7 @@
 [![Vue](https://img.shields.io/badge/Vue-3.5-42B883?logo=vuedotjs&logoColor=white)](https://vuejs.org/)
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
-一套面向 Spring AI Alibaba 2.1 的**多模块课程示例仓库**，覆盖聊天、提示词、结构化输出、会话记忆、工具调用、MCP、向量检索、Skill 与 Milvus RAG 等主题。每个课程模块都可以独立启动，并配套 `api.http` 与中文学习笔记；前端提供一个统一的 Vue 3 控制台，按课程页面联调后端接口。
+一套面向 Spring AI Alibaba 2.1 的**多模块课程示例仓库**，覆盖聊天、提示词、结构化输出、会话记忆、工具调用、MCP、向量检索、Skill、Milvus RAG 与 DecisionModel 等主题。每个课程模块都可以独立启动，并配套 `api.http` 与中文学习笔记；前端提供一个统一的 Vue 3 控制台，按课程页面联调后端接口。
 
 > 本项目用于学习与演示，不是生产级框架。接口默认无鉴权，请勿直接暴露到公网。
 
@@ -23,7 +23,8 @@
 - **向量检索**：`VectorStore`、相似度搜索、元数据过滤
 - **Skill**：基于文件系统的技能注册与调用
 - **Milvus RAG**：Collection 管理、文档 CRUD、相似度召回、`QuestionAnswerAdvisor` 同步/SSE 问答
-- **统一前端**：Vue 3 + TypeScript + Vite，覆盖 `/class1` ～ `/class11` 页面
+- **DecisionModel**：选择、是非、评分三类结构化决策，一次调用完成工单分诊
+- **统一前端**：Vue 3 + TypeScript + Vite，覆盖 `/class1` ～ `/class12` 页面
 
 ---
 
@@ -44,6 +45,7 @@
 | 9 | `spring-ai2-alibaba-example-vector` | 8091 | [向量与相似度](doc/课程9-向量与相似度-学习笔记.md) |
 | 10 | `spring-ai2-alibaba-example-skill` | 8092 | [Skill 技能](doc/课程10-Skill技能-学习笔记.md) |
 | 11 | `spring-ai2-alibaba-example-milvus` | 8093 | [Milvus 向量库与 RAG](doc/课程11-Milvus向量库与RAG-学习笔记.md) |
+| 12 | `spring-ai2-alibaba-example-decision` | 8094 | [DecisionModel 抉择模型](doc/课程12-DecisionModel抉择模型-学习笔记.md) |
 | 前端 | `spring-ai2-alibaba-frontend` | 5173 | [前端说明](spring-ai2-alibaba-frontend/README.md) |
 
 完整课程索引见 [doc/README.md](doc/README.md)。
@@ -72,7 +74,7 @@
 | 语言与运行时 | Java 21 |
 | 后端框架 | Spring Boot 4.2.0 |
 | AI 能力 | Spring AI 2.1.0、Spring AI Alibaba 2.1.0.1 |
-| 模型服务 | 阿里云百炼 DashScope（`qwen-plus`、`text-embedding-v3`） |
+| 模型服务 | 阿里云百炼 DashScope（`qwen-plus`、`text-embedding-v3`、`decision-model`） |
 | 数据访问 | MyBatis-Plus 3.5.19、Spring JDBC |
 | 工具库 | Hutool 5.8.40、Fastjson2、Guava |
 | 向量库 | Milvus Standalone 2.x / 3.x（19530） |
@@ -85,9 +87,9 @@
 
 ```mermaid
 flowchart LR
-    FE["Vue 3 前端 :5173"] -->|"/api/class1 .. /api/class11"| VITE["Vite 代理"]
-    VITE --> BE["Spring Boot 模块 :8081 - :8093"]
-    BE --> DS["DashScope / Qwen"]
+    FE["Vue 3 前端 :5173"] -->|"/api/class1 .. /api/class12"| VITE["Vite 代理"]
+    VITE --> BE["Spring Boot 模块 :8081 - :8094"]
+    BE --> DS["DashScope / Qwen / decision-model"]
     BE --> MYSQL["MySQL :3306"]
     BE --> REDIS["Redis :6379"]
     BE --> MILVUS["Milvus :19530"]
@@ -121,6 +123,7 @@ spring-ai2-alibaba/
 ├── spring-ai2-alibaba-example-vector/               # 8091 向量检索
 ├── spring-ai2-alibaba-example-skill/                # 8092 Skill
 ├── spring-ai2-alibaba-example-milvus/               # 8093 Milvus RAG
+├── spring-ai2-alibaba-example-decision/             # 8094 DecisionModel
 └── spring-ai2-alibaba-frontend/                     # 5173 统一前端
 ```
 
@@ -144,7 +147,7 @@ spring-ai2-alibaba/
 | MySQL | 8.x，课程 6/7/8-1 使用，默认 `localhost:3306/mydb` |
 | Redis | 6+，课程 5 使用，默认 `localhost:6379` |
 | Milvus | Standalone，课程 11 使用，默认 `localhost:19530` |
-| DashScope | 需要 `AI_DASHSCOPE_API_KEY` |
+| DashScope | 需要 `AI_DASHSCOPE_API_KEY`；课程 12 另需工作空间网关地址 |
 
 > MySQL、Redis、Milvus 的连接信息在各模块 `application.yaml` 中，默认值只适用于本地 Docker/开发环境。
 
@@ -219,6 +222,7 @@ npm run preview
 | 配置项 | 是否必填 | 说明 |
 |---|---|---|
 | `AI_DASHSCOPE_API_KEY` | 是 | DashScope 模型调用密钥 |
+| `AI_DASHSCOPE_DECISION_BASE_URL` | 课程 12 | 百炼决策模型工作空间地址：`https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode` |
 | `MILVUS_DATABASE` | 否 | Milvus 数据库名，默认 `default`；自定义库需提前创建 |
 | `MCP_SSE_URL` | 否 | 覆盖 MCP SSE 端点 |
 | `MCP_STREAMABLE_URL` | 否 | 覆盖 MCP Streamable HTTP 端点 |
@@ -228,6 +232,7 @@ npm run preview
 注意事项：
 
 - 课程 11 的集合、索引由 `spring.ai.vectorstore.milvus.initialize-schema: true` 自动创建；`database` 不会自动创建。
+- 课程 12 的 `decision-model` 走 System One 协议，必须配置工作空间网关；接口为 `POST /compatible-mode/v1/systemone`。
 - 课程 10 的技能目录默认按模块根目录解析；从仓库根目录启动时可用 `--skill.project-dir` 指定绝对路径。
 - MCP 联调顺序：先启动 `mcp-server`（8088），再启动 `mcp-client`（8089）或 `mcp-invoke`（8090）。
 - 多个模块默认打开 `org.springframework.ai.chat.client.advisor: DEBUG`，会打印完整提示词；生产环境请改为 `INFO`。

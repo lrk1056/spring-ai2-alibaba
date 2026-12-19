@@ -16,7 +16,8 @@ export const api = {
   mcpServer: createApi(env.VITE_API_MCP_SERVER),
   vector: createApi(env.VITE_API_VECTOR),
   skill: createApi(env.VITE_API_SKILL),
-  milvus: createApi(env.VITE_API_MILVUS)
+  milvus: createApi(env.VITE_API_MILVUS),
+  decision: createApi(env.VITE_API_DECISION || '/api/class12')
 }
 
 /** 各课程流式接口的完整地址，供 streamGet 使用 */

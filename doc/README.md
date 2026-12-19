@@ -15,6 +15,7 @@
 | 9 | spring-ai2-alibaba-example-vector | 8091 | 课程9-向量与相似度-学习笔记.md |
 | 10 | spring-ai2-alibaba-example-skill | 8092 | 课程10-Skill技能-学习笔记.md |
 | 11 | spring-ai2-alibaba-example-milvus | 8093 | 课程11-Milvus向量库与RAG-学习笔记.md |
+| 12 | spring-ai2-alibaba-example-decision | 8094 | 课程12-DecisionModel抉择模型-学习笔记.md |
 
 ## 构建与运行
 
@@ -29,5 +30,6 @@ mvn -pl spring-ai2-alibaba-example-chat spring-boot:run
 - 端口按课程编号递增分配，课程8三个工程共用 8088～8090。
 - 课程10 的技能放在模块根目录 `skills/`（文件系统注册中心），启动时需在模块目录下执行，或用 `--skill.project-dir` 指定绝对路径。
 - 课程11 依赖本地 Milvus（默认 `localhost:19530`），启动前先启动 Milvus standalone；集合、索引由 `initialize-schema: true` 自动创建。
+- 课程12 需要 `AI_DASHSCOPE_API_KEY` 和 `AI_DASHSCOPE_DECISION_BASE_URL`（工作空间网关），调用百炼 `decision-model`。
 - MCP 联调顺序：mcp-server（8088）→ mcp-invoke（8090）/ mcp-client（8089）。
 - 前端工程 `spring-ai2-alibaba-frontend` 使用 npm/Vite，不参与 Maven 构建。

@@ -1,0 +1,31 @@
+### 课程12 DecisionModel 抉择模型：一次调用完成选择 / 是非 / 评分
+@baseUrl = http://localhost:8094
+
+### 0. 运行前置
+# 1) 设置 AI_DASHSCOPE_API_KEY
+# 2) 设置 AI_DASHSCOPE_DECISION_BASE_URL=https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode
+# 3) 启动本模块（端口 8094）
+
+### 1. 查看模型与配置状态（不调用模型）
+GET {{baseUrl}}/decision/meta
+
+### 2. 获取示例工单
+GET {{baseUrl}}/decision/sample
+
+### 3. 工单分诊：部门 choice + 是否升级 noul + 严重程度 score
+POST {{baseUrl}}/decision/triage
+Content-Type: application/json
+
+{
+  "ticketId": "T-2026-001",
+  "content": "用户反馈：今天 10:20 开始，企业版控制台登录后一直提示 502，刷新和换浏览器都不行。我们下午要给客户演示，麻烦尽快处理。"
+}
+
+### 4. 另一条示例：计费问题
+POST {{baseUrl}}/decision/triage
+Content-Type: application/json
+
+{
+  "ticketId": "T-2026-002",
+  "content": "我们已经在 9 月 10 日付款成功，但发票一直没有开具，财务催得很急。请确认什么时候可以开票。"
+}

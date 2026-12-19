@@ -14,7 +14,8 @@ const courses = [
   { path: '/class8', label: '课程8 MCP', desc: 'Server / Client / 降级' },
   { path: '/class9', label: '课程9 向量检索', desc: '内存 / Redis' },
   { path: '/class10', label: '课程10 技能 Skill', desc: 'SKILL.md / 渐进披露' },
-  { path: '/class11', label: '课程11 Milvus RAG', desc: '文档 CRUD / 向量问答' }
+  { path: '/class11', label: '课程11 Milvus RAG', desc: '文档 CRUD / 向量问答' },
+  { path: '/class12', label: '课程12 DecisionModel', desc: '选择 / 是非 / 评分' }
 ]
 </script>
 
