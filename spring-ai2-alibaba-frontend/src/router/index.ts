@@ -22,6 +22,7 @@ const routes = [
   { path: '/class13', name: 'class13', component: () => import('../views/SimpleRagView.vue'), meta: { title: '课程13 · RAG 问答', hideHeader: true } },
   { path: '/class14', name: 'class14', component: () => import('../views/ComplianceAgentView.vue'), meta: { title: '课程14 · 百炼应用内容合规审核', hideHeader: true } },
   { path: '/class15', name: 'class15', component: () => import('../views/MultimodalView.vue'), meta: { title: '课程15 · 多模态', hideHeader: true } },
+  { path: '/class16', name: 'class16', component: () => import('../views/EvaluationView.vue'), meta: { title: '课程16 · 质量评估' } },
 
   // 兼容旧地址
   { path: '/chat', redirect: '/class1' },
@@ -39,6 +40,7 @@ const routes = [
   { path: '/simple-rag', redirect: '/class13' },
   { path: '/compliance', redirect: '/class14' },
   { path: '/multimodal', redirect: '/class15' },
+  { path: '/evaluation', redirect: '/class16' },
 
   { path: '/:pathMatch(.*)*', redirect: '/class1' }
 ]

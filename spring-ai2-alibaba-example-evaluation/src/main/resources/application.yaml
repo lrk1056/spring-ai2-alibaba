@@ -15,4 +15,4 @@ server:
 logging:
   level:
     org.springframework.ai.chat.client.advisor: DEBUG
-    com.lrk.advisor: INFO
+    com.lrk.advisor: debug

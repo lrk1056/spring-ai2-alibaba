@@ -1,18 +1,20 @@
-# EvaluationController类的saRelevancy方法
-GET http://localhost:8080/ai/evaluation/sa/relevancy?query=中国的首都是哪里?
+### 课程16 质量评估：相关性 / 事实性 / 正确性 / 忠实度
+
+### Spring AI：相关性评估器（回答与问题+上下文是否相关）
+GET http://localhost:8098/ai/evaluation/sa/relevancy?query=中国的首都是哪里?
 
 ###
-# EvaluationController类的saFactChecking方法
-GET http://localhost:8080/ai/evaluation/sa/fact-checking?query=中国的首都是哪里?
+# Spring AI：事实性评估器（回答是否被上下文支持，检测幻觉）
+GET http://localhost:8098/ai/evaluation/sa/fact-checking?query=中国的首都是哪里?
 
 ###
-# EvaluationController类的saaAnswerRelevancy方法
-GET http://localhost:8080/ai/evaluation/saa/answer-relevancy?query=中国的首都是哪里?
+# Spring AI Alibaba：回答相关性评估器
+GET http://localhost:8098/ai/evaluation/saa/answer-relevancy?query=中国的首都是哪里?
 
 ###
-# EvaluationController类的saaAnswerCorrectness方法
-GET http://localhost:8080/ai/evaluation/saa/answer-correctness?query=中国的首都是哪里?
+# Spring AI Alibaba：回答正确性评估器
+GET http://localhost:8098/ai/evaluation/saa/answer-correctness?query=中国的首都是哪里?
 
 ###
-# EvaluationController类的saaAnswerFaithfulness方法
-GET http://localhost:8080/ai/evaluation/saa/answer-faithfulness?query=中国的首都是哪里?
+# Spring AI Alibaba：回答忠实度评估器
+GET http://localhost:8098/ai/evaluation/saa/answer-faithfulness?query=中国的首都是哪里?

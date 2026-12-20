@@ -18,7 +18,8 @@ const courses = [
   { path: '/class12', label: '课程12 决策模型', desc: '选择 / 是非 / 评分' },
   { path: '/class13', label: '课程13 RAG 问答', desc: 'Redis / 多格式文档 / 问答' },
   { path: '/class14', label: '课程14 百炼 Agent', desc: '应用 ID / 合规审核 / SSE' },
-  { path: '/class15', label: '课程15 多模态', desc: '生图 / TTS / ASR' }
+  { path: '/class15', label: '课程15 多模态', desc: '生图 / TTS / ASR' },
+  { path: '/class16', label: '课程16 质量评估', desc: 'RAG 问答 / LLM 裁判' }
 ]
 </script>
 

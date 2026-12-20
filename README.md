@@ -6,7 +6,7 @@
 [![Vue](https://img.shields.io/badge/Vue-3.5-42B883?logo=vuedotjs&logoColor=white)](https://vuejs.org/)
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
-一套面向 Spring AI Alibaba 2.1 的**多模块课程示例仓库**，覆盖聊天、提示词、结构化输出、会话记忆、工具调用、MCP、向量检索、Skill、Milvus RAG、DecisionModel、Redis Simple RAG 与百炼应用（应用编排、qwen-long 长文档、云端知识库）等主题。每个课程模块都可以独立启动，并配套 `api.http` 与中文学习笔记；前端提供一个统一的 Vue 3 控制台，按课程页面联调后端接口。
+一套面向 Spring AI Alibaba 2.1 的**多模块课程示例仓库**，覆盖聊天、提示词、结构化输出、会话记忆、工具调用、MCP、向量检索、Skill、Milvus RAG、DecisionModel、Redis Simple RAG、百炼应用（应用编排、qwen-long 长文档、云端知识库）、多模态与质量评估等主题。每个课程模块都可以独立启动，并配套 `api.http` 与中文学习笔记；前端提供一个统一的 Vue 3 控制台，按课程页面联调后端接口。
 
 > 本项目用于学习与演示，不是生产级框架。接口默认无鉴权，请勿直接暴露到公网。
 
@@ -28,7 +28,9 @@
 - **百炼应用 Agent**：通过应用 ID 调用已编排的内容合规审核应用，使用 `DashScopeAgent` 与会话 ID 输出 SSE 流式报告
 - **长文档分析**：`DashScopeDocumentAnalysisAdvisor` + qwen-long，上传文件或使用 URL 分析长文档
 - **云端知识库**：`DashScopeDocumentCloudReader` / `DashScopeCloudStore` / `DocumentRetrievalAdvisor` 完成导入、检索与问答
-- **统一前端**：Vue 3 + TypeScript + Vite，覆盖 `/class1` ～ `/class14` 页面
+- **多模态**：`DashScopeImageModel` 文生图（提交百炼任务 + 轮询）、`TextToSpeechModel` 语音合成（同步 / 流式）、qwen3-asr 语音识别
+- **质量评估**：内置 RAG 链路 + 5 个 Evaluator（相关性 / 事实性 / 正确性 / 忠实度），让 LLM 当裁判输出 pass/fail
+- **统一前端**：Vue 3 + TypeScript + Vite，覆盖 `/class1` ～ `/class16` 页面
 
 ---
 
@@ -53,6 +55,7 @@
 | 13 | `spring-ai2-alibaba-example-simple-rag` | 8095 | [Redis Simple RAG](doc/课程13-Redis-SimpleRAG-学习笔记.md) |
 | 14 | `spring-ai2-alibaba-example-bailian-agent` | 8096 | [百炼应用三件套](doc/课程14-百炼应用内容合规审核-学习笔记.md) |
 | 15 | `spring-ai2-alibaba-example-multimodal` | 8097 | [多模态示例](doc/课程15-多模态示例-学习笔记.md) |
+| 16 | `spring-ai2-alibaba-example-evaluation` | 8098 | [质量评估](doc/课程16-质量评估-学习笔记.md) |
 | 前端 | `spring-ai2-alibaba-frontend` | 5173 | [前端说明](spring-ai2-alibaba-frontend/README.md) |
 
 完整课程索引见 [doc/README.md](doc/README.md)。
@@ -84,6 +87,18 @@
 |---|---|---|---|
 | [![课程 14-1：合规审核](doc/assets/课程%2014-1.jpeg)](doc/assets/课程%2014-1.jpeg) | [![课程 14-2：长文档分析 · 文档 URL](doc/assets/课程%2014-2.jpeg)](doc/assets/课程%2014-2.jpeg) | [![课程 14-3：长文档分析 · 上传 PDF](doc/assets/课程%2014-3.jpeg)](doc/assets/课程%2014-3.jpeg) | [![课程 14-4：云端知识库](doc/assets/课程%2014-4.jpeg)](doc/assets/课程%2014-4.jpeg) |
 
+### 课程 15：多模态（文生图 · 语音合成 · 语音识别）
+
+| 文生图（提示词 → 百炼任务轮询 → 图片 URL） | 语音合成（TextToSpeechModel · 在线试听） |
+|---|---|
+| [![课程 15-1：文生图](doc/assets/课程%2015-1.jpeg)](doc/assets/课程%2015-1.jpeg) | [![课程 15-2：语音合成](doc/assets/课程%2015-2.jpeg)](doc/assets/课程%2015-2.jpeg) |
+
+### 课程 16：质量评估（内置 RAG · LLM 当裁判）
+
+| 评估问题输入 + 5 个评估器结果（通过 / 未通过、耗时） |
+|---|
+| [![课程 16：质量评估](doc/assets/课程%2016.jpeg)](doc/assets/课程%2016.jpeg) |
+
 ---
 
 ## 技术栈
@@ -93,7 +108,7 @@
 | 语言与运行时 | Java 21 |
 | 后端框架 | Spring Boot 4.2.0 |
 | AI 能力 | Spring AI 2.1.0、Spring AI Alibaba 2.1.0.1 |
-| 模型服务 | 阿里云百炼 DashScope（`qwen-plus`、`text-embedding-v3`、`decision-model`） |
+| 模型服务 | 阿里云百炼 DashScope（`qwen-plus`、`text-embedding-v3`、`decision-model`、`wan2.5-t2i-preview`、`qwen3-tts-flash`、`qwen3-asr-flash`） |
 | 数据访问 | MyBatis-Plus 3.5.19、Spring JDBC |
 | 工具库 | Hutool 5.8.40、Fastjson2、Guava |
 | 向量库 | Milvus Standalone 2.x / 3.x（19530）、Redis Stack / RediSearch（6379） |
@@ -106,8 +121,8 @@
 
 ```mermaid
 flowchart LR
-    FE["Vue 3 前端 :5173"] -->|"/api/class1 .. /api/class14"| VITE["Vite 代理"]
-    VITE --> BE["Spring Boot 模块 :8081 - :8096"]
+    FE["Vue 3 前端 :5173"] -->|"/api/class1 .. /api/class16"| VITE["Vite 代理"]
+    VITE --> BE["Spring Boot 模块 :8081 - :8098"]
     BE --> DS["DashScope / Qwen / decision-model"]
     BE --> MYSQL["MySQL :3306"]
     BE --> REDIS["Redis :6379"]
@@ -145,6 +160,8 @@ spring-ai2-alibaba/
 ├── spring-ai2-alibaba-example-decision/             # 8094 DecisionModel
 ├── spring-ai2-alibaba-example-simple-rag/           # 8095 Redis Simple RAG
 ├── spring-ai2-alibaba-example-bailian-agent/        # 8096 百炼应用 / 长文档 / 云端知识库
+├── spring-ai2-alibaba-example-multimodal/           # 8097 多模态
+├── spring-ai2-alibaba-example-evaluation/           # 8098 质量评估
 └── spring-ai2-alibaba-frontend/                     # 5173 统一前端
 ```
 
@@ -261,6 +278,7 @@ npm run preview
 - 课程 12 的 `decision-model` 走 System One 协议，必须配置工作空间网关；接口为 `POST /compatible-mode/v1/systemone`。
 - 课程 13 必须使用 Redis Stack（RediSearch），启动后会自动创建 `course13-simple-rag-index`；修改 Embedding 维度后需删除旧索引重建。
 - 课程 14 包含应用审核、qwen-long 长文档分析与百炼云端知识库三个工作区；三者共用 `AI_DASHSCOPE_API_KEY`，知识库还需要账号具备云端存储与检索权限。
+- 课程 16 的 5 个评估接口由 LLM 当裁判，全量评估约 10 次模型调用；通过时返回回答文本，未通过统一返回 `暂无数据`。
 - 课程 10 的技能目录默认按模块根目录解析；从仓库根目录启动时可用 `--skill.project-dir` 指定绝对路径。
 - MCP 联调顺序：先启动 `mcp-server`（8088），再启动 `mcp-client`（8089）或 `mcp-invoke`（8090）。
 - 多个模块默认打开 `org.springframework.ai.chat.client.advisor: DEBUG`，会打印完整提示词；生产环境请改为 `INFO`。

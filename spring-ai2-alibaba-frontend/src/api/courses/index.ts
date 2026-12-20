@@ -20,7 +20,8 @@ export const api = {
   decision: createApi(env.VITE_API_DECISION || '/api/class12'),
   simpleRag: createApi(env.VITE_API_SIMPLE_RAG || '/api/class13'),
   compliance: createApi(env.VITE_API_COMPLIANCE || '/api/class14'),
-  multimodal: createApi(env.VITE_API_MULTIMODAL || '/api/class15')
+  multimodal: createApi(env.VITE_API_MULTIMODAL || '/api/class15'),
+  evaluation: createApi(env.VITE_API_EVALUATION || '/api/class16')
 }
 
 /** 各课程流式接口的完整地址，供 streamGet 使用 */

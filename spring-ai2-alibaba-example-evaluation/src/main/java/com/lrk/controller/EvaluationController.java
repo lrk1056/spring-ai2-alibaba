@@ -90,6 +90,7 @@ public class EvaluationController {
         var context = ragChatResponse.documents();
         var response = ragChatResponse.response();
 
+        // SpringAI 的构建相关性评估器
         var evaluator = RelevancyEvaluator.builder().chatClientBuilder(chatClientBuilder).build();
         var evaluationRequest = new EvaluationRequest(query, context, response);
         var pass = evaluate(evaluator, evaluationRequest);
@@ -107,6 +108,7 @@ public class EvaluationController {
         var document = ragChatResponse.documents();
         var claim = ragChatResponse.response();
 
+        // SpringAI 的构建事实性评估器
         var evaluator = FactCheckingEvaluator.builder(chatClientBuilder).build();
         var evaluationRequest = new EvaluationRequest(document, claim);
         var pass = evaluate(evaluator, evaluationRequest);
@@ -172,6 +174,7 @@ public class EvaluationController {
                 .user(query)
                 .call()
                 .chatResponse();
+        // 获取 RAG 流的上下文
         final List<Document> documents = chatResponse.getMetadata().get(RetrievalAugmentationAdvisor.DOCUMENT_CONTEXT);
         var response = chatResponse.getResult().getOutput().getText();
         return new RagChatResponse(query, documents, response);
