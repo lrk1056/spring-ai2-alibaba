@@ -10,13 +10,14 @@ const courses = [
   { path: '/class4', label: '课程4 内存会话', desc: 'Session API' },
   { path: '/class5', label: '课程5 Redis 会话', desc: '持久化 + 降级' },
   { path: '/class6', label: '课程6 MySQL 会话', desc: 'MyBatis-Plus' },
-  { path: '/class7', label: '课程7 工具调用', desc: '@Tool / 查库' },
+  { path: '/class7', label: '课程7 Tools 调用', desc: '@Tool / 查库' },
   { path: '/class8', label: '课程8 MCP', desc: 'Server / Client / 降级' },
   { path: '/class9', label: '课程9 向量检索', desc: '内存 / Redis' },
   { path: '/class10', label: '课程10 技能 Skill', desc: 'SKILL.md / 渐进披露' },
   { path: '/class11', label: '课程11 Milvus RAG', desc: '文档 CRUD / 向量问答' },
-  { path: '/class12', label: '课程12 DecisionModel', desc: '选择 / 是非 / 评分' },
-  { path: '/class13', label: '课程13 Simple RAG', desc: 'Redis / 多格式文档 / 问答' }
+  { path: '/class12', label: '课程12 决策模型', desc: '选择 / 是非 / 评分' },
+  { path: '/class13', label: '课程13 Simple RAG', desc: 'Redis / 多格式文档 / 问答' },
+  { path: '/class14', label: '课程14 百炼 Agent', desc: '应用 ID / 合规审核 / SSE' }
 ]
 </script>
 

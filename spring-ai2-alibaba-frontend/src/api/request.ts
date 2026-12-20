@@ -106,3 +106,64 @@ export async function streamSse(
   }
   if (buffer.trim()) dispatch(buffer)
 }
+
+/**
+ * POST + SSE：用于提交较长文本并消费命名事件流。
+ * 非 2xx 响应按 JSON 错误体解析，避免把后端错误当成流内容。
+ */
+export async function streamPostSse(
+  url: string,
+  body: unknown,
+  handlers: SseHandlers,
+  signal?: AbortSignal
+): Promise<void> {
+  const response = await fetch(url, {
+    method: 'POST',
+    signal,
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'text/event-stream'
+    },
+    body: JSON.stringify(body)
+  })
+
+  if (!response.ok) {
+    let message = `请求失败：HTTP ${response.status}`
+    try {
+      const data = (await response.json()) as { message?: string }
+      if (data.message) message = data.message
+    } catch {
+      // 非 JSON 错误响应保留状态码
+    }
+    throw new Error(message)
+  }
+  if (!response.body) throw new Error('浏览器未收到流式响应体')
+
+  const reader = response.body.getReader()
+  const decoder = new TextDecoder('utf-8')
+  let buffer = ''
+
+  const dispatch = (block: string) => {
+    let event = 'message'
+    const data: string[] = []
+    for (const raw of block.split('\n')) {
+      const line = raw.endsWith('\r') ? raw.slice(0, -1) : raw
+      if (line.startsWith('event:')) event = line.slice(6).trim()
+      else if (line.startsWith('data:')) data.push(line.slice(5).trimStart())
+    }
+    if (data.length === 0) return
+    const payload = data.join('\n')
+    if (event === 'message' || event === 'chunk') handlers.onChunk?.(payload)
+    else handlers.onEvent?.(event, payload)
+  }
+
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) break
+    buffer += decoder.decode(value, { stream: true })
+    const events = buffer.split('\n\n')
+    buffer = events.pop() || ''
+    for (const block of events) dispatch(block)
+  }
+  if (buffer.trim()) dispatch(buffer)
+}

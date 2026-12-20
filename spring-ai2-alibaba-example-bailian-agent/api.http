@@ -1,0 +1,55 @@
+### 应用元数据（不返回 API Key）
+GET http://localhost:8096/bailian/agent/meta
+
+### 应用提示词展示副本
+GET http://localhost:8096/bailian/agent/prompt
+
+### 流式审核：GET，兼容参考示例 /bailian/agent/stream
+GET http://localhost:8096/bailian/agent/stream?message=全网最低价，7天彻底治愈近视！&sessionId=demo-review-001
+Accept: text/event-stream
+
+### 流式审核：POST，适合长文本
+POST http://localhost:8096/bailian/agent/stream
+Content-Type: application/json
+Accept: text/event-stream
+
+{
+  "text": "全网最低价！本产品 7 天彻底治愈近视。联系人：13800138000，身份证号：110101199001011234。",
+  "sessionId": "demo-review-002"
+}
+
+### 参考示例原样写法：直接返回 Flux<String> 文本流
+GET http://localhost:8096/bailian/agent/stream-raw?message=全网最低价，7天彻底治愈近视
+Accept: text/event-stream
+
+### 长文档分析：上传文件（multipart）
+POST http://localhost:8096/bailian/document/analyze
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="sample.pdf"
+Content-Type: application/pdf
+
+< ./src/main/resources/data/spring_ai_alibaba_quickstart.pdf
+--WebAppBoundary
+Content-Disposition: form-data; name="prompt"
+
+总结文本
+--WebAppBoundary--
+
+### 长文档分析：通过 URL
+GET http://localhost:8096/bailian/document/analyze-url?url=https://example.com/sample.pdf&prompt=总结文本
+
+### 云端知识库：导入示例文档
+POST http://localhost:8096/bailian/knowledge/import
+
+### 云端知识库：流式问答
+POST http://localhost:8096/bailian/knowledge/generate
+Content-Type: application/json
+Accept: text/event-stream
+
+{"message": "这个知识库主要讲了什么？"}
+
+### 云端知识库：GET 兼容写法
+GET http://localhost:8096/bailian/knowledge/generate?message=这个知识库主要讲了什么？
+Accept: text/event-stream

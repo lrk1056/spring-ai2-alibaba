@@ -6,7 +6,7 @@
 [![Vue](https://img.shields.io/badge/Vue-3.5-42B883?logo=vuedotjs&logoColor=white)](https://vuejs.org/)
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
-一套面向 Spring AI Alibaba 2.1 的**多模块课程示例仓库**，覆盖聊天、提示词、结构化输出、会话记忆、工具调用、MCP、向量检索、Skill、Milvus RAG、DecisionModel 与 Redis Simple RAG 等主题。每个课程模块都可以独立启动，并配套 `api.http` 与中文学习笔记；前端提供一个统一的 Vue 3 控制台，按课程页面联调后端接口。
+一套面向 Spring AI Alibaba 2.1 的**多模块课程示例仓库**，覆盖聊天、提示词、结构化输出、会话记忆、工具调用、MCP、向量检索、Skill、Milvus RAG、DecisionModel、Redis Simple RAG 与百炼应用（应用编排、qwen-long 长文档、云端知识库）等主题。每个课程模块都可以独立启动，并配套 `api.http` 与中文学习笔记；前端提供一个统一的 Vue 3 控制台，按课程页面联调后端接口。
 
 > 本项目用于学习与演示，不是生产级框架。接口默认无鉴权，请勿直接暴露到公网。
 
@@ -25,7 +25,10 @@
 - **Milvus RAG**：Collection 管理、文档 CRUD、相似度召回、`QuestionAnswerAdvisor` 同步/SSE 问答
 - **DecisionModel**：选择、是非、评分三类结构化决策，一次调用完成工单分诊
 - **Redis Simple RAG**：多格式文档解析、Token 分块、批量 Embedding、Redis 向量检索与 `QuestionAnswerAdvisor` 问答
-- **统一前端**：Vue 3 + TypeScript + Vite，覆盖 `/class1` ～ `/class13` 页面
+- **百炼应用 Agent**：通过应用 ID 调用已编排的内容合规审核应用，使用 `DashScopeAgent` 与会话 ID 输出 SSE 流式报告
+- **长文档分析**：`DashScopeDocumentAnalysisAdvisor` + qwen-long，上传文件或使用 URL 分析长文档
+- **云端知识库**：`DashScopeDocumentCloudReader` / `DashScopeCloudStore` / `DocumentRetrievalAdvisor` 完成导入、检索与问答
+- **统一前端**：Vue 3 + TypeScript + Vite，覆盖 `/class1` ～ `/class14` 页面
 
 ---
 
@@ -48,6 +51,7 @@
 | 11 | `spring-ai2-alibaba-example-milvus` | 8093 | [Milvus 向量库与 RAG](doc/课程11-Milvus向量库与RAG-学习笔记.md) |
 | 12 | `spring-ai2-alibaba-example-decision` | 8094 | [DecisionModel 抉择模型](doc/课程12-DecisionModel抉择模型-学习笔记.md) |
 | 13 | `spring-ai2-alibaba-example-simple-rag` | 8095 | [Redis Simple RAG](doc/课程13-Redis-SimpleRAG-学习笔记.md) |
+| 14 | `spring-ai2-alibaba-example-bailian-agent` | 8096 | [百炼应用三件套](doc/课程14-百炼应用内容合规审核-学习笔记.md) |
 | 前端 | `spring-ai2-alibaba-frontend` | 5173 | [前端说明](spring-ai2-alibaba-frontend/README.md) |
 
 完整课程索引见 [doc/README.md](doc/README.md)。
@@ -73,6 +77,12 @@
 |---|---|---|
 | [![课程 13-1：知识库加载与向量检索](doc/assets/课程%2013-1.jpeg)](doc/assets/课程%2013-1.jpeg) | [![课程 13-2：RAG 问答左右分屏](doc/assets/课程%2013-2.jpeg)](doc/assets/课程%2013-2.jpeg) | [![课程 13-3：系统提示词](doc/assets/课程%2013-3.jpeg)](doc/assets/课程%2013-3.jpeg) |
 
+### 课程 14：百炼 Agent（应用编排 · 长文档分析 · 云端知识库）
+
+| 合规审核（应用编排 + SSE） | 长文档分析（文档 URL） | 长文档分析（上传 PDF） | 云端知识库（导入 + 检索问答） |
+|---|---|---|---|
+| [![课程 14-1：合规审核](doc/assets/课程%2014-1.jpeg)](doc/assets/课程%2014-1.jpeg) | [![课程 14-2：长文档分析 · 文档 URL](doc/assets/课程%2014-2.jpeg)](doc/assets/课程%2014-2.jpeg) | [![课程 14-3：长文档分析 · 上传 PDF](doc/assets/课程%2014-3.jpeg)](doc/assets/课程%2014-3.jpeg) | [![课程 14-4：云端知识库](doc/assets/课程%2014-4.jpeg)](doc/assets/课程%2014-4.jpeg) |
+
 ---
 
 ## 技术栈
@@ -95,8 +105,8 @@
 
 ```mermaid
 flowchart LR
-    FE["Vue 3 前端 :5173"] -->|"/api/class1 .. /api/class13"| VITE["Vite 代理"]
-    VITE --> BE["Spring Boot 模块 :8081 - :8095"]
+    FE["Vue 3 前端 :5173"] -->|"/api/class1 .. /api/class14"| VITE["Vite 代理"]
+    VITE --> BE["Spring Boot 模块 :8081 - :8096"]
     BE --> DS["DashScope / Qwen / decision-model"]
     BE --> MYSQL["MySQL :3306"]
     BE --> REDIS["Redis :6379"]
@@ -133,6 +143,7 @@ spring-ai2-alibaba/
 ├── spring-ai2-alibaba-example-milvus/               # 8093 Milvus RAG
 ├── spring-ai2-alibaba-example-decision/             # 8094 DecisionModel
 ├── spring-ai2-alibaba-example-simple-rag/           # 8095 Redis Simple RAG
+├── spring-ai2-alibaba-example-bailian-agent/        # 8096 百炼应用 / 长文档 / 云端知识库
 └── spring-ai2-alibaba-frontend/                     # 5173 统一前端
 ```
 
@@ -235,6 +246,7 @@ npm run preview
 |---|---|---|
 | `AI_DASHSCOPE_API_KEY` | 是 | DashScope 模型调用密钥 |
 | `AI_DASHSCOPE_DECISION_BASE_URL` | 课程 12 | 百炼决策模型工作空间地址：`https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode` |
+| `DASHSCOPE_AGENT_APP_ID` | 否 | 课程 14 的百炼应用 ID；默认使用配置中的内容合规审核应用 |
 | `REDIS_URL` | 课程 13 | Redis 连接地址，默认 `redis://localhost:6379` |
 | `MILVUS_DATABASE` | 否 | Milvus 数据库名，默认 `default`；自定义库需提前创建 |
 | `MCP_SSE_URL` | 否 | 覆盖 MCP SSE 端点 |
@@ -247,6 +259,7 @@ npm run preview
 - 课程 11 的集合、索引由 `spring.ai.vectorstore.milvus.initialize-schema: true` 自动创建；`database` 不会自动创建。
 - 课程 12 的 `decision-model` 走 System One 协议，必须配置工作空间网关；接口为 `POST /compatible-mode/v1/systemone`。
 - 课程 13 必须使用 Redis Stack（RediSearch），启动后会自动创建 `course13-simple-rag-index`；修改 Embedding 维度后需删除旧索引重建。
+- 课程 14 包含应用审核、qwen-long 长文档分析与百炼云端知识库三个工作区；三者共用 `AI_DASHSCOPE_API_KEY`，知识库还需要账号具备云端存储与检索权限。
 - 课程 10 的技能目录默认按模块根目录解析；从仓库根目录启动时可用 `--skill.project-dir` 指定绝对路径。
 - MCP 联调顺序：先启动 `mcp-server`（8088），再启动 `mcp-client`（8089）或 `mcp-invoke`（8090）。
 - 多个模块默认打开 `org.springframework.ai.chat.client.advisor: DEBUG`，会打印完整提示词；生产环境请改为 `INFO`。
@@ -264,6 +277,9 @@ npm run preview
 3. **MCP**：课程 8-2 → 8-3 / 8-1
 4. **向量与技能**：课程 9 → 10
 5. **Milvus RAG**：课程 11 的 `stats` → `collection/schema` → `documents/seed` → `search` → `rag/chat`
+6. **百炼应用**：课程 14 的 `/bailian/agent/meta` → `/prompt` → `POST /stream`
+7. **长文档**：`/bailian/document/analyze`（上传）或 `/analyze-url`（URL）
+8. **云端知识库**：`POST /bailian/knowledge/import` → `POST /bailian/knowledge/generate`
 
 课程 11 额外提供 Collection 管理接口：
 
