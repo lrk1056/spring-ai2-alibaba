@@ -28,7 +28,8 @@ const backends: Record<string, number> = {
   '/api/class13': 8095,
   '/api/class14': 8096,
   '/api/class15': 8097,
-  '/api/class16': 8098
+  '/api/class16': 8098,
+  '/api/class17': 8099
 }
 
 export default defineConfig({

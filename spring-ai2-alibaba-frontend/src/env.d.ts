@@ -11,6 +11,7 @@ interface ImportMetaEnv {
   readonly VITE_API_MCP_INVOKE: string
   readonly VITE_API_MCP_CLIENT: string
   readonly VITE_API_VECTOR: string
+  readonly VITE_API_SANDBOX: string
 }
 
 interface ImportMeta {

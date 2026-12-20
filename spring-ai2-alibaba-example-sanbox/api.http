@@ -1,0 +1,74 @@
+### 课程17 沙箱工具：计算器 / 天气 / Python / Shell / 浏览器导航
+
+### 健康检查
+GET http://localhost:8099/sanbox/health
+
+###
+# 可用工具列表
+GET http://localhost:8099/sanbox/tools
+
+###
+# 聊天：触发计算器工具（默认引擎 react-agent，图编排）
+POST http://localhost:8099/sanbox/chat
+Content-Type: application/json
+
+{
+  "message": "请计算 128 乘以 365 等于多少？",
+  "sessionId": "demo-1",
+  "mode": "react-agent"
+}
+
+###
+# 聊天：同样的问题改用 ChatClient 引擎（模型直连，对比回答与耗时）
+POST http://localhost:8099/sanbox/chat
+Content-Type: application/json
+
+{
+  "message": "请计算 128 乘以 365 等于多少？",
+  "sessionId": "demo-1",
+  "mode": "chat-client"
+}
+
+###
+# 聊天：触发天气工具
+POST http://localhost:8099/sanbox/chat
+Content-Type: application/json
+
+{
+  "message": "杭州今天天气怎么样？",
+  "sessionId": "demo-1"
+}
+
+###
+# 聊天：触发 Python 沙箱（需要 Docker 运行）
+POST http://localhost:8099/sanbox/chat
+Content-Type: application/json
+
+{
+  "message": "用 Python 计算斐波那契数列第 30 项的值",
+  "sessionId": "demo-1"
+}
+
+###
+# 聊天：触发 Shell 沙箱（需要 Docker 运行）
+POST http://localhost:8099/sanbox/chat
+Content-Type: application/json
+
+{
+  "message": "在沙箱里执行命令查看当前目录下有哪些文件",
+  "sessionId": "demo-1"
+}
+
+###
+# 聊天：触发浏览器沙箱（需要 Docker 运行）
+POST http://localhost:8099/sanbox/chat
+Content-Type: application/json
+
+{
+  "message": "帮我打开 https://example.com 并告诉我页面标题",
+  "sessionId": "demo-1"
+}
+
+###
+# 重置会话
+DELETE http://localhost:8099/sanbox/reset
