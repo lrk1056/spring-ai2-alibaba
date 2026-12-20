@@ -41,6 +41,7 @@ npm run preview   # 预览构建产物
 | `VITE_API_DECISION` | spring-ai2-alibaba-example-decision | 8094 | `/api/class12`（未配置时默认使用此前缀） |
 | `VITE_API_SIMPLE_RAG` | spring-ai2-alibaba-example-simple-rag | 8095 | `/api/class13`（未配置时默认使用此前缀） |
 | `VITE_API_COMPLIANCE` | spring-ai2-alibaba-example-bailian-agent | 8096 | `/api/class14`（未配置时默认使用此前缀） |
+| `VITE_API_MULTIMODAL` | spring-ai2-alibaba-example-multimodal | 8097 | `/api/class15`（未配置时默认使用此前缀） |
 
 接口前缀与页面路由一一对应：页面 `/class1` 调用 `/api/class1/...`，代理转发时会去掉 `/api/classN`，后端收到的仍是 `/chat/sync` 这类原始路径。课程 8 的三个工程共用 `class8` 前缀，用 `server` / `client` / `invoke` 区分。
 
@@ -64,8 +65,9 @@ npm run preview   # 预览构建产物
 | `/class12` | DecisionModel 抉择模型 | 3 个：`/decision/meta`、`/decision/sample`、`/decision/triage` |
 | `/class13` | Redis Simple RAG | 5 个：`/simple-rag/{meta,prompt}`、`/simple-rag/documents/ingest`、`/simple-rag/retrieve`、`/simple-rag/ask` |
 | `/class14` | 百炼应用三件套 | 10 个：`/bailian/agent/{meta,prompt,stream,stream-raw}`、`/bailian/document/{analyze,analyze-url}`、`/bailian/knowledge/{import,generate}` |
+| `/class15` | 多模态 | 4 个：`/multimodal/{meta,image,tts,transcription}` |
 
-旧地址 `/chat`、`/prompt`、`/structured`、`/memory*`、`/tools`、`/mcp`、`/vector`、`/skill`、`/simple-rag` 保留为重定向，访问后自动跳到对应 `/classN`。
+旧地址 `/chat`、`/prompt`、`/structured`、`/memory*`、`/tools`、`/mcp`、`/vector`、`/skill`、`/simple-rag`、`/compliance` 保留为重定向，访问后自动跳到对应 `/classN`。
 
 ## 页面设计与交互
 

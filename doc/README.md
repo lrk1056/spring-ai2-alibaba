@@ -18,6 +18,7 @@
 | 12 | spring-ai2-alibaba-example-decision | 8094 | 课程12-DecisionModel抉择模型-学习笔记.md |
 | 13 | spring-ai2-alibaba-example-simple-rag | 8095 | 课程13-Redis-SimpleRAG-学习笔记.md |
 | 14 | spring-ai2-alibaba-example-bailian-agent | 8096 | 课程14-百炼应用内容合规审核-学习笔记.md |
+| 15 | spring-ai2-alibaba-example-multimodal | 8097 | 课程15-多模态示例-学习笔记.md |
 
 ## 构建与运行
 
@@ -35,5 +36,6 @@ mvn -pl spring-ai2-alibaba-example-chat spring-boot:run
 - 课程12 需要 `AI_DASHSCOPE_API_KEY` 和 `AI_DASHSCOPE_DECISION_BASE_URL`（工作空间网关），调用百炼 `decision-model`。
 - 课程13 需要 Redis Stack（含 RediSearch），默认 `localhost:6379`；启动后自动创建 `course13-simple-rag-index`。
 - 课程14 需要 `AI_DASHSCOPE_API_KEY` 与已发布的百炼应用；应用 ID 默认配置在模块中，可用 `DASHSCOPE_AGENT_APP_ID` 覆盖。云端知识库还要求账号具备百炼文件与知识库权限。
+- 课程15 需要 `AI_DASHSCOPE_API_KEY`；多模态 Bean 在启动期校验密钥，缺失时应用无法启动。图像生成为异步任务，首次调用约 10～30 秒。
 - MCP 联调顺序：mcp-server（8088）→ mcp-invoke（8090）/ mcp-client（8089）。
 - 前端工程 `spring-ai2-alibaba-frontend` 使用 npm/Vite，不参与 Maven 构建。

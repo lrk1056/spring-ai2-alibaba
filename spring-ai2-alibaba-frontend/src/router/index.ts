@@ -19,8 +19,9 @@ const routes = [
   { path: '/class10', name: 'class10', component: () => import('../views/SkillView.vue'), meta: { title: '课程10 · 技能 Skill' } },
   { path: '/class11', name: 'class11', component: () => import('../views/MilvusView.vue'), meta: { title: '课程11 · Milvus 向量库与 RAG' } },
   { path: '/class12', name: 'class12', component: () => import('../views/DecisionView.vue'), meta: { title: '课程12 · 决策模型' } },
-  { path: '/class13', name: 'class13', component: () => import('../views/SimpleRagView.vue'), meta: { title: '课程13 · Redis Simple RAG', hideHeader: true } },
+  { path: '/class13', name: 'class13', component: () => import('../views/SimpleRagView.vue'), meta: { title: '课程13 · RAG 问答', hideHeader: true } },
   { path: '/class14', name: 'class14', component: () => import('../views/ComplianceAgentView.vue'), meta: { title: '课程14 · 百炼应用内容合规审核', hideHeader: true } },
+  { path: '/class15', name: 'class15', component: () => import('../views/MultimodalView.vue'), meta: { title: '课程15 · 多模态', hideHeader: true } },
 
   // 兼容旧地址
   { path: '/chat', redirect: '/class1' },
@@ -37,6 +38,7 @@ const routes = [
   { path: '/decision', redirect: '/class12' },
   { path: '/simple-rag', redirect: '/class13' },
   { path: '/compliance', redirect: '/class14' },
+  { path: '/multimodal', redirect: '/class15' },
 
   { path: '/:pathMatch(.*)*', redirect: '/class1' }
 ]

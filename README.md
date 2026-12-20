@@ -52,6 +52,7 @@
 | 12 | `spring-ai2-alibaba-example-decision` | 8094 | [DecisionModel 抉择模型](doc/课程12-DecisionModel抉择模型-学习笔记.md) |
 | 13 | `spring-ai2-alibaba-example-simple-rag` | 8095 | [Redis Simple RAG](doc/课程13-Redis-SimpleRAG-学习笔记.md) |
 | 14 | `spring-ai2-alibaba-example-bailian-agent` | 8096 | [百炼应用三件套](doc/课程14-百炼应用内容合规审核-学习笔记.md) |
+| 15 | `spring-ai2-alibaba-example-multimodal` | 8097 | [多模态示例](doc/课程15-多模态示例-学习笔记.md) |
 | 前端 | `spring-ai2-alibaba-frontend` | 5173 | [前端说明](spring-ai2-alibaba-frontend/README.md) |
 
 完整课程索引见 [doc/README.md](doc/README.md)。

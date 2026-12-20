@@ -187,3 +187,145 @@ app:
 - 删除会话要同时清用户索引，否则 `/sessions` 会列出已删除的 id。
 - `getActiveMessages` 走 `EventFilter.active()`，拿到的是活动视图；完整日志要用 `getEvents(sessionId, EventFilter.all())`。
 - 工具调用/多模态消息的复杂 part 在本教学实现里只保留文本，生产场景应改用 `SessionEventCodec` 做完整编解码。
+
+## 九、扩展：不降级直接用 Redisson —— 换客户端，不换接口
+
+参考项目 `spring-ai-alibaba-chat-memory-example` 里的 `RedissonRedisChatMemoryRepository` 容易让人产生"Redis 会话存储可以直接换成 Redisson"的印象。先把结论说清楚：
+
+- **那个类本身复用不了**：它实现的是旧版 `ChatMemoryRepository` 接口（chat-memory 体系），而本工程的 `SessionRepository` 是 2.1.0 Session API 的接口，两者互不兼容；它也拿不出 TTL、版本 CAS、事件幂等、用户索引这些 Session API 要求的能力。
+- **但"用 Redisson 作为 Redis 客户端"完全可行**：接口仍是 `SessionRepository`，上层 `DefaultSessionService` / `SessionAdvisors` / Controller 一行不改，只把 `RedisSessionRepository` 内部的 `StringRedisTemplate` 换成 `RedissonClient`。也就是说，参考项目真正可借鉴的是它**对 Redisson 的使用方式**（连接配置：host / port / password / timeout），而不是那个 Repository 类。这就是"不降级的 Redisson 方案"。
+
+| 对比项 | 参考项目的用法 | 本节方案 |
+|---|---|---|
+| 接口体系 | `ChatMemoryRepository`（旧） | `SessionRepository`（2.1.0，不降级） |
+| Redisson 的角色 | 存储实现的一部分（`RedissonRedisChatMemoryRepository` 内部） | 纯 Redis 客户端，Repository 仍自己实现 |
+| 上层装配 | `MessageWindowChatMemory` + `MessageChatMemoryAdvisor` | `DefaultSessionService` + `SessionAdvisors`（保持不变） |
+| 数据模型 | conversationId → 消息平铺 | 会话元数据 + 事件日志 + 索引（全保留） |
+
+### 9.1 依赖
+
+```xml
+<!-- Redisson 4.x 线：社区已有 4.5.0 配 Spring Boot 4 + Spring AI 2.0 的脚手架案例（2026-06 报道），
+     写本文时以 Maven Central 最新 4.x 为准。 -->
+<dependency>
+    <groupId>org.redisson</groupId>
+    <artifactId>redisson</artifactId>
+    <version>4.5.0</version>
+</dependency>
+```
+
+### 9.2 两种接入方式
+
+**方式 A：并存（课程推荐，改动最小）** —— 不用 starter，只加 `redisson` 核心包，自己声明 `RedissonClient`。现有 Lettuce + `StringRedisTemplate` 原样保留，两套客户端指向同一个 Redis：
+
+```java
+@Configuration
+public class RedissonConfiguration {
+
+    /** destroyMethod = shutdown：应用关闭时释放 Redisson 的连接与线程池 */
+    @Bean(destroyMethod = "shutdown")
+    public RedissonClient redissonClient() {
+        Config config = new Config();
+        config.useSingleServer()
+              .setAddress("redis://localhost:6379")   // 对应参考项目 builder 的 host/port
+              .setTimeout(3000)                        // 对应参考项目 builder 的 timeout
+              .setConnectionPoolSize(16);
+        return Redisson.create(config);
+    }
+}
+```
+
+**方式 B：完全接管** —— 换成 `redisson-spring-boot-starter`，它注册的 `RedissonConnectionFactory` 会替代 Lettuce 成为 `RedisConnectionFactory`，已有 `StringRedisTemplate` 代码不用改就能继续跑（底层通道换了）。适合生产上想统一客户端的场景；注意 `spring.data.redis.url` 这种 URL 写法 Redisson 不一定识别，连接参数建议 host/port 显式配置并实测。
+
+### 9.3 操作迁移对照
+
+第五章那张 Redis key 表**完全不变**（Hash 元数据 / List 事件日志 / Set 索引与去重），现有数据零迁移，只是命令通道换名字：
+
+| 现在（StringRedisTemplate） | 换成 Redisson | 说明 |
+|---|---|---|
+| `opsForHash().putIfAbsent(key, "id", id)` | `getMap(key, StringCodec.INSTANCE).putIfAbsent("id", id)` | 底层同为 HSET NX，原子抢占语义不变 |
+| `opsForHash().putAll / get / delete` | `RMap.putAll / get / remove` | 同为 Hash 命令 |
+| `opsForList().range(key, 0, -1)` | `getList(key).readAll()`（或 `range(0, -1)`） | 读全量事件日志 |
+| `opsForList().rightPush(...)` | `getList(key).add(...)` | RPUSH，追加语义不变 |
+| `opsForSet().add / members / remove` | `RSet.add / readAll / remove` | 用户索引、全量索引、事件 id 去重 |
+| `execute(APPEND_EVENT_SCRIPT, keys, args...)` | `getScript(StringCodec.INSTANCE).eval(READ_WRITE, lua, ReturnType.INTEGER, keys, args...)` | **Lua 脚本原样复用**，KEYS/ARGV 约定不变 |
+| `expire(key, ttl)` × 3 | `getMap / getList / getSet(...).expire(ttl)` | 所有 R 对象实现 `RExpirable`，三 key 一起续期的逻辑照搬 |
+
+关键点：**两段 Lua 脚本不需要重写**。`appendEvent` / `appendEvents` 的脚本按同一套 KEYS/ARGV 约定直接交给 `RScript.eval` 执行，原子性（去重 + 写日志 + 推版本）不受影响。
+
+### 9.4 改造后的 Repository 骨架
+
+只展示有代表性的方法，其余方法与第五章逐项对应：
+
+```java
+public class RedissonSessionRepository implements SessionRepository {
+
+    @Resource
+    private RedissonClient redissonClient;
+
+    @Override
+    public boolean saveIfAbsent(Session session) {
+        // 显式 StringCodec：Redisson 默认是 Jackson 编解码器，不指定会把字符串存成带引号的 JSON
+        RMap<String, String> map = redissonClient.getMap(sessionKey(session.id()), StringCodec.INSTANCE);
+        if (!Boolean.TRUE.equals(map.putIfAbsent("id", session.id()))) {
+            return false;
+        }
+        Map<String, String> fields = new HashMap<>();
+        fields.put("createdAt", session.createdAt().toString());
+        fields.put("metadata", JSON.toJSONString(session.metadata()));
+        fields.put("version", "0");
+        if (session.expiresAt() != null) {
+            fields.put("expiresAt", session.expiresAt().toString());
+        }
+        map.putAll(fields);
+        refreshTtl(session.id(), session.expiresAt());
+        indexSession(session);
+        return true;
+    }
+
+    @Override
+    public boolean appendEvents(String sessionId, List<SessionEvent> events, long expectedVersion) {
+        // ARGV 布局与第五章完全一致：1=期望版本，2=条数，3..=事件 id，后半段=事件 JSON
+        List<Object> args = new ArrayList<>();
+        args.add(String.valueOf(expectedVersion));
+        args.add(String.valueOf(events.size()));
+        events.forEach(e -> args.add(e.getId()));
+        events.forEach(e -> args.add(serialize(e)));
+
+        Long code = redissonClient.getScript(StringCodec.INSTANCE).eval(
+                RScript.Mode.READ_WRITE, APPEND_EVENTS_LUA, RScript.ReturnType.INTEGER,
+                List.of(sessionKey(sessionId), eventsKey(sessionId), eventIdsKey(sessionId)),
+                args.toArray());
+        // 返回码语义与 StringRedisTemplate.execute 相同：
+        // 1 成功；0 版本冲突返回 false；-1 会话不存在、-2 事件 id 重复，抛与现有实现相同的 IllegalArgumentException
+        return code != null && code == 1L;
+    }
+
+    private void refreshTtl(String sessionId, Instant expiresAt) {
+        if (expiresAt == null) {
+            return;
+        }
+        Duration ttl = Duration.between(Instant.now(), expiresAt);
+        if (ttl.isZero() || ttl.isNegative()) {
+            ttl = Duration.ofSeconds(1);
+        }
+        redissonClient.getMap(sessionKey(sessionId), StringCodec.INSTANCE).expire(ttl);
+        redissonClient.getList(eventsKey(sessionId), StringCodec.INSTANCE).expire(ttl);
+        redissonClient.getSet(eventIdsKey(sessionId), StringCodec.INSTANCE).expire(ttl);
+    }
+}
+```
+
+`AiConfiguration` 里只改 `sessionRepository()` 的注入（`RedisSessionRepository` → `RedissonSessionRepository`），`sessionService`、`sessionChatClient`、Controller、api.http 全部不动。
+
+### 9.5 补充避坑清单
+
+- **编解码器必须显式 StringCodec**：Redisson 默认 JsonJacksonCodec 会把 String 值序列化成带引号的 JSON 字符串，与 StringRedisTemplate 写入的数据互不兼容；方式 A 两种客户端并存时尤其致命。
+- **版本核对**：Redisson 4.5.0 与 Spring Boot 4.2 的组合有社区案例但本仓库未实测；引入后先 `mvn dependency:tree` 确认解析到的 `redisson-spring-data` 模块，方式 B 下再确认连接工厂确实被 Redisson 接管。
+- **RScript 参数类型**：eval 的 keys/values 都是 Object，默认走编解码器；统一 `getScript(StringCodec.INSTANCE)` 才能让脚本里的 `tonumber(ARGV[1])`、`SISMEMBER` 按原始字符串工作。
+- **并存时的连接数**：方式 A 下 Lettuce 与 Redisson 各有一个连接池，课程场景无所谓；生产二选一，或用方式 B 统一。
+
+### 9.6 什么时候值得换
+
+- 需要 Redisson 生态能力时才换：用 `RLock` 管理 compaction 的并发、用 `RScheduledExecutorService` / 延迟队列替代 `deleteExpiredSessions` 的全量扫描定时任务、更好的哨兵/集群拓扑管理。
+- 只为了"和参考项目写法一致"而换：收益有限——那个 Repository 类本身复用不了（接口不同），换的只是传输层。

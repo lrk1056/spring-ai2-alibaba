@@ -1,0 +1,25 @@
+server:
+  port: 8097
+
+spring:
+  application:
+    name: spring-ai2-alibaba-example-multimodal
+  ai:
+    dashscope:
+#      api-key: ${AI_DASHSCOPE_API_KEY:}
+      api-key: ${MY_DASHSCOPE_API:}
+      image:
+        poll-timeout: 120000    # 百炼图像为异步任务，这里统一配置轮询超时
+        model: wan2.5-t2i-preview
+#        model: wqwen-image-2.1-pro
+      audio:
+        speech:
+          model: qwen3-tts-flash
+          voice: Cherry # 默认女声
+        transcription:
+          # qwen3-asr-flash 支持传音频 URL 识别
+          model: qwen3-asr-flash
+
+logging:
+  level:
+    com.lrk: INFO

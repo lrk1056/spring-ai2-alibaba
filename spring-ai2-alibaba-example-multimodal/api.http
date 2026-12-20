@@ -1,0 +1,34 @@
+### 课程15 多模态示例：文生图 / 语音合成 / 语音识别
+
+### 能力清单（模型、音色、密钥状态）
+GET http://localhost:8097/multimodal/meta
+
+### 文生图
+POST http://localhost:8097/multimodal/image
+Content-Type: application/json
+
+{
+  "prompt": "一只戴墨镜的橘猫在沙滩上冲浪，扁平插画风格",
+  "width": 1024,
+  "height": 1024
+}
+
+### 语音合成（返回音频 URL）
+POST http://localhost:8097/multimodal/tts
+Content-Type: application/json
+
+{
+  "text": "你好，欢迎学习 Spring AI Alibaba 课程 15：多模态示例。",
+  "voice": "Cherry",
+  "rate": 1.0
+}
+
+### 语音识别（音频 URL 识别为文本）
+POST http://localhost:8097/multimodal/transcription
+Content-Type: application/json
+
+{
+  "audioUrl": "https://dashscope.oss-cn-beijing.aliyuncs.com/audios/welcome.mp3"
+}
+
+###

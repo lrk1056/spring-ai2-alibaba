@@ -16,8 +16,9 @@ const courses = [
   { path: '/class10', label: '课程10 技能 Skill', desc: 'SKILL.md / 渐进披露' },
   { path: '/class11', label: '课程11 Milvus RAG', desc: '文档 CRUD / 向量问答' },
   { path: '/class12', label: '课程12 决策模型', desc: '选择 / 是非 / 评分' },
-  { path: '/class13', label: '课程13 Simple RAG', desc: 'Redis / 多格式文档 / 问答' },
-  { path: '/class14', label: '课程14 百炼 Agent', desc: '应用 ID / 合规审核 / SSE' }
+  { path: '/class13', label: '课程13 RAG 问答', desc: 'Redis / 多格式文档 / 问答' },
+  { path: '/class14', label: '课程14 百炼 Agent', desc: '应用 ID / 合规审核 / SSE' },
+  { path: '/class15', label: '课程15 多模态', desc: '生图 / TTS / ASR' }
 ]
 </script>
 
