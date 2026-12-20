@@ -20,6 +20,7 @@
 | 14 | spring-ai2-alibaba-example-bailian-agent | 8096 | 课程14-百炼应用内容合规审核-学习笔记.md |
 | 15 | spring-ai2-alibaba-example-multimodal | 8097 | 课程15-多模态示例-学习笔记.md |
 | 16 | spring-ai2-alibaba-example-evaluation | 8098 | 课程16-质量评估-学习笔记.md |
+| 17 | spring-ai2-alibaba-example-sanbox | 8099 | 课程17-沙箱工具-学习笔记.md |
 
 ## 构建与运行
 
@@ -39,5 +40,6 @@ mvn -pl spring-ai2-alibaba-example-chat spring-boot:run
 - 课程14 需要 `AI_DASHSCOPE_API_KEY` 与已发布的百炼应用；应用 ID 默认配置在模块中，可用 `DASHSCOPE_AGENT_APP_ID` 覆盖。云端知识库还要求账号具备百炼文件与知识库权限。
 - 课程15 需要 `AI_DASHSCOPE_API_KEY`；多模态 Bean 在启动期校验密钥，缺失时应用无法启动。图像生成为异步任务，首次调用约 10～30 秒。
 - 课程16 需要 `AI_DASHSCOPE_API_KEY`（聊天 `qwen-plus`、向量 `text-embedding-v3`）；启动时自动向内置 SimpleVectorStore 写入语料，评估接口由 LLM 当裁判，单次调用较慢。
+- 课程17 需要 `AI_DASHSCOPE_API_KEY` 且本机 Docker 已启动；沙箱工具首次调用会拉取镜像，耗时较长。
 - MCP 联调顺序：mcp-server（8088）→ mcp-invoke（8090）/ mcp-client（8089）。
 - 前端工程 `spring-ai2-alibaba-frontend` 使用 npm/Vite，不参与 Maven 构建。

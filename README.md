@@ -30,7 +30,8 @@
 - **云端知识库**：`DashScopeDocumentCloudReader` / `DashScopeCloudStore` / `DocumentRetrievalAdvisor` 完成导入、检索与问答
 - **多模态**：`DashScopeImageModel` 文生图（提交百炼任务 + 轮询）、`TextToSpeechModel` 语音合成（同步 / 流式）、qwen3-asr 语音识别
 - **质量评估**：内置 RAG 链路 + 5 个 Evaluator（相关性 / 事实性 / 正确性 / 忠实度），让 LLM 当裁判输出 pass/fail
-- **统一前端**：Vue 3 + TypeScript + Vite，覆盖 `/class1` ～ `/class16` 页面
+- **沙箱工具**：Docker 沙箱执行 Python / Shell / 浏览器导航，本地函数与沙箱工具双引擎编排（ReactAgent 图编排 / ChatClient 直连），容器按会话复用
+- **统一前端**：Vue 3 + TypeScript + Vite，覆盖 `/class1` ～ `/class17` 页面
 
 ---
 
@@ -56,6 +57,7 @@
 | 14 | `spring-ai2-alibaba-example-bailian-agent` | 8096 | [百炼应用三件套](doc/课程14-百炼应用内容合规审核-学习笔记.md) |
 | 15 | `spring-ai2-alibaba-example-multimodal` | 8097 | [多模态示例](doc/课程15-多模态示例-学习笔记.md) |
 | 16 | `spring-ai2-alibaba-example-evaluation` | 8098 | [质量评估](doc/课程16-质量评估-学习笔记.md) |
+| 17 | `spring-ai2-alibaba-example-sanbox` | 8099 | [沙箱工具](doc/课程17-沙箱工具-学习笔记.md) |
 | 前端 | `spring-ai2-alibaba-frontend` | 5173 | [前端说明](spring-ai2-alibaba-frontend/README.md) |
 
 完整课程索引见 [doc/README.md](doc/README.md)。
@@ -98,6 +100,12 @@
 | 评估问题输入 + 5 个评估器结果（通过 / 未通过、耗时） |
 |---|
 | [![课程 16：质量评估](doc/assets/课程%2016.jpeg)](doc/assets/课程%2016.jpeg) |
+
+### 课程 17：沙箱工具（Docker 沙箱 · 双引擎编排）
+
+| ReactAgent 引擎（图编排 · 浏览器导航 + Python 斐波那契） | ChatClient 引擎（模型直连 · 计算器 / 天气 / Shell 列目录） |
+|---|---|
+| [![课程 17-1：ReactAgent 引擎运行效果](doc/assets/课程%2017-1.jpeg)](doc/assets/课程%2017-1.jpeg) | [![课程 17-2：ChatClient 引擎运行效果](doc/assets/课程%2017-2.jpeg)](doc/assets/课程%2017-2.jpeg) |
 
 ---
 
@@ -162,6 +170,7 @@ spring-ai2-alibaba/
 ├── spring-ai2-alibaba-example-bailian-agent/        # 8096 百炼应用 / 长文档 / 云端知识库
 ├── spring-ai2-alibaba-example-multimodal/           # 8097 多模态
 ├── spring-ai2-alibaba-example-evaluation/           # 8098 质量评估
+├── spring-ai2-alibaba-example-sanbox/               # 8099 沙箱工具
 └── spring-ai2-alibaba-frontend/                     # 5173 统一前端
 ```
 
