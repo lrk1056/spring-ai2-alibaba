@@ -6,6 +6,8 @@ const props = defineProps<{
   placeholder?: string
   loading?: boolean
   presetQuestions?: string[]
+  /** 可选：发送按钮内展示的后端 endpoint 徽标文字（如 GET /es/rag/chat/stream），便于调试对照 */
+  endpointLabel?: string
 }>()
 const emit = defineEmits<{
   (e: 'update:modelValue', value: string): void
@@ -38,9 +40,25 @@ function usePreset(q: string) {
         @keydown.enter.exact.prevent="emit('send')"
       />
       <div class="actions">
-        <button class="btn primary" :disabled="loading || !modelValue" @click="emit('send')">发送</button>
+        <button class="btn primary" :disabled="loading || !modelValue" @click="emit('send')">
+          发送
+          <span v-if="endpointLabel" class="endpoint">{{ endpointLabel }}</span>
+        </button>
         <button v-if="loading" class="btn danger" @click="emit('stop')">停止</button>
       </div>
     </div>
   </div>
 </template>
+
+<style scoped>
+.endpoint {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+  padding: 1px 5px;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+</style>

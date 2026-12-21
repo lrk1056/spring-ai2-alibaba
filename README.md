@@ -58,6 +58,7 @@
 | 15 | `spring-ai2-alibaba-example-multimodal` | 8097 | [多模态示例](doc/课程15-多模态示例-学习笔记.md) |
 | 16 | `spring-ai2-alibaba-example-evaluation` | 8098 | [质量评估](doc/课程16-质量评估-学习笔记.md) |
 | 17 | `spring-ai2-alibaba-example-sanbox` | 8099 | [沙箱工具](doc/课程17-沙箱工具-学习笔记.md) |
+| 18 | `spring-ai2-alibaba-example-elasticsearch-rag` | 8100 | [Elasticsearch 混合检索 RAG](doc/课程18-Elasticsearch混合检索RAG-学习笔记.md) |
 | 前端 | `spring-ai2-alibaba-frontend` | 5173 | [前端说明](spring-ai2-alibaba-frontend/README.md) |
 
 完整课程索引见 [doc/README.md](doc/README.md)。
@@ -106,6 +107,16 @@
 | ReactAgent 引擎（图编排 · 浏览器导航 + Python 斐波那契） | ChatClient 引擎（模型直连 · 计算器 / 天气 / Shell 列目录） |
 |---|---|
 | [![课程 17-1：ReactAgent 引擎运行效果](doc/assets/课程%2017-1.jpeg)](doc/assets/课程%2017-1.jpeg) | [![课程 17-2：ChatClient 引擎运行效果](doc/assets/课程%2017-2.jpeg)](doc/assets/课程%2017-2.jpeg) |
+
+### 课程 18：Elasticsearch 混合检索 RAG（标签页布局 · 按钮带 endpoint 与后端流程链）
+
+| 检索对照 · kNN 基线 | 检索对照 · BM25+kNN（RRF 融合） | 检索对照 · HyDE（假设性文档） |
+|---|---|---|
+| [![课程 18-1：检索对照 kNN 基线](doc/assets/课程%2018-1.jpeg)](doc/assets/课程%2018-1.jpeg) | [![课程 18-2：检索对照 BM25+kNN 混合检索](doc/assets/课程%2018-2.jpeg)](doc/assets/课程%2018-2.jpeg) | [![课程 18-3：检索对照 HyDE 检索](doc/assets/课程%2018-3.jpeg)](doc/assets/课程%2018-3.jpeg) |
+| **检索对照 · kNN + Rerank（精排）** | **RAG 问答 · kNN 基线（QuestionAnswerAdvisor）** | **RAG 问答 · HyDE 链路** |
+| [![课程 18-4：检索对照 kNN + Rerank](doc/assets/课程%2018-4.jpeg)](doc/assets/课程%2018-4.jpeg) | [![课程 18-5：RAG 问答 kNN 基线](doc/assets/课程%2018-5.jpeg)](doc/assets/课程%2018-5.jpeg) | [![课程 18-6：RAG 问答 HyDE 链路](doc/assets/课程%2018-6.jpeg)](doc/assets/课程%2018-6.jpeg) |
+| **RAG 问答 · component 完整链（改写→HyDE→扩展→混合检索→精排）** | | |
+| [![课程 18-7：RAG 问答 component 完整链](doc/assets/课程%2018-7.jpeg)](doc/assets/课程%2018-7.jpeg) | | |
 
 ---
 

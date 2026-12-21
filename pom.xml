@@ -41,6 +41,7 @@
         <module>spring-ai2-alibaba-example-multimodal</module>
         <module>spring-ai2-alibaba-example-evaluation</module>
         <module>spring-ai2-alibaba-example-sanbox</module>
+        <module>spring-ai2-alibaba-example-elasticsearch-rag</module>
         <module>spring-ai2-alibaba-example-mcp/spring-ai2-alibaba-example-mcp-invoke</module>
         <module>spring-ai2-alibaba-example-mcp/spring-ai2-alibaba-example-mcp-server</module>
         <module>spring-ai2-alibaba-example-mcp/spring-ai2-alibaba-example-mcp-client</module>

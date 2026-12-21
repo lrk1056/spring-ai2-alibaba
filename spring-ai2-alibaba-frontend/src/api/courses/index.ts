@@ -22,7 +22,8 @@ export const api = {
   compliance: createApi(env.VITE_API_COMPLIANCE || '/api/class14'),
   multimodal: createApi(env.VITE_API_MULTIMODAL || '/api/class15'),
   evaluation: createApi(env.VITE_API_EVALUATION || '/api/class16'),
-  sanbox: createApi(env.VITE_API_SANDBOX || '/api/class17')
+  sanbox: createApi(env.VITE_API_SANDBOX || '/api/class17'),
+  esRag: createApi(env.VITE_API_ES_RAG || '/api/class18')
 }
 
 /** 各课程流式接口的完整地址，供 streamGet 使用 */
@@ -48,5 +49,8 @@ export const streamUrls = {
   sessionRedis: `${env.VITE_API_SESSION_REDIS}/memory/redis/chat/stream`,
   sessionMysql: `${env.VITE_API_SESSION_MYSQL}/memory/mysql/chat/stream`,
   skillChat: `${env.VITE_API_SKILL}/skill/chat/stream`,
-  milvusRagChat: `${env.VITE_API_MILVUS}/milvus/rag/chat/stream`
+  milvusRagChat: `${env.VITE_API_MILVUS}/milvus/rag/chat/stream`,
+  esRagChat: `${env.VITE_API_ES_RAG}/es/rag/chat/stream`,
+  esRagHydeChat: `${env.VITE_API_ES_RAG}/es/hyde/chat/stream`,
+  esRagComponentChat: `${env.VITE_API_ES_RAG}/es/component/chat/stream`
 }

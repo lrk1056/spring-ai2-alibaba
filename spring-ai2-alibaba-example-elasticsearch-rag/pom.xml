@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.lrk</groupId>
+        <artifactId>spring-ai2-alibaba</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>spring-ai2-alibaba-example-elasticsearch-rag</artifactId>
+    <name>spring-ai2-alibaba-example-elasticsearch-rag</name>
+    <description>课程18：Elasticsearch 向量库 + BM25/kNN 混合检索（Hybrid Retrieval）+ HyDE + Rerank 的 RAG 问答</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.alibaba.cloud.ai</groupId>
+            <artifactId>spring-ai-alibaba-starter-dashscope</artifactId>
+        </dependency>
+
+        <!-- Elasticsearch 连接：spring.elasticsearch.* 配置 + 自动装配 ElasticsearchClient -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-elasticsearch</artifactId>
+        </dependency>
+
+        <!-- Elasticsearch 向量库实现：ElasticsearchVectorStore（kNN 检索走 dense_vector） -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-elasticsearch-store</artifactId>
+        </dependency>
+
+        <!-- ES 向量库自动配置：读取 spring.ai.vectorstore.elasticsearch.* 并装配 VectorStore -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-autoconfigure-vector-store-elasticsearch</artifactId>
+        </dependency>
+
+        <!-- QuestionAnswerAdvisor：kNN 基线 RAG 链路的检索 Advisor -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-vector-store-advisor</artifactId>
+        </dependency>
+
+        <!--  Spring AI Alibaba RAG 扩展 自动装配 HybridElasticsearchRetriever / HyDeRetriever / HyDeTransformer，配置前缀 spring.ai.alibaba.rag.elasticsearch.* -->
+        <dependency>
+            <groupId>com.alibaba.cloud.ai</groupId>
+            <artifactId>spring-ai-alibaba-autoconfigure-rag-elasticsearch</artifactId>
+        </dependency>
+
+        <!-- Spring AI Alibaba RAG 组件 HybridSearchAdvisor / MultiQueryRetrieverAdvisor / DashScopeRerankPostProcessor 等「组件模式」所需的类（部分类不在 autoconfigure 包内，显式声明避免传递依赖变化）-->
+        <dependency>
+            <groupId>com.alibaba.cloud.ai</groupId>
+            <artifactId>spring-ai-alibaba-rag</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

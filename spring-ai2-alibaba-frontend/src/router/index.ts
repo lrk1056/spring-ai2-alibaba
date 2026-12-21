@@ -24,6 +24,7 @@ const routes = [
   { path: '/class15', name: 'class15', component: () => import('../views/MultimodalView.vue'), meta: { title: '课程15 · 多模态', hideHeader: true } },
   { path: '/class16', name: 'class16', component: () => import('../views/EvaluationView.vue'), meta: { title: '课程16 · 质量评估' } },
   { path: '/class17', name: 'class17', component: () => import('../views/SanboxView.vue'), meta: { title: '课程17 · 沙箱工具' } },
+  { path: '/class18', name: 'class18', component: () => import('../views/EsRagView.vue'), meta: { title: '课程18 · Elasticsearch 混合检索 RAG' } },
 
   // 兼容旧地址
   { path: '/chat', redirect: '/class1' },
@@ -43,6 +44,7 @@ const routes = [
   { path: '/multimodal', redirect: '/class15' },
   { path: '/evaluation', redirect: '/class16' },
   { path: '/sanbox', redirect: '/class17' },
+  { path: '/es-rag', redirect: '/class18' },
 
   { path: '/:pathMatch(.*)*', redirect: '/class1' }
 ]

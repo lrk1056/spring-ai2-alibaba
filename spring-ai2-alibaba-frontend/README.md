@@ -43,6 +43,8 @@ npm run preview   # 预览构建产物
 | `VITE_API_COMPLIANCE` | spring-ai2-alibaba-example-bailian-agent | 8096 | `/api/class14`（未配置时默认使用此前缀） |
 | `VITE_API_MULTIMODAL` | spring-ai2-alibaba-example-multimodal | 8097 | `/api/class15`（未配置时默认使用此前缀） |
 | `VITE_API_EVALUATION` | spring-ai2-alibaba-example-evaluation | 8098 | `/api/class16`（未配置时默认使用此前缀） |
+| `VITE_API_SANDBOX` | spring-ai2-alibaba-example-sanbox | 8099 | `/api/class17`（未配置时默认使用此前缀） |
+| `VITE_API_ES_RAG` | spring-ai2-alibaba-example-elasticsearch-rag | 8100 | `/api/class18`（未配置时默认使用此前缀） |
 
 接口前缀与页面路由一一对应：页面 `/class1` 调用 `/api/class1/...`，代理转发时会去掉 `/api/classN`，后端收到的仍是 `/chat/sync` 这类原始路径。课程 8 的三个工程共用 `class8` 前缀，用 `server` / `client` / `invoke` 区分。
 
@@ -68,6 +70,7 @@ npm run preview   # 预览构建产物
 | `/class14` | 百炼应用三件套 | 10 个：`/bailian/agent/{meta,prompt,stream,stream-raw}`、`/bailian/document/{analyze,analyze-url}`、`/bailian/knowledge/{import,generate}` |
 | `/class15` | 多模态 | 4 个：`/multimodal/{meta,image,tts,transcription}` |
 | `/class16` | 质量评估 | 5 个：`/ai/evaluation/{sa/relevancy,sa/fact-checking,saa/answer-relevancy,saa/answer-correctness,saa/answer-faithfulness}` |
+| `/class18` | Elasticsearch 混合检索 RAG | 12 个：`/es/index`、`/es/rag/prompt`、`/es/documents`（POST 新增 / search 检索 / DELETE 删除）、`/es/retriever/{hybrid,hyde}`、`/es/transform/hyde`、`/es/rerank`、`/es/rag/{chat,chat/stream}`、`/es/hyde/chat/stream`、`/es/component/chat/stream` |
 
 旧地址 `/chat`、`/prompt`、`/structured`、`/memory*`、`/tools`、`/mcp`、`/vector`、`/skill`、`/simple-rag`、`/compliance`、`/multimodal`、`/evaluation` 保留为重定向，访问后自动跳到对应 `/classN`。
 
