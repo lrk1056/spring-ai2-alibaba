@@ -59,6 +59,7 @@
 | 16 | `spring-ai2-alibaba-example-evaluation` | 8098 | [质量评估](doc/课程16-质量评估-学习笔记.md) |
 | 17 | `spring-ai2-alibaba-example-sanbox` | 8099 | [沙箱工具](doc/课程17-沙箱工具-学习笔记.md) |
 | 18 | `spring-ai2-alibaba-example-elasticsearch-rag` | 8100 | [Elasticsearch 混合检索 RAG](doc/课程18-Elasticsearch混合检索RAG-学习笔记.md) |
+| 19 | `spring-ai2-alibaba-example-sql` | 8101 | [NL2SQL 自然语言查询数据库](doc/课程19-NL2SQL自然语言查询数据库-学习笔记.md) |
 | 前端 | `spring-ai2-alibaba-frontend` | 5173 | [前端说明](spring-ai2-alibaba-frontend/README.md) |
 
 完整课程索引见 [doc/README.md](doc/README.md)。

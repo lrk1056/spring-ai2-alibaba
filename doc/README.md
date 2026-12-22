@@ -22,6 +22,7 @@
 | 16 | spring-ai2-alibaba-example-evaluation | 8098 | 课程16-质量评估-学习笔记.md |
 | 17 | spring-ai2-alibaba-example-sanbox | 8099 | 课程17-沙箱工具-学习笔记.md |
 | 18 | spring-ai2-alibaba-example-elasticsearch-rag | 8100 | 课程18-Elasticsearch混合检索RAG-学习笔记.md |
+| 19 | spring-ai2-alibaba-example-sql | 8101 | 课程19-NL2SQL自然语言查询数据库-学习笔记.md |
 
 ## 构建与运行
 

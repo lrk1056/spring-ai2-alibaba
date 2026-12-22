@@ -21,7 +21,8 @@ const courses = [
   { path: '/class15', label: '课程15 多模态', desc: '生图 / TTS / ASR' },
   { path: '/class16', label: '课程16 质量评估', desc: 'RAG 问答 / LLM 裁判' },
   { path: '/class17', label: '课程17 沙箱工具', desc: 'Docker 沙箱 / Python / 浏览器' },
-  { path: '/class18', label: '课程18 ES混合检索', desc: 'BM25+kNN / HyDE / Rerank' }
+  { path: '/class18', label: '课程18 ES混合检索', desc: 'BM25+kNN / HyDE / Rerank' },
+  { path: '/class19', label: '课程19 NL2SQL查库', desc: '生成 SQL / 只读校验 / H2' },
 ]
 </script>
 

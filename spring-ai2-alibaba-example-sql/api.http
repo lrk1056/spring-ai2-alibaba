@@ -1,0 +1,29 @@
+### 课程19 API 请求示例
+### 运行前先设置环境变量 AI_DASHSCOPE_API_KEY，并启动应用（端口 8101）
+### H2 内存库已内置 4 位作者、3 家出版社、9 本书的示例数据（见 schema.sql / data.sql）
+
+@baseUrl = http://localhost:8101
+
+### 1. 正常问题：生成 SELECT 并执行（Craig Walls 写了几本书）
+POST {{baseUrl}}/sql
+Content-Type: application/json
+
+{"question": "How many books has Craig Walls written?"}
+
+### 2. 关联查询：每本书的书名、ISBN 与出版社名
+POST {{baseUrl}}/sql
+Content-Type: application/json
+
+{"question": "List every book title with its publisher name"}
+
+### 3. 写操作：模板要求模型拒绝，接口返回 417 EXPECTATION_FAILED
+POST {{baseUrl}}/sql
+Content-Type: application/json
+
+{"question": "Delete all books written by Craig Walls"}
+
+### 4. 超出表结构的问题：DDL 里没有订单表，模型应答复"不支持"，接口返回 417
+POST {{baseUrl}}/sql
+Content-Type: application/json
+
+{"question": "How many orders were placed last month?"}
