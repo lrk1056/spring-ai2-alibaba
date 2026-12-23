@@ -5,6 +5,8 @@
 [![Spring AI](https://img.shields.io/badge/Spring%20AI-2.1.0-6DB33F)](https://spring.io/projects/spring-ai)
 [![Vue](https://img.shields.io/badge/Vue-3.5-42B883?logo=vuedotjs&logoColor=white)](https://vuejs.org/)
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/lrk1056/spring-ai2-alibaba?style=social)](https://github.com/lrk1056/spring-ai2-alibaba)
+[![Gitee stars](https://gitee.com/liurenkui/spring-ai2-alibaba/badge/star.svg?theme=dark)](https://gitee.com/liurenkui/spring-ai2-alibaba)
 
 一套面向 Spring AI Alibaba 2.1 的**多模块课程示例仓库**，覆盖聊天、提示词、结构化输出、会话记忆、工具调用、MCP、向量检索、Skill、Milvus RAG、DecisionModel、Redis Simple RAG、百炼应用（应用编排、qwen-long 长文档、云端知识库）、多模态与质量评估等主题。每个课程模块都可以独立启动，并配套 `api.http` 与中文学习笔记；前端提供一个统一的 Vue 3 控制台，按课程页面联调后端接口。
 
@@ -343,6 +345,12 @@ npm run preview
 | GET | `/milvus/collection/schema` | 查看字段、索引、load 状态 |
 | POST | `/milvus/collection` | 显式建表（Schema + 索引 + load） |
 | DELETE | `/milvus/collection` | 删除集合（不可恢复） |
+
+---
+
+## 支持项目
+
+开源不易，如果这个项目帮你少走了一点弯路，欢迎点个 ⭐ Star，这是对作者持续更新的最大鼓励。
 
 ---
 
