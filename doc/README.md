@@ -23,6 +23,7 @@
 | 17 | spring-ai2-alibaba-example-sanbox | 8099 | 课程17-沙箱工具-学习笔记.md |
 | 18 | spring-ai2-alibaba-example-elasticsearch-rag | 8100 | 课程18-Elasticsearch混合检索RAG-学习笔记.md |
 | 19 | spring-ai2-alibaba-example-sql | 8101 | 课程19-NL2SQL自然语言查询数据库-学习笔记.md |
+| 20 | spring-ai2-alibaba-example-nl2sql | 8102 | 课程20-NL2SQL完整链路与Graph编排-学习笔记.md |
 
 ## 构建与运行
 

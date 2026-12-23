@@ -23,7 +23,8 @@ export const api = {
   multimodal: createApi(env.VITE_API_MULTIMODAL || '/api/class15'),
   evaluation: createApi(env.VITE_API_EVALUATION || '/api/class16'),
   sanbox: createApi(env.VITE_API_SANDBOX || '/api/class17'),
-  esRag: createApi(env.VITE_API_ES_RAG || '/api/class18')
+  esRag: createApi(env.VITE_API_ES_RAG || '/api/class18'),
+  nl2sql: createApi(env.VITE_API_NL2SQL || '/api/class20')
 }
 
 /** 各课程流式接口的完整地址，供 streamGet 使用 */

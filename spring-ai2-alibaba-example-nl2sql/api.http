@@ -1,0 +1,59 @@
+### 课程20 NL2SQL 接口清单
+### 启动前设置环境变量 AI_DASHSCOPE_API_KEY；服务端口 8102
+### 单参数接口直接把参数放在方法入参（query 参数）上，不再定义请求模型类
+@host = http://localhost:8102
+@contentType = application/json
+
+### 1. 查看库中的业务表
+GET {{host}}/nl2sql/vector/tables
+
+### 2. 查看已入库的文档（表结构 + 业务知识；可加 ?vectorType=schema / evidence 过滤）
+GET {{host}}/nl2sql/vector/documents
+
+### 3. 初始化全部表结构（tables 留空表示全部业务表）
+POST {{host}}/nl2sql/vector/init
+
+### 4. 只初始化部分表（多个表名用逗号分隔，忽略大小写）
+POST {{host}}/nl2sql/vector/init?tables=orders,order_items,products
+
+### 5. 写入业务知识（可一次写多条）
+POST {{host}}/nl2sql/vector/evidence
+Content-Type: {{contentType}}
+
+[
+  {
+    "title": "订单状态取值",
+    "evidenceType": "term",
+    "content": "order.status 取值 PAID/SHIPPED/COMPLETED/CANCELLED；统计销售额与销量时只统计 COMPLETED 订单。"
+  },
+  {
+    "title": "销量口径",
+    "evidenceType": "metric",
+    "content": "销量按 order_items.quantity 求和，不按订单条数统计。"
+  }
+]
+
+### 6. 向量检索（vectorType 可选 schema / evidence，留空不限制）
+POST {{host}}/nl2sql/vector/search
+Content-Type: {{contentType}}
+
+{
+  "query": "订单金额和用户城市",
+  "topK": 3,
+  "vectorType": ""
+}
+
+### 7. 按 id 删除文档（schema 文档 id 固定为 schema:表名，evidence 文档 id 需从检索结果获取）
+POST {{host}}/nl2sql/vector/delete?id=schema:products
+
+### 8. 顺序链路：召回 -> 生成 SQL -> 执行 -> 总结
+POST {{host}}/nl2sql/simple?question=最近30天销量最高的5个商品是什么？
+
+### 9. Graph 编排链路：节点与顺序链路一致，状态由 OverAllState 传递
+POST {{host}}/nl2sql/chat?question=各城市的已完成订单总金额，按金额从高到低排序
+
+### 10. 验证安全拦截：只有 SELECT 能执行，写操作会返回 400
+POST {{host}}/nl2sql/simple?question=删除所有已取消的订单
+
+### 11. 缺少必填参数：返回 400
+POST {{host}}/nl2sql/simple

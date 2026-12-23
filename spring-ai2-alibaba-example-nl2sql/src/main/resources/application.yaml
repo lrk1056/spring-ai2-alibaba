@@ -1,0 +1,34 @@
+server:
+  port: 8102
+
+spring:
+  application:
+    name: spring-ai2-alibaba-example-nl2sql
+
+  ai:
+    dashscope:
+      api-key: ${AI_DASHSCOPE_API_KEY:}
+      chat:
+        model: qwen-plus
+        temperature: 0.7  # 温度调低，sql生成稳定
+      embedding:
+        model: text-embedding-v3
+        dimensions: 1024
+        text-type: document
+
+  datasource:
+    # H2 内存库，MySQL 兼容模式；重启后数据与向量库一起重置
+    url: jdbc:h2:mem:nl2sql;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+
+logging:
+  level:
+    com.lrk: INFO
+    org.springframework.ai.chat.client.advisor: DEBUG

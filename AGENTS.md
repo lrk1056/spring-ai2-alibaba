@@ -55,6 +55,10 @@
   - 如果成员字段名称与目标 Bean 名称一致，可以省略 `name` 属性。
   - 仅当容器中存在同类型多 Bean、必须按名称注入时才保留 `name`。
 - 核心代码需要添加必要注释，说明业务含义或关键逻辑。
+- `com.lrk.model` 中的模型类只用于字段较多（3 个及以上）的请求或响应。
+  - 只有 1～2 个参数的接口，不要单独新建 model 类，直接把参数作为 Controller 方法入参传递，例如 `@RequestParam String question`、`@RequestParam List<String> tables`。
+  - 对应接口参数放在 query 中（如 `/nl2sql/simple?question=xxx`），前端调用与 `api.http` 同步使用 query 参数；缺少必填参数由全局异常处理返回 400。
+  - 响应模型与确有必要成组传递的多字段对象仍保留在 `com.lrk.model` 中。
 - 示例代码尽量保持简单，不要为了拆分而拆分，不要造成阅读时来回跳转。
 - 只有在明显有助于理解或复用必要时，才进行方法拆分。
 

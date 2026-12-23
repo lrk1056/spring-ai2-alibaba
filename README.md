@@ -60,6 +60,7 @@
 | 17 | `spring-ai2-alibaba-example-sanbox` | 8099 | [沙箱工具](doc/课程17-沙箱工具-学习笔记.md) |
 | 18 | `spring-ai2-alibaba-example-elasticsearch-rag` | 8100 | [Elasticsearch 混合检索 RAG](doc/课程18-Elasticsearch混合检索RAG-学习笔记.md) |
 | 19 | `spring-ai2-alibaba-example-sql` | 8101 | [NL2SQL 自然语言查询数据库](doc/课程19-NL2SQL自然语言查询数据库-学习笔记.md) |
+| 20 | `spring-ai2-alibaba-example-nl2sql` | 8102 | [NL2SQL 完整链路与 Graph 编排](doc/课程20-NL2SQL完整链路与Graph编排-学习笔记.md) |
 | 前端 | `spring-ai2-alibaba-frontend` | 5173 | [前端说明](spring-ai2-alibaba-frontend/README.md) |
 
 完整课程索引见 [doc/README.md](doc/README.md)。
@@ -118,6 +119,20 @@
 | [![课程 18-4：检索对照 kNN + Rerank](doc/assets/课程%2018-4.jpeg)](doc/assets/课程%2018-4.jpeg) | [![课程 18-5：RAG 问答 kNN 基线](doc/assets/课程%2018-5.jpeg)](doc/assets/课程%2018-5.jpeg) | [![课程 18-6：RAG 问答 HyDE 链路](doc/assets/课程%2018-6.jpeg)](doc/assets/课程%2018-6.jpeg) |
 | **RAG 问答 · component 完整链（改写→HyDE→扩展→混合检索→精排）** | | |
 | [![课程 18-7：RAG 问答 component 完整链](doc/assets/课程%2018-7.jpeg)](doc/assets/课程%2018-7.jpeg) | | |
+
+### 课程 19：NL2SQL 自然语言查库（只读 SELECT · 写操作 / 超范围问题 417 拒绝）
+
+| 自然语言生成 SQL 并执行（Craig Walls 写了几本书？） | 写操作被拒绝：HTTP 417 与模型拒绝原因 |
+|---|---|
+| [![课程 19：自然语言查库 · 生成 SQL 并执行](doc/assets/课程19.jpeg)](doc/assets/课程19.jpeg) | [![课程 19-2：写操作被拒绝（HTTP 417）](doc/assets/课程19-2.jpeg)](doc/assets/课程19-2.jpeg) |
+
+### 课程 20：NL2SQL 完整链路与 Graph 编排（查询台 · 知识库 · 检索测试）
+
+| 查询台 · 顺序链路（`/nl2sql/simple`） | 查询台 · Graph 编排（`/nl2sql/chat`） |
+|---|---|
+| [![课程 20-1：查询台 · 顺序链路，最近 30 天销量最高的 5 个商品](doc/assets/课程20-1.jpeg)](doc/assets/课程20-1.jpeg) | [![课程 20-2：查询台 · Graph 编排，各城市已完成订单总金额](doc/assets/课程20-2.jpeg)](doc/assets/课程20-2.jpeg) |
+| **检索测试 · 向量召回（`/nl2sql/vector/search`）** | **知识库 · 表结构与业务知识（`/nl2sql/vector/*`）** |
+| [![课程 20-3：检索测试，订单金额和用户城市命中表结构](doc/assets/课程20-3.jpeg)](doc/assets/课程20-3.jpeg) | [![课程 20-5：知识库，表结构已入库并写入业务知识](doc/assets/课程20-5.jpeg)](doc/assets/课程20-5.jpeg) |
 
 ---
 

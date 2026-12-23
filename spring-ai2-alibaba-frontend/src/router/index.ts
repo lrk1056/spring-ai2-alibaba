@@ -26,6 +26,7 @@ const routes = [
   { path: '/class17', name: 'class17', component: () => import('../views/SanboxView.vue'), meta: { title: '课程17 · 沙箱工具' } },
   { path: '/class18', name: 'class18', component: () => import('../views/EsRagView.vue'), meta: { title: '课程18 · Elasticsearch 混合检索 RAG' } },
   { path: '/class19', name: 'class19', component: () => import('../views/SqlView.vue'), meta: { title: '课程19 · NL2SQL 自然语言查库' } },
+  { path: '/class20', name: 'class20', component: () => import('../views/Nl2SqlView.vue'), meta: { title: '课程20 · NL2SQL 完整链路与 Graph 编排' } },
 
   // 兼容旧地址
   { path: '/chat', redirect: '/class1' },
@@ -46,6 +47,7 @@ const routes = [
   { path: '/evaluation', redirect: '/class16' },
   { path: '/sanbox', redirect: '/class17' },
   { path: '/es-rag', redirect: '/class18' },
+  { path: '/nl2sql', redirect: '/class20' },
 
   { path: '/:pathMatch(.*)*', redirect: '/class1' }
 ]

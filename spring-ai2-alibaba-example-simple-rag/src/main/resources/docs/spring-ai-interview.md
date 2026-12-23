@@ -104,7 +104,7 @@ chatClient.prompt()
 
 **在线阶段（查询）**：
 1. 用户提问，`QuestionAnswerAdvisor`（或自定义 Advisor）调用 `EmbeddingModel` 将问题向量化。
-2. 通过 `SearchRequest` 在 `VectorStore` 中执行相似度检索（`similaritySearch`），取 Top-K 相关文档。
+2. 通过 `VectorSearchRequest` 在 `VectorStore` 中执行相似度检索（`similaritySearch`），取 Top-K 相关文档。
 3. 将检索到的内容注入 Prompt 上下文，与用户问题一起发给模型生成答案。
 
 ```java

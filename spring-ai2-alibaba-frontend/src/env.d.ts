@@ -12,6 +12,7 @@ interface ImportMetaEnv {
   readonly VITE_API_MCP_CLIENT: string
   readonly VITE_API_VECTOR: string
   readonly VITE_API_SANDBOX: string
+  readonly VITE_API_NL2SQL?: string
 }
 
 interface ImportMeta {

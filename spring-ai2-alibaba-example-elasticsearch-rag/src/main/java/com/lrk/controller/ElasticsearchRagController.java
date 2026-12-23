@@ -353,27 +353,30 @@ public class ElasticsearchRagController {
                 .chatClientBuilder(chatClientBuilder)
                 .targetLanguage("Chinese")
                 .build());
+
         // 2) 多查询扩展：一个问题扩成 3 个不同角度的查询，提升召回覆盖面
         MultiQueryExpander multiQueryExpander = MultiQueryExpander.builder()
                 .numberOfQueries(3)
                 .chatClientBuilder(chatClientBuilder)
                 .build();
+
         // 3) 精排处理器：混合检索结果由 gte-rerank 重排后再进提示词
         DashScopeRerankPostProcessor rerankPostProcessor = DashScopeRerankPostProcessor.builder()
                 .rerankModel(rerankModel)
                 .rerankOptions(dashScopeRerankProperties.toOptions())
                 .build();
+
         // 精排处理器放进可变列表传入：列表为空时 Advisor 会跳过整个后处理阶段，检索文档将不会进入提示词
         List<DocumentPostProcessor> documentPostProcessors = new ArrayList<>();
         documentPostProcessors.add(rerankPostProcessor);
 
         // 4) 五段式 Advisor：改写（追加 HyDE）→ 扩展 → 混合检索 → 精排
         HybridSearchAdvisor hybridSearchAdvisor = HybridSearchAdvisor.builder()
-                .queryTransformers(queryTransformers)
-                .queryExpander(multiQueryExpander)
+                .queryTransformers(queryTransformers)   // 检索前处理器：查询改写组
+                .queryExpander(multiQueryExpander)      // 检索中处理器：多查询扩展
                 .hyDeTransformer(hyDeTransformer)
                 .hybridDocumentRetriever(hybridRetriever)
-                .documentPostProcessors(documentPostProcessors)
+                .documentPostProcessors(documentPostProcessors) // 检索后处理器：精排
                 .build();
 
         // 5) 发起对话：Advisor 会在模型调用前完成整条检索链，把资料注入提示词 （queryTransformers 已含 HyDE 环节——Advisor 在 before() 里把它追加进列表）
