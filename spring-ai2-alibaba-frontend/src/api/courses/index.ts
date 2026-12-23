@@ -24,7 +24,8 @@ export const api = {
   evaluation: createApi(env.VITE_API_EVALUATION || '/api/class16'),
   sanbox: createApi(env.VITE_API_SANDBOX || '/api/class17'),
   esRag: createApi(env.VITE_API_ES_RAG || '/api/class18'),
-  nl2sql: createApi(env.VITE_API_NL2SQL || '/api/class20')
+  nl2sql: createApi(env.VITE_API_NL2SQL || '/api/class20'),
+  observability: createApi(env.VITE_API_OBSERVABILITY || '/api/class21')
 }
 
 /** 各课程流式接口的完整地址，供 streamGet 使用 */
@@ -53,5 +54,7 @@ export const streamUrls = {
   milvusRagChat: `${env.VITE_API_MILVUS}/milvus/rag/chat/stream`,
   esRagChat: `${env.VITE_API_ES_RAG}/es/rag/chat/stream`,
   esRagHydeChat: `${env.VITE_API_ES_RAG}/es/hyde/chat/stream`,
-  esRagComponentChat: `${env.VITE_API_ES_RAG}/es/component/chat/stream`
+  esRagComponentChat: `${env.VITE_API_ES_RAG}/es/component/chat/stream`,
+  observabilityChat: `${env.VITE_API_OBSERVABILITY || '/api/class21'}/observability/chat/stream`,
+  observabilityTools: `${env.VITE_API_OBSERVABILITY || '/api/class21'}/observability/tools/stream`
 }

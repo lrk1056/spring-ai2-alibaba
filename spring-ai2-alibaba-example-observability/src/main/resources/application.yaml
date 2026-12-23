@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: spring-ai2-alibaba-example-observability
+  ai:
+    dashscope:
+      api-key: ${AI_DASHSCOPE_API_KEY:}
+    chat:
+      observations:
+        # 是否把 prompt / 补全内容写入观测日志
+        log-prompt: true
+        log-completion: true
+    image:
+      observations:
+        log-prompt: true
+
+server:
+  port: 8103
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+  tracing:
+    sampling:
+      # 全量采样，便于本地演示
+      probability: 1.0
+    export:
+      zipkin:
+        endpoint: http://localhost:9411/api/v2/spans
+
+logging:
+  level:
+    # Spring AI 观测日志（含完整的 prompt / completion）输出到 DEBUG
+    org.springframework.ai: DEBUG
+    com.lrk: INFO

@@ -1,0 +1,20 @@
+### 流式聊天（SSE，响应头 X-Trace-Id）
+GET http://localhost:8103/observability/chat/stream?prompt=你好，请用一句话介绍你自己
+
+### 向量化（默认路径）
+GET http://localhost:8103/observability/embedding?text=你好，世界
+
+### 向量化（通用 EmbeddingRequest 路径）
+GET http://localhost:8103/observability/embedding/generic?text=你好，世界
+
+### 文生图（返回图片 URL）
+GET http://localhost:8103/observability/image/generate?prompt=生成一张苹果的图片
+
+### 工具调用（SSE）
+GET http://localhost:8103/observability/tools/stream?prompt=杭州今天天气怎么样？
+
+### 自定义 ObservationHandler 同步聊天
+GET http://localhost:8103/custom/observation/chat?message=你好
+
+### 查看最近捕获的观测事件
+GET http://localhost:8103/observability/observation/events?limit=50

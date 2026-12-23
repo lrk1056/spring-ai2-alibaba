@@ -63,6 +63,7 @@
 | 18 | `spring-ai2-alibaba-example-elasticsearch-rag` | 8100 | [Elasticsearch 混合检索 RAG](doc/课程18-Elasticsearch混合检索RAG-学习笔记.md) |
 | 19 | `spring-ai2-alibaba-example-sql` | 8101 | [NL2SQL 自然语言查询数据库](doc/课程19-NL2SQL自然语言查询数据库-学习笔记.md) |
 | 20 | `spring-ai2-alibaba-example-nl2sql` | 8102 | [NL2SQL 完整链路与 Graph 编排](doc/课程20-NL2SQL完整链路与Graph编排-学习笔记.md) |
+| 21 | `spring-ai2-alibaba-example-observability` | 8103 | [可观测性（Observation + Zipkin）](doc/课程21-可观测性-学习笔记.md) |
 | 前端 | `spring-ai2-alibaba-frontend` | 5173 | [前端说明](spring-ai2-alibaba-frontend/README.md) |
 
 完整课程索引见 [doc/README.md](doc/README.md)。
@@ -135,6 +136,16 @@
 | [![课程 20-1：查询台 · 顺序链路，最近 30 天销量最高的 5 个商品](doc/assets/课程20-1.jpeg)](doc/assets/课程20-1.jpeg) | [![课程 20-2：查询台 · Graph 编排，各城市已完成订单总金额](doc/assets/课程20-2.jpeg)](doc/assets/课程20-2.jpeg) |
 | **检索测试 · 向量召回（`/nl2sql/vector/search`）** | **知识库 · 表结构与业务知识（`/nl2sql/vector/*`）** |
 | [![课程 20-3：检索测试，订单金额和用户城市命中表结构](doc/assets/课程20-3.jpeg)](doc/assets/课程20-3.jpeg) | [![课程 20-5：知识库，表结构已入库并写入业务知识](doc/assets/课程20-5.jpeg)](doc/assets/课程20-5.jpeg) |
+
+### 课程 21：可观测性（Observation + Zipkin）
+
+| 对话链路（`/observability/chat/stream`） | 工具调用（`/observability/tools/stream`） |
+|---|---|
+| [![课程 21-1：对话链路，流式输出与 X-Trace-Id](doc/assets/课程%2021-1.jpeg)](doc/assets/课程%2021-1.jpeg) | [![课程 21-2：工具调用，模型自动调用本地天气工具](doc/assets/课程%2021-2.jpeg)](doc/assets/课程%2021-2.jpeg) |
+| **Zipkin 链路 · 工具调用（模型 Span + 工具 Span）** | **自定义 ObservationHandler（页面展示开始 / 结束事件）** |
+| [![课程 21-3：Zipkin 工具调用链路，10 个 Span，含 execute_tool getWeatherService](doc/assets/课程21-3.jpeg)](doc/assets/课程21-3.jpeg) | [![课程 21-4：自定义 Handler 页面，展示回答、traceId 与观测事件](doc/assets/课程%2021-4.jpeg)](doc/assets/课程%2021-4.jpeg) |
+| **Zipkin Tags · prompt 原文与低基数标签** | **向量与图片（Embedding 维度 / 文生图预览）** |
+| [![课程 21-5：Zipkin 标签中可见 gen_ai.prompt 原文“你是谁啊”与测试低基数标签](doc/assets/课程21-5.jpeg)](doc/assets/课程21-5.jpeg) | [![课程 21-6：向量与图片页，展示向量维度、耗时与文生图结果](doc/assets/课程21-6.jpeg)](doc/assets/课程21-6.jpeg) |
 
 ---
 
