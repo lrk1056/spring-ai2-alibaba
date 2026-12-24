@@ -11,6 +11,7 @@ export const api = {
   sessionRedis: createApi(env.VITE_API_SESSION_REDIS),
   sessionMysql: createApi(env.VITE_API_SESSION_MYSQL),
   tools: createApi(env.VITE_API_TOOLS),
+  mcpAuth: createApi(env.VITE_API_MCP_AUTH || '/api/class22'),
   mcpInvoke: createApi(env.VITE_API_MCP_INVOKE),
   mcpClient: createApi(env.VITE_API_MCP_CLIENT),
   mcpServer: createApi(env.VITE_API_MCP_SERVER),

@@ -1,0 +1,31 @@
+server:
+  port: 8104
+  error:
+    # 让 /auth/tools、/auth/chat 在无权限时能把中文错误信息返回给前端
+    include-message: always
+
+spring:
+  application:
+    name: spring-ai-alibaba-mcp-example-auth-client
+  ai:
+    dashscope:
+      api-key: ${AI_DASHSCOPE_API_KEY:}
+
+auth:
+  mcp:
+    server-url: http://localhost:8105
+    authority: http://localhost:8105
+    client-id: mcp-client
+    client-secret: secret
+    header-name: token-1
+    header-value: yingzi-1
+    invalid-header-value: invalid-token
+    api-key-name: X-API-Key
+    api-key-value: mycustomapikey
+    invalid-api-key-value: invalid-apikey
+    invalid-bearer-token: invalid-token
+
+logging:
+  level:
+    com.lrk: INFO
+    org.springframework.ai.mcp: INFO

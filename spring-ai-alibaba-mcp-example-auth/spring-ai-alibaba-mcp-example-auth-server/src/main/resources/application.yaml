@@ -1,0 +1,26 @@
+server:
+  port: 8105
+
+spring:
+  application:
+    name: spring-ai-alibaba-mcp-example-auth-server
+  ai:
+    mcp:
+      server:
+        enabled: true
+        name: auth-mcp-server
+        version: 1.0.0
+        type: SYNC
+        protocol: STREAMABLE
+        instructions: "提供受保护的时间与城市天气 MCP 工具，支持自定义 Header、API Key、OAuth2 三种鉴权方式"
+        streamable-http:
+          mcp-endpoint: /mcp
+
+auth:
+  server:
+    issuer: http://localhost:8105
+
+logging:
+  level:
+    com.lrk: INFO
+    org.springframework.ai.mcp: INFO

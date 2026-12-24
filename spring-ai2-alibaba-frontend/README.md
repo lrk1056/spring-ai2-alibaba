@@ -48,6 +48,7 @@ npm run preview   # 预览构建产物
 | `VITE_API_SQL` | spring-ai2-alibaba-example-sql | 8101 | `/api/class19`（未配置时默认使用此前缀） |
 | `VITE_API_NL2SQL` | spring-ai2-alibaba-example-nl2sql | 8102 | `/api/class20`（未配置时默认使用此前缀） |
 | `VITE_API_OBSERVABILITY` | spring-ai2-alibaba-example-observability | 8103 | `/api/class21`（未配置时默认使用此前缀） |
+| `VITE_API_MCP_AUTH` | spring-ai-alibaba-mcp-example-auth-client | 8104 | `/api/class22`（未配置时默认使用此前缀） |
 
 接口前缀与页面路由一一对应：页面 `/class1` 调用 `/api/class1/...`，代理转发时会去掉 `/api/classN`，后端收到的仍是 `/chat/sync` 这类原始路径。课程 8 的三个工程共用 `class8` 前缀，用 `server` / `client` / `invoke` 区分。
 
@@ -76,6 +77,8 @@ npm run preview   # 预览构建产物
 | `/class18` | Elasticsearch 混合检索 RAG | 12 个：`/es/index`、`/es/rag/prompt`、`/es/documents`（POST 新增 / search 检索 / DELETE 删除）、`/es/retriever/{hybrid,hyde}`、`/es/transform/hyde`、`/es/rerank`、`/es/rag/{chat,chat/stream}`、`/es/hyde/chat/stream`、`/es/component/chat/stream` |
 | `/class21` | 可观测性 | 7 个：`/observability/{chat/stream,tools/stream,embedding,embedding/generic,image/generate,observation/events}`、`/custom/observation/chat` |
 | `/class20` | NL2SQL 完整链路 | 8 个：`/nl2sql/vector/tables`、`/nl2sql/vector/documents`、`/nl2sql/vector/init?tables=...`、`/nl2sql/vector/evidence`、`/nl2sql/vector/search`、`/nl2sql/vector/delete?id=...`、`/nl2sql/simple?question=...`、`/nl2sql/chat?question=...` |
+
+| `/class22` | MCP 鉴权双模式 | 3 个：`GET /auth/modes`、`GET /auth/tools?mode=...`、`POST /auth/chat` |
 
 旧地址 `/chat`、`/prompt`、`/structured`、`/memory*`、`/tools`、`/mcp`、`/vector`、`/skill`、`/simple-rag`、`/compliance`、`/multimodal`、`/evaluation` 保留为重定向，访问后自动跳到对应 `/classN`。
 

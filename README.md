@@ -64,6 +64,7 @@
 | 19 | `spring-ai2-alibaba-example-sql` | 8101 | [NL2SQL 自然语言查询数据库](doc/课程19-NL2SQL自然语言查询数据库-学习笔记.md) |
 | 20 | `spring-ai2-alibaba-example-nl2sql` | 8102 | [NL2SQL 完整链路与 Graph 编排](doc/课程20-NL2SQL完整链路与Graph编排-学习笔记.md) |
 | 21 | `spring-ai2-alibaba-example-observability` | 8103 | [可观测性（Observation + Zipkin）](doc/课程21-可观测性-学习笔记.md) |
+| 22 | `spring-ai-alibaba-mcp-example-auth`（client 8104 / server 8105） | 8104 / 8105 | [MCP 鉴权双模式（自定义 Header / API Key / OAuth2）](doc/课程22-MCP鉴权双模式-学习笔记.md) |
 | 前端 | `spring-ai2-alibaba-frontend` | 5173 | [前端说明](spring-ai2-alibaba-frontend/README.md) |
 
 完整课程索引见 [doc/README.md](doc/README.md)。
@@ -72,7 +73,7 @@
 
 ## 界面预览
 
-> 截图为本地开发环境（Vite `5173`）的实际页面，点击图片可查看原图。
+> 截图为本地开发环境（Vite 开发服务器）的实际页面，点击图片可查看原图。
 
 | 课程 | 预览 | 课程 | 预览 |
 |---|---|---|---|
@@ -146,6 +147,14 @@
 | [![课程 21-3：Zipkin 工具调用链路，10 个 Span，含 execute_tool getWeatherService](doc/assets/课程21-3.jpeg)](doc/assets/课程21-3.jpeg) | [![课程 21-4：自定义 Handler 页面，展示回答、traceId 与观测事件](doc/assets/课程%2021-4.jpeg)](doc/assets/课程%2021-4.jpeg) |
 | **Zipkin Tags · prompt 原文与低基数标签** | **向量与图片（Embedding 维度 / 文生图预览）** |
 | [![课程 21-5：Zipkin 标签中可见 gen_ai.prompt 原文“你是谁啊”与测试低基数标签](doc/assets/课程21-5.jpeg)](doc/assets/课程21-5.jpeg) | [![课程 21-6：向量与图片页，展示向量维度、耗时与文生图结果](doc/assets/课程21-6.jpeg)](doc/assets/课程21-6.jpeg) |
+
+### 课程 22：MCP 鉴权双模式（自定义 Header / API Key · 有权限与无权限对照）
+
+| 自定义 Header · 有权限（`token-1: yingzi-1`） | 自定义 Header · 无权限（`token-1: invalid-token`） |
+|---|---|
+| [![课程 22-2：自定义 Header 有权限，工具列表可见并成功回答北京时间与客户端本地信息](doc/assets/课程22-2.jpeg)](doc/assets/课程22-2.jpeg) | [![课程 22-1：自定义 Header 无权限，工具列表不可见并提示 MCP 鉴权失败 401](doc/assets/课程22-1.jpeg)](doc/assets/课程22-1.jpeg) |
+| **API Key · 有权限（`X-API-Key: mycustomapikey`）** | **API Key · 无权限（`X-API-Key: invalid-apikey`）** |
+| [![课程 22-3：API Key 有权限，getSecureWeather 成功返回上海天气与客户端本地信息](doc/assets/课程22-3.jpeg)](doc/assets/课程22-3.jpeg) | [![课程 22-4：API Key 无权限，同样返回 MCP 鉴权失败 401](doc/assets/课程22-4.jpeg)](doc/assets/课程22-4.jpeg) |
 
 ---
 

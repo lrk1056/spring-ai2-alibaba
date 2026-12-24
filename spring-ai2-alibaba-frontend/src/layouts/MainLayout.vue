@@ -67,12 +67,13 @@ const groups: CourseGroup[] = [
   {
     id: 'retrieval-ops',
     title: '高级检索与可观测',
-    desc: '课程 18–21 · 混合检索 / NL2SQL / 可观测性',
+    desc: '课程 18–22 · 混合检索 / NL2SQL / 可观测性 / MCP 鉴权',
     courses: [
       { path: '/class18', label: '课程18 ES混合检索', desc: 'BM25+kNN / HyDE / Rerank' },
       { path: '/class19', label: '课程19 NL2SQL查库', desc: '生成 SQL / 只读校验 / H2' },
       { path: '/class20', label: '课程20 NL2SQL 编排', desc: 'Schema 召回 / Graph 编排 / 知识库' },
-      { path: '/class21', label: '课程21 可观测性', desc: 'Observation / Zipkin / 自定义 Handler' }
+      { path: '/class21', label: '课程21 可观测性', desc: 'Observation / Zipkin / 自定义 Handler' },
+      { path: '/class22', label: '课程22 MCP 鉴权', desc: '自定义 Header / API Key / OAuth2' }
     ]
   }
 ]

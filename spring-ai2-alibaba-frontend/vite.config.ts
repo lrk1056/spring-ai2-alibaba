@@ -33,7 +33,8 @@ const backends: Record<string, number> = {
   '/api/class18': 8100,
   '/api/class19': 8101,
   '/api/class20': 8102,
-  '/api/class21': 8103
+  '/api/class21': 8103,
+  '/api/class22': 8104
 }
 
 export default defineConfig({

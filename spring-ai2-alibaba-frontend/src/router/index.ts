@@ -28,6 +28,7 @@ const routes = [
   { path: '/class19', name: 'class19', component: () => import('../views/SqlView.vue'), meta: { title: '课程19 · NL2SQL 自然语言查库' } },
   { path: '/class20', name: 'class20', component: () => import('../views/Nl2SqlView.vue'), meta: { title: '课程20 · NL2SQL 完整链路与 Graph 编排' } },
   { path: '/class21', name: 'class21', component: () => import('../views/ObservabilityView.vue'), meta: { title: '课程21 · 可观测性（Observation + Zipkin）' } },
+  { path: '/class22', name: 'class22', component: () => import('../views/McpAuthView.vue'), meta: { title: '课程22 · MCP 鉴权双模式' } },
 
   // 兼容旧地址
   { path: '/chat', redirect: '/class1' },

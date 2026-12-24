@@ -48,6 +48,8 @@
         <module>spring-ai2-alibaba-example-mcp/spring-ai2-alibaba-example-mcp-invoke</module>
         <module>spring-ai2-alibaba-example-mcp/spring-ai2-alibaba-example-mcp-server</module>
         <module>spring-ai2-alibaba-example-mcp/spring-ai2-alibaba-example-mcp-client</module>
+        <module>spring-ai-alibaba-mcp-example-auth/spring-ai-alibaba-mcp-example-auth-server</module>
+        <module>spring-ai-alibaba-mcp-example-auth/spring-ai-alibaba-mcp-example-auth-client</module>
     </modules>
 
     <properties>

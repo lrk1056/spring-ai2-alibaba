@@ -1,0 +1,44 @@
+### 课程22：MCP 鉴权客户端（端口 8104）
+### 先启动 auth-server（8105），再启动 auth-client（8104）。
+### 调用 /auth/chat 前需设置 AI_DASHSCOPE_API_KEY。
+
+@baseUrl = http://localhost:8104
+
+### 1. 查看支持的鉴权模式
+GET {{baseUrl}}/auth/modes
+
+### 2. 查看当前工具清单（自定义 Header 模式）
+GET {{baseUrl}}/auth/tools?mode=header
+
+### 3. 查看当前工具清单（API Key 模式）
+GET {{baseUrl}}/auth/tools?mode=apikey
+
+### 4. 查看当前工具清单（OAuth2 模式）
+GET {{baseUrl}}/auth/tools?mode=oauth2
+
+### 5. 对话：自定义 Header 模式
+POST {{baseUrl}}/auth/chat
+Content-Type: application/json
+
+{
+  "mode": "header",
+  "question": "北京现在几点？"
+}
+
+### 6. 对话：API Key 模式
+POST {{baseUrl}}/auth/chat
+Content-Type: application/json
+
+{
+  "mode": "apikey",
+  "question": "上海天气怎么样？"
+}
+
+### 7. 对话：OAuth2 模式
+POST {{baseUrl}}/auth/chat
+Content-Type: application/json
+
+{
+  "mode": "oauth2",
+  "question": "杭州现在几点，天气如何？"
+}
