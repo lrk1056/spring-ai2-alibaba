@@ -1,0 +1,51 @@
+server:
+  port: 8111
+
+spring:
+  application:
+    name: spring-ai-alibaba-example-agent-a2a-client
+  ai:
+    alibaba:
+      a2a:
+        # 客户端不暴露 A2A 服务
+        server:
+          enabled: false
+        # 关闭 Nacos 发现，使用下方静态 AgentCard 直连服务端（http://127.0.0.1:8110/a2a）
+        # 如需 Nacos 注册中心发现，可把 discovery.enabled 改为 true 并配置 server-addr
+        nacos:
+          server-addr: ${NACOS_ADDRESS:localhost:8848}
+          username: ${NACOS_USERNAME:nacos}
+          password: ${NACOS_PASSWORD:nacos}
+          discovery:
+            enabled: false
+          registry:
+            enabled: false
+        client:   # 客户端配置
+          card:
+            name: SaaAgent
+            description: 回答 Spring AI Alibaba 相关问题
+            url: http://127.0.0.1:8110/a2a    # 服务端 agent 地址
+            version: 1.0.1
+            preferred-transport: JSONRPC
+            protocol-version: 0.3.0
+            capabilities:
+              streaming: false
+              pushNotifications: false
+              stateTransitionHistory: false
+            default-input-modes:
+              - text/plain
+            default-output-modes:
+              - text/plain
+            skills:
+              - id: SAA-answer
+                name: SAA Answer
+                description: 回答关于 Spring AI Alibaba 的概念、用法与配置问题
+                tags:
+                  - SAA
+                examples:
+                  - Spring AI Alibaba 是什么？
+
+logging:
+  level:
+    com.lrk: INFO
+    com.alibaba.cloud.ai: INFO

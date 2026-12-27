@@ -10,7 +10,7 @@
 - **精排（Rerank）**：`DashScopeRerankPostProcessor` 用 gte-rerank 交叉编码模型对候选集重排。
 - **组件模式 vs 自动配置模式**：`HybridSearchAdvisor` 五段式链（改写 → 多查询扩展 → HyDE → 混合检索 → 精排）与 `spring.ai.alibaba.rag.elasticsearch.*` 纯配置两条路径的取舍。
 
-本课代码参考官方示例 `rag-elasticsearch-autoconfigure-example`（纯配置）与 `rag-component-example`（组件装配）。
+本课同时演示纯配置与组件装配两条路径。
 
 ## 2. 运行环境与依赖
 
@@ -71,7 +71,7 @@ docker run -d --name es -p 9200:9200 \
 > **踩坑记录**：
 > 1. Spring AI 2.1.0 中 `QuestionAnswerAdvisor` 位于 `spring-ai-vector-store-advisor`（同课程11）。
 > 2. elasticsearch-java 9.x 中 `ElasticsearchException` 从根包挪到了 `co.elastic.clients.elasticsearch._types`。
-> 3. 官方示例基于旧版本 RAG 构件，`DashScopeRerankProperties.getOptions()` 返回嵌套 `Options`；
+> 3. 旧版本 RAG 构件中，`DashScopeRerankProperties.getOptions()` 返回嵌套 `Options`；
 >    在 2.1.0.1 里要用 **`toOptions()`** 才能得到 `DashScopeRerankOptions`。
 > 4. `Retriever.retrieve(...)` 的入参是 `org.springframework.ai.rag.Query`（`Query.builder().text(...).build()`），不是字符串。
 > 5. `HybridSearchAdvisor.before()` 会向传入的 `queryTransformers` / `documentPostProcessors` 列表 `add()` 元素：

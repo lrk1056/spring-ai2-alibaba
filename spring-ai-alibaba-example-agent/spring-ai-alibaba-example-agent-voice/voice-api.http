@@ -1,0 +1,39 @@
+### 课程31：语音助手（框架事件流版 + DashScope SDK 版）
+### 启动：mvn -pl spring-ai-alibaba-example-agent/spring-ai-alibaba-example-agent-voice spring-boot:run
+
+### 服务状态
+GET http://localhost:8112/voice/status
+
+### 课程31：框架事件流版文本对话
+POST http://localhost:8112/voice/framework/chat
+Content-Type: application/json
+
+{
+  "message": "查一下预订 0001 的详情",
+  "threadId": "voice-framework-1"
+}
+
+### 课程31：框架事件流版语音合成（返回 PCM 16k base64）
+POST http://localhost:8112/voice/framework/tts
+Content-Type: application/json
+
+{
+  "text": "您好，请问有什么可以帮您？"
+}
+
+### 课程31：DashScope SDK 版文本对话
+POST http://localhost:8112/voice/sdk/chat
+Content-Type: application/json
+
+{
+  "message": "把预订 0001 改到 2026-05-01",
+  "threadId": "voice-sdk-1"
+}
+
+### 课程31：DashScope SDK 版语音合成（返回 PCM 16k base64）
+POST http://localhost:8112/voice/sdk/tts
+Content-Type: application/json
+
+{
+  "text": "您好，请问有什么可以帮您？"
+}

@@ -8,7 +8,7 @@
 [![GitHub stars](https://img.shields.io/github/stars/lrk1056/spring-ai2-alibaba?style=social)](https://github.com/lrk1056/spring-ai2-alibaba)
 [![Gitee stars](https://gitee.com/liurenkui/spring-ai2-alibaba/badge/star.svg?theme=dark)](https://gitee.com/liurenkui/spring-ai2-alibaba)
 
-一套面向 Spring AI Alibaba 2.1 的**多模块课程示例仓库**，覆盖聊天、提示词、结构化输出、会话记忆、工具调用、MCP、向量检索、Skill、Milvus RAG、DecisionModel、Redis Simple RAG、百炼应用（应用编排、qwen-long 长文档、云端知识库）、多模态与质量评估等主题。每个课程模块都可以独立启动，并配套 `api.http` 与中文学习笔记；前端提供一个统一的 Vue 3 控制台，按课程页面联调后端接口。
+一套面向 Spring AI Alibaba 2.1 的**多模块课程示例仓库**，覆盖聊天、提示词、结构化输出、会话记忆、工具调用、MCP、向量检索、Skill、Milvus RAG、DecisionModel、Redis Simple RAG、百炼应用（应用编排、qwen-long 长文档、云端知识库）、多模态、质量评估，以及 Agent（ReactAgent / RAG Agent / SQL Agent / Skills / Graph 可视化与 Studio / LLM 审校 / 航班预订客服 / A2A / 语音助手）等主题。每个课程模块都可以独立启动，并配套 `api.http` 与中文学习笔记；前端提供一个统一的 Vue 3 控制台，按课程页面联调后端接口。
 
 > 本项目用于学习与演示，不是生产级框架。接口默认无鉴权，请勿直接暴露到公网。
 
@@ -33,7 +33,9 @@
 - **多模态**：`DashScopeImageModel` 文生图（提交百炼任务 + 轮询）、`TextToSpeechModel` 语音合成（同步 / 流式）、qwen3-asr 语音识别
 - **质量评估**：内置 RAG 链路 + 5 个 Evaluator（相关性 / 事实性 / 正确性 / 忠实度），让 LLM 当裁判输出 pass/fail
 - **沙箱工具**：Docker 沙箱执行 Python / Shell / 浏览器导航，本地函数与沙箱工具双引擎编排（ReactAgent 图编排 / ChatClient 直连），容器按会话复用
-- **统一前端**：Vue 3 + TypeScript + Vite，覆盖 `/class1` ～ `/class17` 页面
+- **Agent 框架**：ReactAgent（文件读写工具 + 记忆）、RAG Agent、SQL Agent、Skills Agent（SKILL.md 按需加载）、LLM 审校（SequentialAgent + Hook）、航班预订客服（预订工具 + 数据联动）、A2A 服务端 / 客户端（AgentCard + JSON-RPC）、Graph 可视化（Mermaid / PlantUML 导出 + Spring AI Alibaba Studio 集成）
+- **语音助手**：框架事件流版（`TranscriptionModel` / `TextToSpeechModel`）与 DashScope SDK 版（`Recognition` / `SpeechSynthesizer`），WebSocket 事件流 + 浏览器录音 / 播放
+- **统一前端**：Vue 3 + TypeScript + Vite，覆盖 `/class1` ～ `/class31` 页面
 
 ---
 
@@ -65,6 +67,15 @@
 | 20 | `spring-ai2-alibaba-example-nl2sql` | 8102 | [NL2SQL 完整链路与 Graph 编排](doc/课程20-NL2SQL完整链路与Graph编排-学习笔记.md) |
 | 21 | `spring-ai2-alibaba-example-observability` | 8103 | [可观测性（Observation + Zipkin）](doc/课程21-可观测性-学习笔记.md) |
 | 22 | `spring-ai-alibaba-mcp-example-auth`（client 8104 / server 8105） | 8104 / 8105 | [MCP 鉴权双模式（自定义 Header / API Key / OAuth2）](doc/课程22-MCP鉴权双模式-学习笔记.md) |
+| 23 | `spring-ai-alibaba-example-agent-core`（/react） | 8106 | [ReactAgent 工具与记忆](doc/课程23-ReactAgent工具与记忆-学习笔记.md) |
+| 24 | `spring-ai-alibaba-example-agent-core`（/rag） | 8106 | [RAG Agent 知识问答](doc/课程24-RAG-Agent知识问答-学习笔记.md) |
+| 25 | `spring-ai-alibaba-example-agent-core`（/sql） | 8106 | [SQL Agent 自然语言查库](doc/课程25-SQL-Agent自然语言查库-学习笔记.md) |
+| 26 | `spring-ai-alibaba-example-agent-core`（/skills） | 8106 | [Skills Agent 技能机制](doc/课程26-Skills-Agent技能机制-学习笔记.md) |
+| 27 | `spring-ai-alibaba-example-agent-graph` | 8107 | [Graph 可视化与 Studio 集成](doc/课程27-Graph可视化与Studio集成-学习笔记.md) |
+| 28 | `spring-ai-alibaba-example-agent-auditor` | 8108 | [LLM 审校多 Agent 编排](doc/课程28-LLM审校多Agent编排-学习笔记.md) |
+| 29 | `spring-ai-alibaba-example-agent-flight` | 8109 | [航班预订客服](doc/课程29-航班预订客服Agent-学习笔记.md) |
+| 30 | `spring-ai-alibaba-example-agent-a2a-server`（服务端 8110）/ `a2a-client`（客户端 8111） | 8110 / 8111 | [A2A 服务端与客户端](doc/课程30-A2A服务端与客户端-学习笔记.md) |
+| 31 | `spring-ai-alibaba-example-agent-voice` | 8112 | [语音助手（框架事件流 / DashScope SDK）](doc/课程31-语音助手-学习笔记.md) |
 | 前端 | `spring-ai2-alibaba-frontend` | 5173 | [前端说明](spring-ai2-alibaba-frontend/README.md) |
 
 完整课程索引见 [doc/README.md](doc/README.md)。
@@ -156,6 +167,62 @@
 | **API Key · 有权限（`X-API-Key: mycustomapikey`）** | **API Key · 无权限（`X-API-Key: invalid-apikey`）** |
 | [![课程 22-3：API Key 有权限，getSecureWeather 成功返回上海天气与客户端本地信息](doc/assets/课程22-3.jpeg)](doc/assets/课程22-3.jpeg) | [![课程 22-4：API Key 无权限，同样返回 MCP 鉴权失败 401](doc/assets/课程22-4.jpeg)](doc/assets/课程22-4.jpeg) |
 
+### 课程 23：ReactAgent 工具与记忆
+
+| 对话调试（read_file / write_file 工具调用 + MemorySaver 多轮记忆） |
+|---|
+| [![课程 23：ReactAgent 对话调试与工具调用](doc/assets/课程%2023.jpeg)](doc/assets/课程%2023.jpeg) |
+
+### 课程 24：RAG Agent 知识问答
+
+| 对话调试（retrieve_knowledge 工具 + 知识库检索） |
+|---|
+| [![课程 24：RAG Agent 知识问答](doc/assets/课程%2024.jpeg)](doc/assets/课程%2024.jpeg) |
+
+### 课程 25：SQL Agent 自然语言查库
+
+| 对话调试（list_tables → get_schema → check_sql → execute_query） |
+|---|
+| [![课程 25：SQL Agent 自然语言查库](doc/assets/课程%2025.jpeg)](doc/assets/课程%2025.jpeg) |
+
+### 课程 26：Skills Agent 技能机制
+
+| 技能清单（code-review / sql-tuning）+ 代码评审对话 |
+|---|
+| [![课程 26：Skills Agent 技能机制](doc/assets/课程%2026.jpeg)](doc/assets/课程%2026.jpeg) |
+
+### 课程 27：Graph 可视化与 Studio 集成
+
+| 流程图预览（Mermaid 渲染） | 图定义源码（预览 / 源码 tab 切换） |
+|---|---|
+| [![课程 27-1：Mermaid 流程图预览](doc/assets/课程%2027-1.jpeg)](doc/assets/课程%2027-1.jpeg) | [![课程 27-2：图定义源码](doc/assets/课程%2027-2.jpeg)](doc/assets/课程%2027-2.jpeg) |
+| **Studio 调试台首页（Agents / Graphs）** | **Studio 图详情页（Graph: article_agent）** |
+| [![课程 27-3：Studio 调试台首页](doc/assets/课程%2027-3.jpeg)](doc/assets/课程%2027-3.jpeg) | [![课程 27-4：Studio 图详情页](doc/assets/课程%2027-4.jpeg)](doc/assets/课程%2027-4.jpeg) |
+
+### 课程 28：LLM 审校多 Agent 编排
+
+| 审校输入 + critic_agent 核查发现 + reviser_agent 修订后答案 |
+|---|
+| [![课程 28：LLM 审校多 Agent 编排](doc/assets/课程%2028.jpeg)](doc/assets/课程%2028.jpeg) |
+
+### 课程 29：航班预订客服
+
+| 对话调试 + 当前预订数据（查询 / 改期 / 取消） |
+|---|
+| [![课程 29：航班预订客服](doc/assets/课程%2029.jpeg)](doc/assets/课程%2029.jpeg) |
+
+### 课程 30：A2A 服务端 / 客户端
+
+| 服务端页签（AgentCard / JSON-RPC 调用地址） | 客户端页签（远程调用 SaaAgent） |
+|---|---|
+| [![课程 30：A2A 服务端页签](doc/assets/课程%2030.jpeg)](doc/assets/课程%2030.jpeg) | [![课程 30-2：A2A 客户端页签](doc/assets/课程%2030-2.jpeg)](doc/assets/课程%2030-2.jpeg) |
+
+### 课程 31：语音助手（框架事件流 / DashScope SDK）
+
+| 框架事件流版（WebSocket 语音链路 + 事件日志 + 调用链路说明） |
+|---|
+| [![课程 31：语音助手框架事件流版](doc/assets/课程%2031-1.jpeg)](doc/assets/课程%2031-1.jpeg) |
+
 ---
 
 ## 技术栈
@@ -165,11 +232,11 @@
 | 语言与运行时 | Java 21 |
 | 后端框架 | Spring Boot 4.2.0 |
 | AI 能力 | Spring AI 2.1.0、Spring AI Alibaba 2.1.0.1 |
-| 模型服务 | 阿里云百炼 DashScope（`qwen-plus`、`text-embedding-v3`、`decision-model`、`wan2.5-t2i-preview`、`qwen3-tts-flash`、`qwen3-asr-flash`） |
+| 模型服务 | 阿里云百炼 DashScope（`qwen-plus`、`text-embedding-v3`、`decision-model`、`wan2.5-t2i-preview`、`qwen-audio-3.1-tts-flash`、`cosyvoice-v3-flash`、`fun-asr-realtime`） |
 | 数据访问 | MyBatis-Plus 3.5.19、Spring JDBC |
 | 工具库 | Hutool 5.8.40、Fastjson2、Guava |
 | 向量库 | Milvus Standalone 2.x / 3.x（19530）、Redis Stack / RediSearch（6379） |
-| 前端 | Vue 3.5、TypeScript 5.7、Vite 6、Axios、marked、DOMPurify |
+| 前端 | Vue 3.5、TypeScript 5.7、Vite 6、Axios、marked、DOMPurify、mermaid |
 | 构建 | Maven 3.9+、npm |
 
 ---
@@ -178,8 +245,8 @@
 
 ```mermaid
 flowchart LR
-    FE["Vue 3 前端 :5173"] -->|"/api/class1 .. /api/class16"| VITE["Vite 代理"]
-    VITE --> BE["Spring Boot 模块 :8081 - :8098"]
+    FE["Vue 3 前端 :5173"] -->|"/api/class1 .. /api/class31"| VITE["Vite 代理"]
+    VITE --> BE["Spring Boot 模块 :8081 - :8112"]
     BE --> DS["DashScope / Qwen / decision-model"]
     BE --> MYSQL["MySQL :3306"]
     BE --> REDIS["Redis :6379"]
@@ -220,6 +287,19 @@ spring-ai2-alibaba/
 ├── spring-ai2-alibaba-example-multimodal/           # 8097 多模态
 ├── spring-ai2-alibaba-example-evaluation/           # 8098 质量评估
 ├── spring-ai2-alibaba-example-sanbox/               # 8099 沙箱工具
+├── spring-ai2-alibaba-example-elasticsearch-rag/    # 8100 Elasticsearch 混合检索 RAG
+├── spring-ai2-alibaba-example-sql/                  # 8101 NL2SQL 自然语言查询数据库
+├── spring-ai2-alibaba-example-nl2sql/               # 8102 NL2SQL 完整链路与 Graph 编排
+├── spring-ai2-alibaba-example-observability/        # 8103 可观测性
+├── spring-ai-alibaba-mcp-example-auth/              # 8104 / 8105 MCP 鉴权双模式
+├── spring-ai-alibaba-example-agent/                 # 8106-8112 课程23~31 Agent 与语音助手
+│   ├── spring-ai-alibaba-example-agent-core/        # 8106 React / RAG / SQL / Skills
+│   ├── spring-ai-alibaba-example-agent-graph/       # 8107 Graph 可视化与 Studio
+│   ├── spring-ai-alibaba-example-agent-auditor/     # 8108 LLM 审校
+│   ├── spring-ai-alibaba-example-agent-flight/      # 8109 航班预订客服
+│   ├── spring-ai-alibaba-example-agent-a2a-server/  # 8110 A2A 服务端
+│   ├── spring-ai-alibaba-example-agent-a2a-client/  # 8111 A2A 客户端
+│   └── spring-ai-alibaba-example-agent-voice/       # 8112 语音助手（框架版 / SDK 版）
 └── spring-ai2-alibaba-frontend/                     # 5173 统一前端
 ```
 
@@ -328,6 +408,8 @@ npm run preview
 | `MCP_SSE_URL` | 否 | 覆盖 MCP SSE 端点 |
 | `MCP_STREAMABLE_URL` | 否 | 覆盖 MCP Streamable HTTP 端点 |
 | `SKILL_PROJECT_DIR` | 否 | 覆盖课程 10 的技能扫描目录 |
+| `TAVILY_API_KEY` | 否 | 课程 28 的 web_search 联网搜索密钥；未配置时降级为不联网核验 |
+| `DASHSCOPE_WEBSOCKET_URL` | 否 | 课程 31 的业务空间专属 WebSocket 地址（新语音模型推荐使用） |
 | MySQL / Redis 连接 | 按模块 | 见各模块 `application.yaml` |
 
 注意事项：
@@ -339,6 +421,9 @@ npm run preview
 - 课程 16 的 5 个评估接口由 LLM 当裁判，全量评估约 10 次模型调用；通过时返回回答文本，未通过统一返回 `暂无数据`。
 - 课程 10 的技能目录默认按模块根目录解析；从仓库根目录启动时可用 `--skill.project-dir` 指定绝对路径。
 - MCP 联调顺序：先启动 `mcp-server`（8088），再启动 `mcp-client`（8089）或 `mcp-invoke`（8090）。
+- 课程 27 的 Mermaid / PlantUML 图导出不需要 API Key；Studio 调试台地址为 `http://localhost:8107/chatui`。
+- 课程 30 联调顺序：先启动 A2A 服务端（8110），再启动 A2A 客户端（8111），在页面「客户端」页签提问。
+- 课程 31 语音助手使用 `fun-asr-realtime` 识别、`qwen-audio-3.1-tts-flash`（框架版）/ `cosyvoice-v3-flash`（SDK 版）合成，需要 `AI_DASHSCOPE_API_KEY`。
 - 多个模块默认打开 `org.springframework.ai.chat.client.advisor: DEBUG`，会打印完整提示词；生产环境请改为 `INFO`。
 
 ---

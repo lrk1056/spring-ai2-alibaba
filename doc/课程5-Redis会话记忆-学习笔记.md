@@ -190,12 +190,12 @@ app:
 
 ## 九、扩展：不降级直接用 Redisson —— 换客户端，不换接口
 
-参考项目 `spring-ai-alibaba-chat-memory-example` 里的 `RedissonRedisChatMemoryRepository` 容易让人产生"Redis 会话存储可以直接换成 Redisson"的印象。先把结论说清楚：
+有些示例用 `RedissonRedisChatMemoryRepository` 把 Redis 会话存储换成 Redisson，容易让人产生"Redis 会话存储可以直接换成 Redisson"的印象。先把结论说清楚：
 
 - **那个类本身复用不了**：它实现的是旧版 `ChatMemoryRepository` 接口（chat-memory 体系），而本工程的 `SessionRepository` 是 2.1.0 Session API 的接口，两者互不兼容；它也拿不出 TTL、版本 CAS、事件幂等、用户索引这些 Session API 要求的能力。
-- **但"用 Redisson 作为 Redis 客户端"完全可行**：接口仍是 `SessionRepository`，上层 `DefaultSessionService` / `SessionAdvisors` / Controller 一行不改，只把 `RedisSessionRepository` 内部的 `StringRedisTemplate` 换成 `RedissonClient`。也就是说，参考项目真正可借鉴的是它**对 Redisson 的使用方式**（连接配置：host / port / password / timeout），而不是那个 Repository 类。这就是"不降级的 Redisson 方案"。
+- **但"用 Redisson 作为 Redis 客户端"完全可行**：接口仍是 `SessionRepository`，上层 `DefaultSessionService` / `SessionAdvisors` / Controller 一行不改，只把 `RedisSessionRepository` 内部的 `StringRedisTemplate` 换成 `RedissonClient`。也就是说，真正可借鉴的是**对 Redisson 的使用方式**（连接配置：host / port / password / timeout），而不是那个 Repository 类。这就是"不降级的 Redisson 方案"。
 
-| 对比项 | 参考项目的用法 | 本节方案 |
+| 对比项 | 旧方案（ChatMemory） | 本节方案 |
 |---|---|---|
 | 接口体系 | `ChatMemoryRepository`（旧） | `SessionRepository`（2.1.0，不降级） |
 | Redisson 的角色 | 存储实现的一部分（`RedissonRedisChatMemoryRepository` 内部） | 纯 Redis 客户端，Repository 仍自己实现 |
@@ -227,8 +227,8 @@ public class RedissonConfiguration {
     public RedissonClient redissonClient() {
         Config config = new Config();
         config.useSingleServer()
-              .setAddress("redis://localhost:6379")   // 对应参考项目 builder 的 host/port
-              .setTimeout(3000)                        // 对应参考项目 builder 的 timeout
+              .setAddress("redis://localhost:6379")   // 对应 Redisson Config 的 host/port
+              .setTimeout(3000)                        // 对应 Redisson Config 的 timeout
               .setConnectionPoolSize(16);
         return Redisson.create(config);
     }
@@ -328,4 +328,4 @@ public class RedissonSessionRepository implements SessionRepository {
 ### 9.6 什么时候值得换
 
 - 需要 Redisson 生态能力时才换：用 `RLock` 管理 compaction 的并发、用 `RScheduledExecutorService` / 延迟队列替代 `deleteExpiredSessions` 的全量扫描定时任务、更好的哨兵/集群拓扑管理。
-- 只为了"和参考项目写法一致"而换：收益有限——那个 Repository 类本身复用不了（接口不同），换的只是传输层。
+- 只为了"和旧写法一致"而换：收益有限——那个 Repository 类本身复用不了（接口不同），换的只是传输层。

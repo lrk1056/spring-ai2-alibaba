@@ -1,0 +1,20 @@
+### 课程29：航班预订客服
+### 启动：mvn -pl spring-ai-alibaba-example-agent/spring-ai-alibaba-example-agent-flight spring-boot:run
+
+### 航班客服对话
+POST http://localhost:8109/flight/chat
+Content-Type: application/json
+
+{
+  "message": "查一下预订 0000001 的详情",
+  "threadId": "flight-demo-1"
+}
+
+### 查询全部预订
+GET http://localhost:8109/flight/bookings
+
+### 查询单个预订
+GET http://localhost:8109/flight/bookings/0000001
+
+### 重置演示数据
+POST http://localhost:8109/flight/reset

@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 聊天接口：与官方示例保持一致的 REST 风格（health / chat / tools / reset）。
+ * 聊天接口：REST 风格（health / chat / tools / reset）。
  */
 @Slf4j
 @RestController

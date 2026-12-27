@@ -1,0 +1,49 @@
+server:
+  port: 8110
+
+spring:
+  application:
+    name: spring-ai-alibaba-example-agent-a2a-server
+  ai:
+    dashscope:
+      api-key: ${AI_DASHSCOPE_API_KEY:}
+      chat:
+        model: qwen-plus
+    alibaba:
+      a2a:
+        # 关闭 Nacos 注册发现，单机直接通过 AgentCard 暴露服务；如需注册中心可改为 true 并配置 server-addr
+        nacos:
+          server-addr: ${NACOS_ADDRESS:localhost:8848}
+          username: ${NACOS_USERNAME:nacos}
+          password: ${NACOS_PASSWORD:nacos}
+          discovery:
+            enabled: false
+          registry:
+            enabled: false
+        server:   # 服务端配置
+          enabled: true
+          type: JSONRPC
+          version: 1.0.1
+          card:
+            name: SaaAgent
+            description: 回答 Spring AI Alibaba 相关问题
+            url: http://127.0.0.1:8110/a2a
+            skills:
+              - id: SAA-answer
+                name: SAA Answer
+                description: 回答关于 Spring AI Alibaba 的概念、用法与配置问题
+                tags:
+                  - SAA
+                  - SpringAIAlibaba
+                examples:
+                  - Spring AI Alibaba 是什么？
+                  - ReactAgent 怎么使用工具？
+            documentation-url: https://java2ai.com
+            provider:
+              organization: lrk
+              url: https://java2ai.com
+
+logging:
+  level:
+    com.lrk: INFO
+    com.alibaba.cloud.ai: INFO

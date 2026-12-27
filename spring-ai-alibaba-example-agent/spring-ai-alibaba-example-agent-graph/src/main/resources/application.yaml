@@ -1,0 +1,16 @@
+server:
+  port: 8107
+
+spring:
+  application:
+    name: spring-ai-alibaba-example-agent-graph
+  ai:
+    dashscope:
+      api-key: ${AI_DASHSCOPE_API_KEY:}
+      chat:
+        model: qwen-plus
+
+logging:
+  level:
+    com.lrk: INFO
+    com.alibaba.cloud.ai.graph.agent: INFO

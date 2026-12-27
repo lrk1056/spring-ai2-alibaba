@@ -5,7 +5,7 @@ import { api } from '../api/courses'
 /**
  * 课程17 · 沙箱工具
  *
- * 后端复刻自官方示例 sandbox-simple-tool：
+ * 后端能力：
  * - 本地函数工具：计算器四则运算（add/subtract/multiply/divide）+ 天气模拟（getWeather）
  * - Docker 沙箱工具：runPythonCode / runShellCommand / browserNavigate
  * - ReactAgent 负责编排：模型推理 → 选工具 → 执行 → 观察结果 → 继续推理

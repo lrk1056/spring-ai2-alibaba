@@ -1,0 +1,38 @@
+server:
+  port: 8106
+
+spring:
+  application:
+    name: spring-ai-alibaba-example-agent-core
+  ai:
+    dashscope:
+      api-key: ${AI_DASHSCOPE_API_KEY:}
+      chat:
+        model: qwen-plus
+      embedding:
+        model: text-embedding-v3
+
+  # SQL Agent 使用 H2 内存库，启动时执行 schema.sql / data.sql
+  datasource:
+    url: jdbc:h2:mem:agent_core_db;DB_CLOSE_DELAY=-1;MODE=MySQL;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:sql/schema.sql
+      data-locations: classpath:sql/data.sql
+
+# ReactAgent 文件读写工具的沙箱目录
+agent:
+  workspace: ${AGENT_WORKSPACE:./agent-workspace}
+
+# Skills Agent 的技能目录（首次启动会把 classpath 下的 skills 复制到这里）
+skill:
+  project-dir: ${SKILL_PROJECT_DIR:./skills}
+
+logging:
+  level:
+    com.lrk: INFO
+    com.alibaba.cloud.ai.graph.agent: INFO

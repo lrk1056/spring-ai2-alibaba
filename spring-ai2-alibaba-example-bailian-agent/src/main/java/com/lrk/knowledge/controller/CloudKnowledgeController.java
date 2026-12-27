@@ -55,7 +55,7 @@ public class CloudKnowledgeController {
     }
 
     /**
-     * 云端知识库流式问答（GET，兼容参考示例）。
+     * 云端知识库流式问答（GET 方式）。
      *
      * @param message 用户问题
      * @return SSE 事件流：delta、done、error

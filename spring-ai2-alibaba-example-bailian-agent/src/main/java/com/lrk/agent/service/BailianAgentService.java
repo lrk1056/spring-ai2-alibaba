@@ -58,7 +58,7 @@ public class BailianAgentService {
     }
 
     /**
-     * 参考示例的原样写法：只传 appId，直接返回应用文本流。
+     * 原样写法：只传 appId，直接返回应用文本流。
      */
     public Flux<String> streamRaw(String message) {
         return this.agent.stream(new Prompt(message, DashScopeAgentOptions.builder().appId(this.appId).build()))

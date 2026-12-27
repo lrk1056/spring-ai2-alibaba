@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 启动时向 ES 索引写入课程语料（仅当索引为空时），参考官方 DocumentInit 的写法。
+ * 启动时向 ES 索引写入课程语料（仅当索引为空时）。
  *
  * <p>语料围绕「混合检索」本身，保证 BM25 / kNN / HyDE 每种检索模式都能命中演示。</p>
  */
@@ -73,7 +73,7 @@ public class DocumentSeeder implements ApplicationRunner {
                         Spring AI Alibaba 提供 spring-ai-alibaba-autoconfigure-rag-elasticsearch 模块，
                         配置 spring.ai.alibaba.rag.elasticsearch.* 即可自动装配 HybridElasticsearchRetriever、
                         HyDeRetriever 与 HyDeTransformer，无需手写任何 Bean；
-                        也可以按 rag-component-example 的组件模式手动装配，自由度更高。
+                        也可以按组件模式手动装配，自由度更高。
                         """, Map.of("category", "spring-ai", "keyword", "spring-ai-alibaba autoconfigure HybridElasticsearchRetriever"))
         );
 

@@ -1,0 +1,39 @@
+server:
+  port: 8112
+
+spring:
+  application:
+    name: spring-ai-alibaba-example-agent-voice
+  ai:
+    dashscope:
+      api-key: ${AI_DASHSCOPE_API_KEY:}
+      chat:
+        model: qwen-plus
+      audio:
+        speech:
+          model: qwen-audio-3.1-tts-flash
+          voice: longanhuan_v3.1
+          format: pcm
+          sample-rate: 16000
+        transcription:
+          model: fun-asr-realtime
+          format: pcm
+          sample-rate: 16000
+
+# 课程32 语音模型配置：两套实现共用 ASR 模型；TTS 因调用协议不同分别配置
+voice:
+  stt:
+    model: fun-asr-realtime
+  framework:
+    tts-model: qwen-audio-3.1-tts-flash
+    tts-voice: longanhuan_v3.1
+  sdk:
+    tts-model: cosyvoice-v3-flash
+    tts-voice: longanyang
+    # 可选：业务空间专属 WebSocket 地址，例如 wss://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api-ws/v1/inference
+    websocket-url: ${DASHSCOPE_WEBSOCKET_URL:}
+
+logging:
+  level:
+    com.lrk: INFO
+    com.alibaba.cloud.ai.graph.agent: INFO

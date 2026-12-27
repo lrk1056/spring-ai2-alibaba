@@ -115,9 +115,9 @@ Client                          Server
 
 | 现象 | 原因 | 解决 |
 |---|---|---|
-| 注解包名易写错（旧教程用 `org.springframework.ai.tool.annotation`） | Spring AI 2.1 的 MCP 注解包已调整为 `org.springframework.ai.mcp.annotation` | 直接复用已验证参考项目的 `McpTool` / `McpToolParam` 包路径 |
+| 注解包名易写错（旧教程用 `org.springframework.ai.tool.annotation`） | Spring AI 2.1 的 MCP 注解包已调整为 `org.springframework.ai.mcp.annotation` | 直接复用已验证已有工程的 `McpTool` / `McpToolParam` 包路径 |
 | Boot 4 中 Web starter 名称变化 | Boot 3 的 `spring-boot-starter-web` 在 Boot 4 中改为 `spring-boot-starter-webmvc` | 保留 webmvc starter，并在 MCP starter 中排除旧 web starter |
-| 协议配置写法不统一 | 参考项目用小写 `streamable`，课程要求大写 `STREAMABLE` | 两种写法均可解析；本工程按课程要求使用大写，编译通过 |
+| 协议配置写法不统一 | 已有工程用小写 `streamable`，课程要求大写 `STREAMABLE` | 两种写法均可解析；本工程按课程要求使用大写，编译通过 |
 
 ## 7. 避坑实践
 

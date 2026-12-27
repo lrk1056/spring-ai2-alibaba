@@ -1,7 +1,7 @@
 # 课程19：NL2SQL 自然语言查询数据库 - 学习笔记
 
 > 对应模块：`spring-ai2-alibaba-example-sql`（端口 8101）
-> 原型来自 Spring AI Alibaba 官方 usecase 示例 `spring-ai-alibaba-sql-example`，按本仓库规范复刻为 Spring Boot 4.2 / Spring AI Alibaba 2.1.0.1 版本。
+> 技术栈：Spring Boot 4.2 / Spring AI Alibaba 2.1.0.1。
 
 ## 1. 本课程示例目标
 

@@ -1,0 +1,54 @@
+### 课程27：StateGraph 可视化（Mermaid / PlantUML 导出）与 Studio 集成
+### 启动后浏览器访问 Studio 调试台：http://localhost:8107/chatui
+
+### 1. 列出全部图（自建 StateGraph + ReactAgent + SequentialAgent）
+GET http://localhost:8107/graph/list
+
+### 2. 导出自建工作流的 Mermaid 流程图
+GET http://localhost:8107/graph/representation?name=article_workflow&type=MERMAID
+
+### 3. 导出自建工作流的 PlantUML 文本
+GET http://localhost:8107/graph/representation?name=article_workflow&type=PLANTUML
+
+### 4. 导出 ReactAgent 的 Mermaid 流程图（agent <-> tools 循环）
+GET http://localhost:8107/graph/representation?name=mermaid_react_agent&type=MERMAID
+
+### 5. 导出 SequentialAgent 的 Mermaid 流程图（outline_agent -> writer_agent）
+GET http://localhost:8107/graph/representation?name=article_agent&type=MERMAID
+
+### 6. Studio 自动装配接口：Agent 列表
+GET http://localhost:8107/list-apps
+
+### 7. Studio 自动装配接口：图列表
+GET http://localhost:8107/list-graphs
+
+### 8. Studio 自动装配接口：图的 Mermaid 表示
+GET http://localhost:8107/graphs/article_workflow/representation
+
+### 9. Studio 自动装配接口：运行 Agent（SSE 流式，需要 AI_DASHSCOPE_API_KEY）
+POST http://localhost:8107/run_sse
+Content-Type: application/json
+
+{
+  "appName": "article_agent",
+  "userId": "user-001",
+  "threadId": "thread-001",
+  "newMessage": {
+    "content": "Spring AI Alibaba Graph 是什么？"
+  },
+  "streaming": true
+}
+
+### 10. Studio 自动装配接口：运行图（SSE 流式，需要 AI_DASHSCOPE_API_KEY）
+POST http://localhost:8107/graph_run_sse
+Content-Type: application/json
+
+{
+  "graphName": "article_workflow",
+  "userId": "user-001",
+  "threadId": "thread-002",
+  "newMessage": {
+    "content": "Spring AI Alibaba 入门"
+  },
+  "streaming": true
+}

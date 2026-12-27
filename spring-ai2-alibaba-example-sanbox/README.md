@@ -1,6 +1,6 @@
 # 课程17 · 沙箱工具（Sandbox）
 
-复刻自官方示例 `sandbox-simple-tool`，演示如何把 **Docker 沙箱**接入 Spring AI Alibaba 的 Agent 工具链，让模型不仅能调用本地函数，还能在隔离容器里跑 Python、Shell，甚至驱动浏览器。
+演示如何把 **Docker 沙箱**接入 Spring AI Alibaba 的 Agent 工具链，让模型不仅能调用本地函数，还能在隔离容器里跑 Python、Shell，甚至驱动浏览器。
 
 ## 课程定位
 

@@ -322,7 +322,7 @@ public class ElasticsearchRagController {
     // ---------------------------------------------------------------- RAG 问答：component 模式完整链
 
     /**
-     * HybridSearchAdvisor 完整链（参考官方 rag-component-example）。
+     * HybridSearchAdvisor 完整链（组件模式）。
      *
      * <p>链路顺序（每一环都是一次额外的模型调用，延迟明显高于 kNN 基线，但召回质量最稳）：</p>
      * <ol>

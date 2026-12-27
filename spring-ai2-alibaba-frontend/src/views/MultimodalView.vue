@@ -166,7 +166,7 @@ onMounted(loadMeta)
       <div class="hero-copy">
         <h3>文生图 · 语音合成 · 语音识别</h3>
         <p class="lead">
-          融合官方 dashscope-image 与 dashscope-audio 示例：同一个 DashScope Key 驱动图像生成、语音合成与语音识别三种多模态能力。
+          同一个 DashScope Key 驱动图像生成、语音合成与语音识别三种多模态能力。
         </p>
       </div>
       <div class="status-stack">

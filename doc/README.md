@@ -26,6 +26,15 @@
 | 20 | spring-ai2-alibaba-example-nl2sql | 8102 | 课程20-NL2SQL完整链路与Graph编排-学习笔记.md |
 | 21 | spring-ai2-alibaba-example-observability | 8103 | 课程21-可观测性-学习笔记.md |
 | 22 | spring-ai-alibaba-mcp-example-auth（client 8104 / server 8105） | 8104 / 8105 | 课程22-MCP鉴权双模式-学习笔记.md |
+| 23 | spring-ai-alibaba-example-agent-core（/react） | 8106 | 课程23-ReactAgent工具与记忆-学习笔记.md |
+| 24 | spring-ai-alibaba-example-agent-core（/rag） | 8106 | 课程24-RAG-Agent知识问答-学习笔记.md |
+| 25 | spring-ai-alibaba-example-agent-core（/sql） | 8106 | 课程25-SQL-Agent自然语言查库-学习笔记.md |
+| 26 | spring-ai-alibaba-example-agent-core（/skills） | 8106 | 课程26-Skills-Agent技能机制-学习笔记.md |
+| 27 | spring-ai-alibaba-example-agent-graph | 8107 | 课程27-Graph可视化与Studio集成-学习笔记.md |
+| 28 | spring-ai-alibaba-example-agent-auditor | 8108 | 课程28-LLM审校多Agent编排-学习笔记.md |
+| 29 | spring-ai-alibaba-example-agent-flight | 8109 | 课程29-航班预订客服Agent-学习笔记.md |
+| 30 | spring-ai-alibaba-example-agent-a2a-server（服务端 8110）/ a2a-client（客户端 8111） | 8110 / 8111 | 课程30-A2A服务端与客户端-学习笔记.md |
+| 31 | spring-ai-alibaba-example-agent-voice（/voice/framework、/voice/sdk） | 8112 | 课程31-语音助手-学习笔记.md |
 
 ## 构建与运行
 
@@ -47,6 +56,7 @@ mvn -pl spring-ai2-alibaba-example-chat spring-boot:run
 - 课程16 需要 `AI_DASHSCOPE_API_KEY`（聊天 `qwen-plus`、向量 `text-embedding-v3`）；启动时自动向内置 SimpleVectorStore 写入语料，评估接口由 LLM 当裁判，单次调用较慢。
 - 课程21 需要 `AI_DASHSCOPE_API_KEY`，并在本地启动 Zipkin（模块目录下 `docker compose up -d`，默认 `localhost:9411`）；前端页面 `/class21`。
 - 课程22 需要先启动 `spring-ai-alibaba-mcp-example-auth-server`（8105），再启动 `spring-ai-alibaba-mcp-example-auth-client`（8104），聊天需要 `AI_DASHSCOPE_API_KEY`；前端页面 `/class22`。
+- 课程23~31 位于聚合目录 `spring-ai-alibaba-example-agent`：10 个示例合并为 7 个可启动模块（core 8106 承载 React/RAG/SQL/Skills；graph 8107 承载 StateGraph 可视化与 Studio 集成；auditor 8108；flight 8109；a2a-server 8110；a2a-client 8111；voice 8112 承载框架版与 SDK 版语音）。聊天类示例需要 `AI_DASHSCOPE_API_KEY`；课程27 的 Mermaid / PlantUML 图导出不依赖 API Key，Studio 调试台地址为 `http://localhost:8107/chatui`；课程28 可选 `TAVILY_API_KEY`（缺失时降级为不联网核验）；课程30 包含 A2A 服务端与客户端（前端 `/class30` 用 tab 切换），联调顺序为先启动 8110 再启动 8111（已关闭 Nacos，用静态 AgentCard 直连）；课程31 语音助手（框架事件流版 / DashScope SDK 版，模型 `qwen-audio-3.1-tts-flash`、`cosyvoice-v3-flash`、`fun-asr-realtime`）需要 `AI_DASHSCOPE_API_KEY`；前端页面 `/class23` ~ `/class31`（`/class32`、`/class33` 已合并到 `/class31`）。
 - 课程17 需要 `AI_DASHSCOPE_API_KEY` 且本机 Docker 已启动；沙箱工具首次调用会拉取镜像，耗时较长。
 - 课程18 需要本地 Elasticsearch（默认 `localhost:9200`）与 `AI_DASHSCOPE_API_KEY`；索引与向量字段由 `initialize-schema: true` 自动创建，首次启动自动写入 6 篇课程语料；前端页面 `/class18`。
 - MCP 联调顺序：mcp-server（8088）→ mcp-invoke（8090）/ mcp-client（8089）。

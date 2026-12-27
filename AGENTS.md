@@ -51,6 +51,7 @@
   - `@NoArgsConstructor`
   - `@AllArgsConstructor`
   - `@Log4j2`
+- 日志统一使用 Lombok 的 `@Slf4j` 注解声明 `log`，直接使用 `log.info(...)` / `log.warn(...)` / `log.error(...)` 输出，不再手写 `LoggerFactory.getLogger(...)`。
 - Bean 注入优先使用 `@Resource`。
   - 如果成员字段名称与目标 Bean 名称一致，可以省略 `name` 属性。
   - 仅当容器中存在同类型多 Bean、必须按名称注入时才保留 `name`。
@@ -151,6 +152,7 @@
 - 项目 `src` 目录下的包路径必须以 `com.lrk` 开头。
 - 按业务能力分包，保持目录结构清晰。
 - `model` 中属性定义优先使用 Lombok 注解。
+- 日志使用 Lombok 的 `@Slf4j` 注解方式，不手写 `LoggerFactory`。
 - Bean 注入优先使用 `@Resource`。
 - 每个工程必须输出可直接执行的 `api.http` 文件。
 - 课程文档必须保存到 `spring-ai2-alibaba/doc` 目录下。
@@ -235,6 +237,7 @@
 ## 6. 交付前检查清单
 
 - [ ] 包路径以 `com.lrk` 开头，分层清晰。
+- [ ] 日志使用 Lombok 的 `@Slf4j` 注解方式。
 - [ ] 无多级联空判断，空值处理使用 `Optional` / `StrUtil` / `CollUtil`。
 - [ ] `api.http` 覆盖全部接口，路径、端口、参数与实际代码一致。
 - [ ] 课程文档已写入 `doc/`，并更新 `doc/README.md` 索引。

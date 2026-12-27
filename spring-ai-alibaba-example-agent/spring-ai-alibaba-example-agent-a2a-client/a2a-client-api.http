@@ -1,0 +1,18 @@
+### 课程31：A2A 客户端（远程调用课程30 的 SaaAgent，请先启动 8110 服务端）
+### 启动：mvn -pl spring-ai-alibaba-example-agent/spring-ai-alibaba-example-agent-a2a-client spring-boot:run
+
+### 同步调用
+POST http://localhost:8111/a2a-client/chat
+Content-Type: application/json
+
+{
+  "message": "Spring AI Alibaba 是什么？"
+}
+
+### 流式调用（SSE）
+POST http://localhost:8111/a2a-client/stream
+Content-Type: application/json
+
+{
+  "message": "ReactAgent 怎么使用工具？"
+}

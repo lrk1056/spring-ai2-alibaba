@@ -29,8 +29,20 @@ const routes = [
   { path: '/class20', name: 'class20', component: () => import('../views/Nl2SqlView.vue'), meta: { title: '课程20 · NL2SQL 完整链路与 Graph 编排' } },
   { path: '/class21', name: 'class21', component: () => import('../views/ObservabilityView.vue'), meta: { title: '课程21 · 可观测性（Observation + Zipkin）' } },
   { path: '/class22', name: 'class22', component: () => import('../views/McpAuthView.vue'), meta: { title: '课程22 · MCP 鉴权双模式' } },
+  // 课程23~31：Agent 与语音助手示例
+  { path: '/class23', name: 'class23', component: () => import('../views/ReactAgentView.vue'), meta: { title: '课程23 · ReactAgent 工具与记忆' } },
+  { path: '/class24', name: 'class24', component: () => import('../views/RagAgentView.vue'), meta: { title: '课程24 · RAG Agent 知识问答' } },
+  { path: '/class25', name: 'class25', component: () => import('../views/SqlAgentView.vue'), meta: { title: '课程25 · SQL Agent 自然语言查库' } },
+  { path: '/class26', name: 'class26', component: () => import('../views/SkillsAgentView.vue'), meta: { title: '课程26 · Skills Agent 技能机制' } },
+  { path: '/class27', name: 'class27', component: () => import('../views/GraphStudioView.vue'), meta: { title: '课程27 · Graph 可视化与 Studio 集成' } },
+  { path: '/class28', name: 'class28', component: () => import('../views/LlmAuditorView.vue'), meta: { title: '课程28 · LLM 审校多 Agent 编排' } },
+  { path: '/class29', name: 'class29', component: () => import('../views/FlightBookingView.vue'), meta: { title: '课程29 · 航班预订客服' } },
+  { path: '/class30', name: 'class30', component: () => import('../views/A2aView.vue'), meta: { title: '课程30 · A2A 服务端 / 客户端' } },
+  { path: '/class31', name: 'class31', component: () => import('../views/VoiceAssistantView.vue'), meta: { title: '课程31 · 语音助手（框架事件流 / DashScope SDK）' } },
 
   // 兼容旧地址
+  { path: '/class32', redirect: '/class31' },
+  { path: '/class33', redirect: '/class31' },
   { path: '/chat', redirect: '/class1' },
   { path: '/prompt', redirect: '/class2' },
   { path: '/structured', redirect: '/class3' },

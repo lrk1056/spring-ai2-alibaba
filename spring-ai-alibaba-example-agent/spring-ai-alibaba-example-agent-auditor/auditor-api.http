@@ -1,0 +1,10 @@
+### 课程28：LLM Auditor（critic_agent -> reviser_agent）
+### 启动：mvn -pl spring-ai-alibaba-example-agent/spring-ai-alibaba-example-agent-auditor spring-boot:run
+
+POST http://localhost:8108/auditor/chat
+Content-Type: application/json
+
+{
+  "question": "谁是美国第一任总统？",
+  "answer": "乔治·华盛顿是美国第一任总统，他于 1789 年成为美国首任总统。"
+}

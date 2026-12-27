@@ -1,0 +1,8 @@
+### 课程30：A2A 服务端（SaaAgent）
+### 启动：mvn -pl spring-ai-alibaba-example-agent/spring-ai-alibaba-example-agent-a2a-server spring-boot:run
+
+### 服务端信息（前端展示用）
+GET http://localhost:8110/a2a-server/info
+
+### AgentCard（well-known）
+GET http://localhost:8110/.well-known/agent.json

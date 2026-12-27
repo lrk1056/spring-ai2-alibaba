@@ -4,7 +4,7 @@ GET http://localhost:8096/bailian/agent/meta
 ### 应用提示词展示副本
 GET http://localhost:8096/bailian/agent/prompt
 
-### 流式审核：GET，兼容参考示例 /bailian/agent/stream
+### 流式审核：GET，兼容入口 /bailian/agent/stream
 GET http://localhost:8096/bailian/agent/stream?message=全网最低价，7天彻底治愈近视！&sessionId=demo-review-001
 Accept: text/event-stream
 
@@ -18,7 +18,7 @@ Accept: text/event-stream
   "sessionId": "demo-review-002"
 }
 
-### 参考示例原样写法：直接返回 Flux<String> 文本流
+### 原样写法：直接返回 Flux<String> 文本流
 GET http://localhost:8096/bailian/agent/stream-raw?message=全网最低价，7天彻底治愈近视
 Accept: text/event-stream
 

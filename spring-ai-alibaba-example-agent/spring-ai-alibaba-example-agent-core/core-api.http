@@ -1,0 +1,41 @@
+### 课程23~26：Agent 基础示例（React / RAG / SQL / Skills）
+### 启动：mvn -pl spring-ai-alibaba-example-agent/spring-ai-alibaba-example-agent-core spring-boot:run
+
+### 课程23 ReactAgent：读写沙箱文件
+POST http://localhost:8106/react/chat
+Content-Type: application/json
+
+{
+  "message": "把 Hello ReactAgent 写入 demo.txt，再读出来确认一下",
+  "threadId": "react-demo-1"
+}
+
+### 课程24 RAG Agent：知识库问答
+POST http://localhost:8106/rag/chat
+Content-Type: application/json
+
+{
+  "message": "ReactAgent 怎么注册工具？",
+  "threadId": "rag-demo-1"
+}
+
+### 课程25 SQL Agent：自然语言查库
+POST http://localhost:8106/sql/chat
+Content-Type: application/json
+
+{
+  "message": "销售额最高的商品类别是什么？",
+  "threadId": "sql-demo-1"
+}
+
+### 课程26 Skills Agent：查看已加载技能
+GET http://localhost:8106/skills/list
+
+### 课程26 Skills Agent：对话（触发技能加载）
+POST http://localhost:8106/skills/chat
+Content-Type: application/json
+
+{
+  "message": "请评审这段代码：public int div(int a,int b){return a/b;}",
+  "threadId": "skills-demo-1"
+}

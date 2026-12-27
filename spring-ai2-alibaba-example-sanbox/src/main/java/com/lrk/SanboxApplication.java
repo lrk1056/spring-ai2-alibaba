@@ -7,7 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 /**
  * 课程17：沙箱工具示例应用。
  *
- * 复刻自官方示例 sandbox-simple-tool，演示如何把 Docker 沙箱能力接入 Agent 工具链：
+ * 演示如何把 Docker 沙箱能力接入 Agent 工具链：
  * <ul>
  *   <li>SandboxService：基于 Docker 的沙箱容器管理器（预热容器池）</li>
  *   <li>BaseSandbox：Python / Shell 代码执行沙箱</li>

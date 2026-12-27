@@ -26,7 +26,17 @@ export const api = {
   sanbox: createApi(env.VITE_API_SANDBOX || '/api/class17'),
   esRag: createApi(env.VITE_API_ES_RAG || '/api/class18'),
   nl2sql: createApi(env.VITE_API_NL2SQL || '/api/class20'),
-  observability: createApi(env.VITE_API_OBSERVABILITY || '/api/class21')
+  observability: createApi(env.VITE_API_OBSERVABILITY || '/api/class21'),
+  // 课程23~31：Agent 示例（同端口多示例通过 /api/classN 前缀区分）
+  class23: createApi(env.VITE_API_CLASS23 || '/api/class23'),
+  class24: createApi(env.VITE_API_CLASS24 || '/api/class24'),
+  class25: createApi(env.VITE_API_CLASS25 || '/api/class25'),
+  class26: createApi(env.VITE_API_CLASS26 || '/api/class26'),
+  class27: createApi(env.VITE_API_CLASS27 || '/api/class27'),
+  class28: createApi(env.VITE_API_CLASS28 || '/api/class28'),
+  class29: createApi(env.VITE_API_CLASS29 || '/api/class29'),
+  class30: createApi(env.VITE_API_CLASS30 || '/api/class30'),
+  class31: createApi(env.VITE_API_CLASS31 || '/api/class31')
 }
 
 /** 各课程流式接口的完整地址，供 streamGet 使用 */

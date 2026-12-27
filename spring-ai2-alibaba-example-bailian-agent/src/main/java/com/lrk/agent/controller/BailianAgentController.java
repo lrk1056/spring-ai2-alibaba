@@ -23,7 +23,7 @@ import java.nio.charset.StandardCharsets;
 /**
  * 课程14：通过百炼应用 ID 做内容合规审核。
  *
- * <p>GET /bailian/agent/stream 保持参考示例的调用方式；
+ * <p>GET /bailian/agent/stream 保持 GET 调用方式；
  * POST 版本用于提交长文本。</p>
  */
 @Slf4j
@@ -66,7 +66,7 @@ public class BailianAgentController {
     }
 
     /**
-     * GET 方式流式审核，兼容参考示例的调用形式。
+     * GET 方式流式审核，兼容 GET 调用形式。
      *
      * @param message   待审文本
      * @param sessionId 会话 ID，留空时由服务端生成
